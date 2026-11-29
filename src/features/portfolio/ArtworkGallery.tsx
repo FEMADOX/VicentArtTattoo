@@ -1,17 +1,16 @@
-import { lazy, Suspense, useState } from 'react'
+import { useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import * as motion from 'motion/react-m'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import PortfolioPreview from './PortfolioRail'
 import artworks from './data/artworks'
 import cn from '@/lib/utils'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import portfolioStyles from './styles'
 import { Button } from '@/components/ui/button'
 import ArtworkDialog from './ArtworkDialog'
 import type { PortfolioWork } from './data/portfolio-works'
-
-const TattooDrawReveal = lazy(async () => await import('./viewer/TattooDrawReveal'))
+import TattooDrawReveal from './viewer/TattooDrawReveal'
 
 type ArtworkGalleryProps = {
   works?: readonly PortfolioWork[] | undefined
@@ -20,7 +19,7 @@ type ArtworkGalleryProps = {
 type ArtworkCardProps = {
   artwork: PortfolioWork
   index: number
-  reveal: ReturnType<typeof useSiteMotion>['reveal']
+  reveal: ReturnType<typeof useSiteMotionContext>['reveal']
   onOpen: (index: number, element: HTMLButtonElement) => void
 }
 
@@ -41,12 +40,7 @@ const ArtworkCard = ({ artwork, index, reveal, onOpen }: ArtworkCardProps) =>
 
 function getArtworkDialogBody (artwork: PortfolioWork, drawingActive: boolean) {
   if (!artwork.video && !drawingActive) return undefined
-
-  const fallback = artwork.video
-    ? <img className={portfolioStyles.lightboxImage} src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} />
-    : <p role="status">Preparing drawing</p>
-
-  return <Suspense fallback={fallback}><TattooDrawReveal key={artwork.id} image={artwork} video={artwork.video} drawingUrl={artwork.drawingUrl} playOnMount={drawingActive} inDialog /></Suspense>
+  return <TattooDrawReveal key={artwork.id} image={artwork} video={artwork.video} drawingUrl={artwork.drawingUrl} playOnMount={drawingActive} inDialog />
 }
 
 type ArtworkDialogControlsProps = {
@@ -78,7 +72,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const [drawingActive, setDrawingActive] = useState(false)
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
   const selected = collection.at(activeIndex)
-  const { enabled, reveal } = useSiteMotion()
+  const { enabled, reveal } = useSiteMotionContext()
 
   function openArtwork (index: number, element: HTMLButtonElement) {
     setTrigger(element)

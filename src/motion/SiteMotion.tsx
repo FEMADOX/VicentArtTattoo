@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { LazyMotion, MotionConfig, useScroll, useSpring } from 'motion/react'
 import * as m from 'motion/react-m'
-import { SiteMotionContext, useSiteMotion } from './useSiteMotion'
+import { SiteMotionContext, useSiteMotionContext } from '../contexts/useSiteMotion'
 
 const loadFeatures = async () => (await import('./motion-features')).default
 
@@ -12,9 +12,7 @@ function subscribeReducedMotion (onChange: () => void) {
   return () => preference.removeEventListener('change', onChange)
 }
 
-function prefersReducedMotion () {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type SiteMotionProps = {
   enabled: boolean
@@ -24,7 +22,13 @@ type SiteMotionProps = {
 export const SiteMotion = ({ enabled, children }: SiteMotionProps) => {
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => true)
   if (!enabled) return <>{children}</>
-  return <SiteMotionContext.Provider value={!reducedMotion}><MotionConfig reducedMotion="user"><LazyMotion features={loadFeatures} strict>{children}</LazyMotion></MotionConfig></SiteMotionContext.Provider>
+  return (
+    <SiteMotionContext value={!reducedMotion}>
+      <MotionConfig reducedMotion="user">
+        <LazyMotion features={loadFeatures} strict>{children}</LazyMotion>
+      </MotionConfig>
+    </SiteMotionContext>
+  )
 }
 
 const ScrollProgress = () => {
@@ -34,6 +38,6 @@ const ScrollProgress = () => {
 }
 
 export const ScrollProgressBar = () => {
-  const { enabled } = useSiteMotion()
+  const { enabled } = useSiteMotionContext()
   return enabled ? <ScrollProgress /> : null
 }

@@ -1,5 +1,5 @@
 import manifestText from '@/assets/tattoo-video-manifest.json?raw'
-import type { TattooImage } from '../utils/ink-views'
+import type { TattooImage } from '../types'
 import { isTattooVideoConfig, type TattooVideoConfig } from '../utils/video-view'
 
 export type TattooVideoStudy = {

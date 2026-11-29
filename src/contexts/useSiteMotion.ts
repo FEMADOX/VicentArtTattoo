@@ -1,12 +1,12 @@
-import { createContext, useContext } from 'react'
 import type { MotionProps } from 'motion/react'
+import { createContext, use } from 'react'
 
 export const SiteMotionContext = createContext(false)
 const ease = [0.22, 1, 0.36, 1] as const
 const visible = { opacity: 1, y: 0 }
 
-export function useSiteMotion () {
-  const enabled = useContext(SiteMotionContext)
+export function useSiteMotionContext () {
+  const enabled = use(SiteMotionContext)
 
   function intro (delay = 0): MotionProps {
     if (!enabled) return { initial: false, animate: visible, transition: { duration: 0 } }

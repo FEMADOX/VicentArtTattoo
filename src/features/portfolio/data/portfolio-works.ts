@@ -1,6 +1,6 @@
 import artworks from './artworks'
 import { tattooVideoStudies } from './tattoo-video-studies'
-import type { TattooImage } from '../utils/ink-views'
+import type { TattooImage } from '../types'
 import type { TattooVideoConfig } from '../utils/video-view'
 
 export type PortfolioWork = TattooImage & {

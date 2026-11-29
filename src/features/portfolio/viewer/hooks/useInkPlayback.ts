@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { RefCallback } from 'react'
 import { animate, useMotionValue, useMotionValueEvent } from 'motion/react'
 import type { InkFillPattern } from '../../utils/ink-drawing'
-import type { TattooImage } from '../../utils/ink-views'
+import type { TattooImage } from '../../types'
 import { COLOR_END, createInkTimeline, getActiveInkStroke, getInkPhase, INK_DURATION, OUTLINE_END, SHADING_END } from '../../utils/ink-timeline'
 import type { InkPhase, InkStrokeTiming } from '../../utils/ink-timeline'
 

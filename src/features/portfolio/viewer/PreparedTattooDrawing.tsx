@@ -4,9 +4,9 @@ import ArtworkDialog from '../ArtworkDialog'
 import TattooVideoViewer from './TattooVideoViewer'
 import { parseTattooDrawing } from '../utils/ink-drawing'
 import type { TattooDrawingData } from '../utils/ink-drawing'
-import type { TattooImage } from '../utils/ink-views'
 import type { TattooVideoConfig } from '../utils/video-view'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
+import type { TattooImage } from '../types'
 
 type PreparedTattooDrawingProps = {
   image: TattooImage
@@ -143,7 +143,7 @@ const PreparedDrawingView = ({ image, video, inDialog, failed, requested, comple
 
 const PreparedTattooDrawing = ({ image, video, drawingUrl, playOnMount = true, inDialog = false, renderDrawing }: PreparedTattooDrawingProps) => {
   const { drawing, failed, requested, requestDrawing: retryDrawing } = usePreparedDrawing(drawingUrl, playOnMount)
-  const { enabled } = useSiteMotion()
+  const { enabled } = useSiteMotionContext()
 
   if (drawing) return renderDrawing(drawing)
 

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel'
 import type { CarouselApi } from '@/components/ui/carousel'
 import cn from '@/lib/utils'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import MasonryGrid from './MasonryGrid'
 
 const desktopQuery = '(min-width: 1024px) and (min-height: 700px) and (pointer: fine)'
@@ -25,7 +25,7 @@ const PortfolioRail = ({ children }: PortfolioRailProps) => {
   const target = useRef<HTMLDivElement>(null)
   const lastScrollIndex = useRef<number | null>(null)
   const [api, setApi] = useState<CarouselApi>()
-  const { enabled } = useSiteMotion()
+  const { enabled } = useSiteMotionContext()
   const desktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(desktopQuery).matches, () => false)
   const linked = desktop && enabled
   const { scrollYProgress } = useScroll({ target, offset: ['start 112px', 'end end'] })

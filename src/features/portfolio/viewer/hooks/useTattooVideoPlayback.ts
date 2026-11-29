@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
-import type { TattooImage } from '../../utils/ink-views'
+import type { TattooImage } from '../../types'
 import { clampVideoPosition, crossesVideoCut, getVideoTime, isTattooVideoConfig, type TattooVideoConfig } from '../../utils/video-view'
 
 type TattooVideoPlaybackOptions = {
