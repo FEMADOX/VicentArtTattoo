@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useAngleDrag from './useAngleDrag'
-import type { TattooImage, TattooViewFrame, TattooViewSequence } from '../../utils/ink-views'
+import type { TattooImage } from '../../types'
+import type { TattooViewFrame, TattooViewSequence } from '../../utils/ink-views'
 import {
   getViewIndex,
   validateTattooSequence

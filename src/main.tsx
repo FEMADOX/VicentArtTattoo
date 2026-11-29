@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import Entry from './Entry'
+import App from './App'
 
 const rootElement = document.getElementById('root')
 if (rootElement == null) {
@@ -9,6 +9,6 @@ if (rootElement == null) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <Entry />
+    <App />
   </StrictMode>
 )

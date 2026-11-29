@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m'
 import ArtworkGallery from '@/features/portfolio/ArtworkGallery'
 import { portfolioWorks } from '@/features/portfolio/data/portfolio-works'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 
 const styles = {
@@ -11,7 +11,7 @@ const styles = {
 }
 
 const PortfolioSection = () => {
-  const { reveal } = useSiteMotion()
+  const { reveal } = useSiteMotionContext()
 
   return (
     <section id="portfolio" aria-labelledby="portfolio-heading" className={`${siteStyles.section} ${styles.portfolio}`}>

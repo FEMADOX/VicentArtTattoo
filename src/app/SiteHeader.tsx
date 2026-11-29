@@ -3,7 +3,7 @@ import * as m from 'motion/react-m'
 import { Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 
 const navigation = [
@@ -32,7 +32,7 @@ type SiteHeaderProps = { home: boolean }
 const SiteHeader = ({ home }: SiteHeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false)
   const destination = useRef<HTMLElement | null>(null)
-  const { intro } = useSiteMotion()
+  const { intro } = useSiteMotionContext()
 
   function navigate (href: string) {
     destination.current = href.startsWith('#') ? document.getElementById(href.slice(1)) : null

@@ -4,7 +4,7 @@
 
 This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `rtk vp dev` and `rtk vp build`. Run `rtk vp help` to print a list of commands and `rtk vp <command> --help` for information about a specific command.
 
-Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+Docs are local at `node_modules/vite-plus/docs` or online at <https://viteplus.dev/guide/>.
 
 ## Built-in Commands vs Scripts
 
@@ -43,7 +43,7 @@ release. Add a tool name to select part of the graph. For example, run
 ### Project map and conventions
 
 - This is a static React + TypeScript single-page site. There is no backend, API, or required environment variable.
-- `src/main.tsx` mounts `Entry.tsx`; `src/app/` composes the single public site, layout and route compatibility. The removed `/designs/ink-study` path renders the noindex not-found page.
+- `src/main.tsx` mounts `App.tsx`; `src/app/` composes the single public site, layout and route compatibility. The removed `/designs/ink-study` path renders the noindex not-found page.
 - `src/sections/` contains public page sections; `src/features/portfolio/` owns the gallery, artwork viewer, its data, and interaction state. Shared artist/contact content lives in `src/content/site.ts`, motion in `src/motion/`, and site-wide classes in `src/styles/site.ts`.
 - `src/components/ui/` contains shared shadcn/Radix controls and the Embla carousel. `src/assets/images/` contains the WebP artwork.
 - `src/global.css` owns Tailwind v4, the global fixed dark theme, local fonts and semantic tokens. Use `DESIGN.md` and `docs/component-system.md` as the visual/component standard. DaisyUI has been removed; use shared primitives instead of introducing another control implementation.

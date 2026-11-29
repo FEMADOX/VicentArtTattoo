@@ -1,6 +1,6 @@
 import * as m from 'motion/react-m'
 import { Button } from '@/components/ui/button'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 import artworks from '@/features/portfolio/data/artworks'
 
@@ -17,7 +17,7 @@ const styles = {
 }
 
 const Identity = () => {
-  const { intro, hover } = useSiteMotion()
+  const { intro, hover } = useSiteMotionContext()
 
   return (
     <div className="col-start-2 min-w-0 [@media(width<=700px)]:col-auto">
@@ -43,7 +43,7 @@ const Identity = () => {
 
 const HeroArtwork = () => {
   const featured = artworks[0]
-  const { image } = useSiteMotion()
+  const { image } = useSiteMotionContext()
 
   return (
     <m.figure {...image(0.16)} className={styles.featuredWork}>

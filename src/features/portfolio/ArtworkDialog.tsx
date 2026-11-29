@@ -3,7 +3,7 @@ import * as motion from 'motion/react-m'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import portfolioStyles from './styles'
 
 type ArtworkDialogProps = {
@@ -19,7 +19,7 @@ type ArtworkDialogProps = {
 }
 
 const ArtworkDialog = ({ title, image, caption = image.alt, children, actions, open, onClose, onKeyDown, returnFocus }: ArtworkDialogProps) => {
-  const { enabled } = useSiteMotion()
+  const { enabled } = useSiteMotionContext()
   return (
     <Dialog open={open} onOpenChange={next => { if (!next) onClose() }}>
       <DialogContent

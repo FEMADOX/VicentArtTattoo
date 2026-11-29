@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 import { getViewIndex, validateTattooSequence } from '../../../src/features/portfolio/utils/ink-views'
+import type { TattooImage } from '../../../src/features/portfolio/types'
 import type {
-  TattooImage,
   TattooViewFrame,
   TattooViewSequence
 } from '../../../src/features/portfolio/utils/ink-views'

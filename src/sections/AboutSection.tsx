@@ -1,6 +1,6 @@
 import * as m from 'motion/react-m'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { useSiteMotion } from '@/motion/useSiteMotion'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 import { artistImage, biography, philosophy } from '@/content/site'
 
@@ -12,7 +12,7 @@ const styles = {
 }
 
 const AboutSection = () => {
-  const { reveal } = useSiteMotion()
+  const { reveal } = useSiteMotionContext()
 
   return (
     <section id="about" aria-labelledby="about-heading" className={siteStyles.section}>
@@ -27,7 +27,12 @@ const AboutSection = () => {
             <p className={`${siteStyles.profession} text-sm/[inherit] [@media(width<=700px)]:text-sm/[inherit]`}>Tattoo artist · New Port Richey</p>
           </m.header>
           <m.div {...reveal(0.08)}><p className={siteStyles.copy}>{biography}</p></m.div>
-          <Accordion type="multiple" className={styles.philosophy}><AccordionItem value="philosophy"><AccordionTrigger>My philosophy</AccordionTrigger><AccordionContent><p className={siteStyles.copy}>{philosophy}</p></AccordionContent></AccordionItem></Accordion>
+          <Accordion type="multiple" className={styles.philosophy}>
+            <AccordionItem value="philosophy">
+              <AccordionTrigger>My philosophy</AccordionTrigger>
+              <AccordionContent><p className={siteStyles.copy}>{philosophy}</p></AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
       </div>
     </section>
