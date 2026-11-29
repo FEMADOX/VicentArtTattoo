@@ -19,15 +19,15 @@ Local route compatibility replaces the URL through the History API and preserves
 
 ## Implementation and interactions
 
-- `src/Entry.tsx` mounts the public site and imports `global.css`, which provides Tailwind, fonts and theme tokens.
+- `src/App.tsx` mounts the public site and imports `global.css`, which provides Tailwind, fonts and theme tokens.
 - `src/app/` composes the public navigation, page and footer and handles compatibility routes.
 - `src/sections/` contains the public page sections; `src/features/portfolio/` owns artwork interactions, data and viewer state. Shared artist/contact content, motion behavior and site-wide classes live in `src/content/`, `src/motion/` and `src/styles/`.
-- `src/components/ui/` contains the shared shadcn/Radix controls and Embla carousel. Only an opened recording loads its video, and drawing data loads after the visitor chooses Play drawing.
+- `src/components/ui/` contains the shared shadcn/Radix controls and Embla carousel. Only an opened recording loads its video. Drawing data loads as a work enters view; Play drawing and Retry drawing remain available when needed.
 - Motion provides staggered entrances, image reveals, scroll effects, cursor and press responses, reading progress and dialog transitions. Reduced-motion preference is respected on load and when changed while the page is open.
 - The image viewer preserves full images, manual button and arrow-key navigation, Escape to close, and focus restoration. During its exit animation, the modal remains active until the native dialog closes.
 - The mobile menu uses a native dialog, and booking questions use `details/summary`. The skip-to-content link and visible focus are retained.
 - Deposit policies appear before the contact options. Links reuse the project's account names, email and phone number. Social account ownership still needs confirmation before publication.
-- `vercel.json` configures permanent redirects from the four legacy base paths to the home page. The study and legacy section paths use the SPA rewrite; `Entry.tsx` renders the removed study path as a noindex not-found page. See [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json#redirects). This configuration does not deploy the site.
+- `vercel.json` configures permanent redirects from the four legacy base paths to the home page. The study and legacy section paths use the SPA rewrite; `App.tsx` renders the removed study path as a noindex not-found page. See [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json#redirects). This configuration does not deploy the site.
 
 ## Styling and tests
 

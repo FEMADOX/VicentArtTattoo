@@ -111,17 +111,19 @@ See [routes, interactions and validation](docs/design-previews.md). Run `rtk vp 
 index.html                 Page metadata and HTML entry point
 public/logo.svg            Logo
 src/main.tsx               React mount
-src/Entry.tsx              Public entry point and route compatibility
+src/App.tsx                Public entry point and route compatibility
 src/app/                   Site composition, layout and route handling
 src/sections/              Public page sections
 src/features/portfolio/    Gallery, artwork viewer, data and interaction state
   data/                    Artwork collection, drawing data and video studies
   viewer/                  Drawing animation and recorded-view components
-    hooks/                 Drag, drawing playback and image/video view state
+    hooks/                 Drawing controller, playback, drag and image/video state
+  types.ts                 Shared tattoo image contract
   utils/                   Drawing, timeline and recorded-view calculations
   styles.ts                Shared gallery and artwork-dialog class constants
 src/components/ui/         Shared shadcn/Radix primitives and carousel
 src/content/site.ts        Shared artist and contact content
+src/contexts/              Shared motion context and consumer hook
 src/motion/                Shared motion behavior and feature loading
 src/styles/site.ts         Shared site class constants
 src/assets/images/         WebP images and their exports
@@ -137,6 +139,8 @@ tests/fixtures/ink-views/   Vite-served viewer fixture and synthetic images
 ```
 
 Shared artist and contact content lives in `src/content/site.ts`; portfolio data lives with its feature. Keep public copy in English unless a language change is explicitly requested.
+
+`InkDrawing` composes the drawing controls, frame and surface. Its controller hook owns playback and viewer state, while `InkDrawingSvg` renders the animated SVG, masks and needle. `PreparedTattooDrawing` loads and validates drawing data and preserves the original photo and retry action when loading fails.
 
 ## Module exports
 
