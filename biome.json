@@ -1,0 +1,122 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": false,
+    "defaultBranch": "main"
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!.git",
+      "!.next",
+      "!.vite",
+      "!.codegraph",
+      "!.stitch",
+      "!.playwright-mcp",
+      "!.playwright-results",
+      "!.playwright-report",
+      "!.impeccable",
+      "!.local-media",
+      "!.local-tools",
+      "!codegraph.json",
+      "!scripts/tattoo-video/README.md",
+      "!dist",
+      "!build",
+      "!coverage",
+      "!.vitest",
+      "!next-env.d.ts",
+      "!node_modules",
+      "!!DESIGN.md",
+      "!!.agents",
+      "!.claude",
+      "!.continue",
+      "!.junie",
+      "src/components/cv",
+      "!src/components/ui",
+      "!src/lib",
+      "!src/assets/tattoo-video-manifest.json",
+      "!**/*.html",
+      "!public"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "lineEnding": "auto"
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "noUnusedVariables": {
+          "fix": "safe",
+          "level": "on",
+          "options": {
+            "ignoreRestSiblings": false,
+            "ignoreUsingDeclarations": null
+          }
+        },
+        "noUnusedFunctionParameters": {
+          "fix": "safe",
+          "level": "on",
+          "options": {
+            "ignoreRestSiblings": false
+          }
+        },
+        "noUnusedImports": "error",
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "error"
+      },
+      "suspicious": {
+        "noExplicitAny": "off"
+      },
+      "style": {
+        "useConst": "error",
+        "useImportType": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "vite": "Import Vite APIs from vite-plus instead."
+            }
+          }
+        }
+      },
+      "a11y": {
+        "useKeyWithClickEvents": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "semicolons": "asNeeded",
+      "trailingCommas": "none",
+      "arrowParentheses": "asNeeded"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
+}

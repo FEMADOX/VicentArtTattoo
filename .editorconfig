@@ -2,7 +2,7 @@ root = true
 
 [*]
 charset = utf-8
-# Oxfmt selects native line endings, matching Biome's lineEnding: auto.
+# Biome's lineEnding: auto uses native line endings.
 end_of_line = unset
 insert_final_newline = true
 indent_style = space

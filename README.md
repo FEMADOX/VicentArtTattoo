@@ -31,6 +31,9 @@ Vite prints the local address in the terminal when the server starts.
 rtk vpr check
 rtk vpr tsc
 rtk vpr check-all
+rtk vpr format
+rtk vpr format:check
+rtk vpr lint:fix
 rtk vpr lint:tailwind
 rtk vpr lint:tailwind:fix
 rtk vpr test
@@ -48,26 +51,20 @@ Sections in `src/sections/` and the portfolio feature in `src/features/portfolio
 
 ## Formatting
 
-Style is configured in `vite.config.ts` and run through Vite+. [Stylistic](https://eslint.style/) runs as an Oxlint plugin for JavaScript and TypeScript; [Oxfmt](https://viteplus.dev/guide/fmt) formats CSS, JSON and the other enabled file types.
+Biome is the project's linter and formatter; its configuration is in `biome.json`. Vite+ remains responsible for the dev server, builds, tests and task runner.
 
 ```powershell
 rtk vpr format
 rtk vpr format:check
 ```
 
-The `standardTsStyle` profile follows a [StandardJS](https://standardjs.com/rules.html)-inspired style: two spaces, single quotes, no semicolons or optional trailing commas, spaces inside object braces, optional parentheses for arrow parameters, and a final newline. It also requires `function name ()`, anonymous functions, and a space before method parentheses. TypeScript keeps its type annotations; JSX uses double quotes.
+Biome uses two spaces, single quotes in JavaScript and TypeScript, no semicolons, no trailing commas, double quotes in JSX, and an 80-column line width. TypeScript keeps its type annotations. Biome also organizes imports and checks the supported Markdown, CSS, JSON and YAML files selected by `biome.json`.
 
-Oxfmt excludes JS/TS because its printer would remove that space. Each file has a single style owner. In VS Code, saving JS/TS runs `source.fixAll.oxc`; Oxc formatting remains enabled for other file types. `format` runs `vp check --fix`, applying formatting and safe lint fixes; `format:check` validates both without writing. Hooks and CI use the same profile.
+`format` runs `biome check --write`, applying formatting, safe lint fixes, and import organization. `format:check` runs `biome ci` without writing. Warning severities follow `biome.json`. VS Code uses the Biome extension for formatting and fix-on-save, and the pre-commit hook and CI use the same configuration.
 
-Stylistic enforces style rules but does not automatically wrap every line at 80 columns like Oxfmt. The editor keeps that guide, and Oxfmt applies it to the formats it owns. This profile is not equivalent to running `ts-standard`; Oxlint and TypeScript still enforce quality and type rules.
+`lint:fix` runs Biome's safe lint fixes without formatting. `vpr check-all` adds the TypeScript build check and Tailwind class lint; `vpr tsc` remains the full TypeScript type check because Biome does not replace it.
 
-Oxlint applies one fix pass. Overlapping fixes may leave fixable issues and return an error; run `vpr format` again, then check with `vpr format:check`. This [limitation on successive fixes](https://github.com/oxc-project/oxc/issues/16118) can also affect editor actions. Hooks and CI reject remaining issues.
-
-`lineEnding: auto` uses CRLF on Windows and LF on other systems; Git normalizes text, and CI configures checkout line endings by operating system. Hooks use LF.
-
-Biome exclusions are shared through `formatIgnorePatterns`, including `src/components/ui`, `src/lib` and `public`. They apply to Oxfmt and the Oxlint style override; quality rules keep their previous scope. HTML remains excluded: full-document HTML formatting is opt-in in Biome and is not enabled in `biome.json`. Project artifact and tooling exclusions are preserved as well.
-
-`biome.json` is retained as a reference. Its lint rules and `organizeImports` action belong to Biome's analyzer and are not formatter options. Oxfmt still respects `.gitignore`, even though Biome sets `vcs.useIgnoreFile: false`. The two engines may format some expressions differently despite sharing preferences.
+Biome's file scope and generated/tooling exclusions are defined in `biome.json`. HTML is excluded; generated files and project artifacts stay outside formatter and lint runs. `lineEnding: auto` selects native line endings, and CI configures Git checkout accordingly.
 
 ## CodeGraph
 
@@ -151,15 +148,15 @@ For example, [portfolio styles](src/features/portfolio/styles.ts) exports one cl
 ```typescript
 const portfolioStyles = {
   // Shared gallery and artwork-dialog classes.
-};
+}
 
-export default portfolioStyles;
+export default portfolioStyles
 ```
 
 Its consumers import it directly:
 
 ```typescript
-import portfolioStyles from "./styles";
+import portfolioStyles from './styles'
 ```
 
 ## Component system
