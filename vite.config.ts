@@ -34,7 +34,7 @@ export default defineConfig({
     exclude: ['tests/e2e/**']
   },
   staged: {
-    '!{.agents,.claude,.aiassistant,.continue,.junie,.stitch}/**':
+    '!{.agents,.claude,.aiassistant,.continue,.junie,.stitch,.impeccable}/**':
       'biome check --write'
   },
   plugins: lazyPlugins(() => [react({ compiler: true }), tailwindcss()]),
