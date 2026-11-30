@@ -9,7 +9,12 @@ const valid = {
 describe('tattoo drawing data boundary', () => {
   it('accepts nonempty geometry and a finite positive fill width', () => {
     expect(parseTattooDrawing(valid)).toEqual(valid)
-    expect(parseTattooDrawing({ ...valid, fill: { ...valid.fill, strokeWidth: Number.MIN_VALUE } }).fill.strokeWidth).toBe(Number.MIN_VALUE)
+    expect(
+      parseTattooDrawing({
+        ...valid,
+        fill: { ...valid.fill, strokeWidth: Number.MIN_VALUE }
+      }).fill.strokeWidth
+    ).toBe(Number.MIN_VALUE)
   })
 
   it.each([
@@ -23,7 +28,12 @@ describe('tattoo drawing data boundary', () => {
     expect(() => parseTattooDrawing(value)).toThrow('Invalid drawing data')
   })
 
-  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY, '2'])('rejects invalid fill width: %s', strokeWidth => {
-    expect(() => parseTattooDrawing({ ...valid, fill: { ...valid.fill, strokeWidth } })).toThrow('Invalid drawing data')
-  })
+  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY, '2'])(
+    'rejects invalid fill width: %s',
+    strokeWidth => {
+      expect(() =>
+        parseTattooDrawing({ ...valid, fill: { ...valid.fill, strokeWidth } })
+      ).toThrow('Invalid drawing data')
+    }
+  )
 })

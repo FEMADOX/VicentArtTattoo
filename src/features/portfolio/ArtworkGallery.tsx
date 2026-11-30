@@ -1,19 +1,50 @@
-import { useState } from 'react'
-import type { KeyboardEvent } from 'react'
-import * as motion from 'motion/react-m'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import PortfolioPreview from './PortfolioRail'
-import artworks from './data/artworks'
-import cn from '@/lib/utils'
-import { useSiteMotionContext } from '@/contexts/useSiteMotion'
-import portfolioStyles from './styles'
+import { useInView } from 'motion/react'
+import * as motion from 'motion/react-m'
+import type { KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { useSiteMotionContext } from '@/contexts/useSiteMotion'
+import cn from '@/lib/utils'
+import siteStyles from '@/styles/site'
 import ArtworkDialog from './ArtworkDialog'
+import artworks from './data/artworks'
 import type { PortfolioWork } from './data/portfolio-works'
+import portfolioStyles from './styles'
 import TattooDrawReveal from './viewer/TattooDrawReveal'
 
-type ArtworkGalleryProps = {
-  works?: readonly PortfolioWork[] | undefined
+type ArtworkDrawingProps = {
+  artwork: PortfolioWork
+}
+
+const ArtworkDrawing = ({ artwork }: ArtworkDrawingProps) => {
+  const frame = useRef<HTMLDivElement>(null)
+  const visible = useInView(frame, { margin: '300px', once: true })
+  return (
+    <div
+      ref={frame}
+      className="min-w-0 overflow-hidden border border-border bg-card"
+    >
+      {visible ? (
+        <TattooDrawReveal
+          image={artwork}
+          video={artwork.video}
+          drawingUrl={artwork.drawingUrl}
+          inDialog
+        />
+      ) : (
+        <img
+          className="block h-auto w-full object-contain"
+          src={artwork.src}
+          alt={artwork.alt}
+          width={artwork.width}
+          height={artwork.height}
+          loading="lazy"
+          decoding="async"
+        />
+      )}
+    </div>
+  )
 }
 
 type ArtworkCardProps = {
@@ -23,25 +54,42 @@ type ArtworkCardProps = {
   onOpen: (index: number, element: HTMLButtonElement) => void
 }
 
-const ArtworkCard = ({ artwork, index, reveal, onOpen }: ArtworkCardProps) =>
-  (
-    <motion.button
-      {...(index < 4 ? {} : reveal((index % 3) * 0.06))}
-      type="button"
-      className={cn(portfolioStyles.artwork, index < 4 && 'focus-visible:-outline-offset-2')}
-      onClick={event => onOpen(index, event.currentTarget)}
+const ArtworkCard = ({ artwork, index, reveal, onOpen }: ArtworkCardProps) => (
+  <motion.article
+    {...reveal((index % 2) * 0.08)}
+    data-gallery-work={artwork.id}
+    className="min-w-0"
+  >
+    <h4 className="mb-3 text-xl">
+      {artwork.title ?? `Piece ${String(artwork.id).padStart(2, '0')}`}
+    </h4>
+    <ArtworkDrawing artwork={artwork} />
+    <Button
+      variant="outline"
+      className="mt-4"
       aria-haspopup="dialog"
-      aria-label={(artwork.video ? 'Explore recorded views for piece ' : 'Enlarge piece ') + artwork.id + ': ' + artwork.alt}
+      aria-label={`View original: ${artwork.alt}`}
+      onClick={event => onOpen(index, event.currentTarget)}
     >
-      <img className={portfolioStyles.artworkImage} src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} loading="lazy" decoding="async" />
-      <span className={portfolioStyles.artworkCaption}><span>{artwork.title ?? 'Piece ' + String(artwork.id).padStart(2, '0')}</span><span>{artwork.video ? 'Explore recorded views' : 'View full image'} <ArrowRight size={16} aria-hidden="true" /></span></span>
-    </motion.button>
-  )
+      View original <ArrowRight size={16} aria-hidden="true" />
+    </Button>
+  </motion.article>
+)
 
-function getArtworkDialogBody (artwork: PortfolioWork, drawingActive: boolean) {
-  if (!artwork.video && !drawingActive) return undefined
-  return <TattooDrawReveal key={artwork.id} image={artwork} video={artwork.video} drawingUrl={artwork.drawingUrl} playOnMount={drawingActive} inDialog />
-}
+const getArtworkDialogBody = (
+  artwork: PortfolioWork,
+  drawingActive: boolean
+) =>
+  !artwork.video && !drawingActive ? undefined : (
+    <TattooDrawReveal
+      key={artwork.id}
+      image={artwork}
+      video={artwork.video}
+      drawingUrl={artwork.drawingUrl}
+      playOnMount={drawingActive}
+      inDialog
+    />
+  )
 
 type ArtworkDialogControlsProps = {
   artwork: PortfolioWork
@@ -53,17 +101,58 @@ type ArtworkDialogControlsProps = {
   onNavigate: (index: number) => void
 }
 
-const ArtworkDialogControls = ({ artwork, activeIndex, length, drawingActive, enabled, onDraw, onNavigate }: ArtworkDialogControlsProps) =>
-  (
-    <div className="grid gap-3">
-      {!artwork.video && !drawingActive ? <Button variant="outline" onClick={onDraw} disabled={!enabled}>Play drawing</Button> : null}
-      <div className={portfolioStyles.lightboxControls}>
-        <Button variant="outline" size="sm" className="justify-self-start" aria-label="Previous" disabled={activeIndex === 0} onClick={() => onNavigate(activeIndex - 1)}><ArrowLeft data-icon="inline-start" aria-hidden="true" /><span className="hidden min-[360px]:inline [@media(height<=500px)]:hidden">Previous</span></Button>
-        <span className="whitespace-nowrap font-mono text-xs text-muted-foreground tabular-nums">{activeIndex + 1} / {length}</span>
-        <Button variant="outline" size="sm" className="justify-self-end" aria-label="Next" disabled={activeIndex === length - 1} onClick={() => onNavigate(activeIndex + 1)}><span className="hidden min-[360px]:inline [@media(height<=500px)]:hidden">Next</span><ArrowRight data-icon="inline-end" aria-hidden="true" /></Button>
-      </div>
+const ArtworkDialogControls = ({
+  artwork,
+  activeIndex,
+  length,
+  drawingActive,
+  enabled,
+  onDraw,
+  onNavigate
+}: ArtworkDialogControlsProps) => (
+  <div className="grid gap-3">
+    {!artwork.video && !drawingActive ? (
+      <Button variant="outline" onClick={onDraw} disabled={!enabled}>
+        Play drawing
+      </Button>
+    ) : null}
+    <div className={portfolioStyles.lightboxControls}>
+      <Button
+        variant="outline"
+        size="sm"
+        className="justify-self-start"
+        aria-label="Previous"
+        disabled={activeIndex === 0}
+        onClick={() => onNavigate(activeIndex - 1)}
+      >
+        <ArrowLeft data-icon="inline-start" aria-hidden="true" />
+        <span className="hidden min-[360px]:inline [@media(height<=500px)]:hidden">
+          Previous
+        </span>
+      </Button>
+      <span className="whitespace-nowrap font-mono text-xs text-muted-foreground tabular-nums">
+        {activeIndex + 1} / {length}
+      </span>
+      <Button
+        variant="outline"
+        size="sm"
+        className="justify-self-end"
+        aria-label="Next"
+        disabled={activeIndex === length - 1}
+        onClick={() => onNavigate(activeIndex + 1)}
+      >
+        <span className="hidden min-[360px]:inline [@media(height<=500px)]:hidden">
+          Next
+        </span>
+        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+      </Button>
     </div>
-  )
+  </div>
+)
+
+type ArtworkGalleryProps = {
+  works?: readonly PortfolioWork[] | undefined
+}
 
 const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const collection: readonly PortfolioWork[] = works ?? artworks
@@ -74,20 +163,24 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const selected = collection.at(activeIndex)
   const { enabled, reveal } = useSiteMotionContext()
 
-  function openArtwork (index: number, element: HTMLButtonElement) {
+  function openArtwork(index: number, element: HTMLButtonElement) {
     setTrigger(element)
     setActiveIndex(index)
     setDrawingActive(false)
     setOpen(true)
   }
 
-  function navigate (index: number) {
+  function navigate(index: number) {
     setActiveIndex(index)
     setDrawingActive(false)
   }
 
-  function handleArrowKey (event: KeyboardEvent<HTMLDivElement>) {
-    if (event.target instanceof Element && event.target.closest('[role="slider"]')) return
+  function handleArrowKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('[role="slider"]')
+    )
+      return
     if (event.key === 'ArrowRight' && activeIndex < collection.length - 1) {
       event.preventDefault()
       navigate(activeIndex + 1)
@@ -97,19 +190,75 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
     }
   }
 
-  function close () {
+  function close() {
     setOpen(false)
     setDrawingActive(false)
   }
 
-  const cards = collection.map((artwork, index) => <ArtworkCard key={artwork.id} artwork={artwork} index={index} reveal={reveal} onOpen={openArtwork} />)
-  const body = selected && open ? getArtworkDialogBody(selected, drawingActive) : undefined
+  const cards = collection.map((artwork, index) => (
+    <ArtworkCard
+      key={artwork.id}
+      artwork={artwork}
+      index={index}
+      reveal={reveal}
+      onOpen={openArtwork}
+    />
+  ))
+  const movement = cards.filter((_, index) => collection[index]?.video)
+  const still = collection
+    .filter(work => !work.video)
+    .sort((a, b) => a.id - b.id)
+    .map(artwork => cards[collection.indexOf(artwork)])
+  const body =
+    selected && open ? getArtworkDialogBody(selected, drawingActive) : undefined
 
   return (
     <>
-      <PortfolioPreview>{cards}</PortfolioPreview>
+      <div className="grid gap-16 max-[720px]:gap-12">
+        <section aria-labelledby="life-movement-heading">
+          <h3
+            id="life-movement-heading"
+            className={cn(siteStyles.heading, 'mb-8 text-2xl')}
+          >
+            Life movement
+          </h3>
+          <div className="grid grid-cols-2 items-start gap-10 max-[720px]:grid-cols-1 max-[720px]:gap-12">
+            {movement}
+          </div>
+        </section>
+        <section aria-labelledby="still-tattoos-heading">
+          <h3
+            id="still-tattoos-heading"
+            className={cn(siteStyles.heading, 'mb-8 text-2xl')}
+          >
+            Still tattoos
+          </h3>
+          <div className="grid grid-cols-3 items-start gap-8 max-[1000px]:grid-cols-2 max-[720px]:grid-cols-1 max-[720px]:gap-6">
+            {still}
+          </div>
+        </section>
+      </div>
       {selected && (
-        <ArtworkDialog title="Original tattoo work" image={selected} caption={'Piece ' + selected.id + ': ' + (selected.title ?? selected.alt)} actions={<ArtworkDialogControls artwork={selected} activeIndex={activeIndex} length={collection.length} drawingActive={drawingActive} enabled={enabled} onDraw={() => setDrawingActive(true)} onNavigate={navigate} />} open={open} onClose={close} onKeyDown={handleArrowKey} returnFocus={() => trigger?.focus({ preventScroll: true })}>
+        <ArtworkDialog
+          title="Original tattoo work"
+          image={selected}
+          caption={`Piece ${selected.id}: ${selected.title ?? selected.alt}`}
+          actions={
+            <ArtworkDialogControls
+              artwork={selected}
+              activeIndex={activeIndex}
+              length={collection.length}
+              drawingActive={drawingActive}
+              enabled={enabled}
+              onDraw={() => setDrawingActive(true)}
+              onNavigate={navigate}
+            />
+          }
+          open={open}
+          onClose={close}
+          onKeyDown={handleArrowKey}
+          returnFocus={() => trigger?.focus({ preventScroll: true })}
+        >
           {body}
         </ArtworkDialog>
       )}

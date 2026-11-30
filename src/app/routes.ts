@@ -1,7 +1,7 @@
 export type SiteRoute =
-  | { type: 'home' } |
-  { type: 'redirect', section: string } |
-  { type: 'not-found' }
+  | { type: 'home' }
+  | { type: 'redirect'; section: string }
+  | { type: 'not-found' }
 
 export const legacyRoutes = [
   ['/designs', ''],
@@ -13,7 +13,7 @@ export const legacyRoutes = [
   ['/designs/c/contact', 'contact']
 ] as const
 
-export function resolveSiteRoute (pathname: string): SiteRoute {
+export function resolveSiteRoute(pathname: string): SiteRoute {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (path === '/') return { type: 'home' }
   for (const [legacyPath, section] of legacyRoutes) {
@@ -22,6 +22,6 @@ export function resolveSiteRoute (pathname: string): SiteRoute {
   return { type: 'not-found' }
 }
 
-export function legacyHref (section: string, search = '', hash = '') {
-  return '/' + search + (hash || (section ? '#' + section : ''))
+export function legacyHref(section: string, search = '', hash = '') {
+  return `/${search}${hash || (section ? `#${section}` : '')}`
 }

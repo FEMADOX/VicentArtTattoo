@@ -30,18 +30,13 @@
         "referenceTime": 4.5,
         "duration": 9,
         "fps": 30,
-        "cuts": [
-          6.5
-        ]
+        "cuts": [6.5]
       },
       "provenance": {
         "source": "CugRUrrrDlc.mp4",
         "sourceSha256": "1f653204e908736af6c4859e61095b6b56089cb2307938f0d50d20e77ab7e09b",
         "sourceDuration": 64.478957,
-        "sourceDimensions": [
-          720,
-          1280
-        ],
+        "sourceDimensions": [720, 1280],
         "segments": [
           {
             "start": 11.1,
@@ -91,18 +86,13 @@
         "referenceTime": 4.3,
         "duration": 7.2,
         "fps": 30,
-        "cuts": [
-          5.3
-        ]
+        "cuts": [5.3]
       },
       "provenance": {
         "source": "DQHuFwWDmzR.mp4",
         "sourceSha256": "c4c2e3d5376aac2f9961ae8757bd969002fe2f80f032ea08a93134785e841afd",
         "sourceDuration": 60.113605,
-        "sourceDimensions": [
-          720,
-          1280
-        ],
+        "sourceDimensions": [720, 1280],
         "segments": [
           {
             "start": 8.5,
@@ -152,18 +142,13 @@
         "referenceTime": 1.1,
         "duration": 3.9,
         "fps": 30,
-        "cuts": [
-          2.6
-        ]
+        "cuts": [2.6]
       },
       "provenance": {
         "source": "DfL3ikluRzc.mp4",
         "sourceSha256": "c107bc51428b3753ab3cae61281c6891075bfe902aa06f49dfe151e09bc07b92",
         "sourceDuration": 35.593333,
-        "sourceDimensions": [
-          720,
-          1280
-        ],
+        "sourceDimensions": [720, 1280],
         "segments": [
           {
             "start": 4.1,
@@ -219,10 +204,7 @@
         "source": "DURo4dTjc6g.mp4",
         "sourceSha256": "a89722ba4a805584ec0bcbfd0d52c81711608cc69b77f997ab68b28fbbe04e85",
         "sourceDuration": 33.224898,
-        "sourceDimensions": [
-          720,
-          1280
-        ],
+        "sourceDimensions": [720, 1280],
         "segments": [
           {
             "start": 0.3,
