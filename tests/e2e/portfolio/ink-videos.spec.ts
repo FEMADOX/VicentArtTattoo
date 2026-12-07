@@ -11,11 +11,10 @@ async function openStudy(page: Page, reducedMotion = false) {
   })
   await page.goto('/#portfolio')
   await page
-    .locator('[data-gallery-work="1"]')
+    .locator('[data-gallery-work="9"]')
     .getByRole('button', { name: /^View original:/ })
     .click()
   const panel = page.getByRole('dialog', { name: 'Original tattoo work' })
-  await panel.getByRole('button', { name: 'Next', exact: true }).click()
   await expect(panel).toBeVisible()
   if (!reducedMotion) {
     await panel
@@ -259,7 +258,7 @@ test('original photo toggles within the gallery and Escape restores focus', asyn
   await expect(panel).toHaveCount(0)
   await expect(
     page
-      .locator('[data-gallery-work="1"]')
+      .locator('[data-gallery-work="9"]')
       .getByRole('button', { name: /^View original:/ })
   ).toBeFocused()
 })
@@ -354,18 +353,18 @@ test('gallery navigation replaces pending media and opens every recorded piece',
       'loading'
     )
     await intercepted.promise
-    for (let piece = 3; piece <= 12; piece += 1) {
+    for (let piece = 2; piece <= 12; piece += 1) {
       await panel.getByRole('button', { name: 'Next', exact: true }).click()
       await expect(
         panel.getByText(`${piece} / 12`, { exact: true })
       ).toBeVisible()
-      if ([3, 11, 12].includes(piece)) {
+      if ([2, 3, 4].includes(piece)) {
         await expectVideoReady(panel)
         await expect(panel.locator('[data-video-state]:visible')).toHaveCount(1)
       } else await expect(videoFrame(panel)).toHaveCount(0)
     }
     pending.resolve(undefined)
-    for (let piece = 11; piece >= 2; piece -= 1) {
+    for (let piece = 11; piece >= 1; piece -= 1) {
       await panel.getByRole('button', { name: 'Previous', exact: true }).click()
     }
     await expectVideoReady(panel)
