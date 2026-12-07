@@ -160,7 +160,12 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const [open, setOpen] = useState(false)
   const [drawingActive, setDrawingActive] = useState(false)
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
-  const selected = collection.at(activeIndex)
+  const movementWorks = collection.filter(work => work.video)
+  const stillWorks = collection
+    .filter(work => !work.video)
+    .sort((a, b) => a.id - b.id)
+  const displayCollection = [...movementWorks, ...stillWorks]
+  const selected = displayCollection.at(activeIndex)
   const { enabled, reveal } = useSiteMotionContext()
 
   function openArtwork(index: number, element: HTMLButtonElement) {
@@ -181,7 +186,10 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
       event.target.closest('[role="slider"]')
     )
       return
-    if (event.key === 'ArrowRight' && activeIndex < collection.length - 1) {
+    if (
+      event.key === 'ArrowRight' &&
+      activeIndex < displayCollection.length - 1
+    ) {
       event.preventDefault()
       navigate(activeIndex + 1)
     } else if (event.key === 'ArrowLeft' && activeIndex > 0) {
@@ -195,7 +203,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
     setDrawingActive(false)
   }
 
-  const cards = collection.map((artwork, index) => (
+  const cards = displayCollection.map((artwork, index) => (
     <ArtworkCard
       key={artwork.id}
       artwork={artwork}
@@ -204,11 +212,8 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
       onOpen={openArtwork}
     />
   ))
-  const movement = cards.filter((_, index) => collection[index]?.video)
-  const still = collection
-    .filter(work => !work.video)
-    .sort((a, b) => a.id - b.id)
-    .map(artwork => cards[collection.indexOf(artwork)])
+  const movement = cards.slice(0, movementWorks.length)
+  const still = cards.slice(movementWorks.length)
   const body =
     selected && open ? getArtworkDialogBody(selected, drawingActive) : undefined
 
@@ -247,7 +252,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
             <ArtworkDialogControls
               artwork={selected}
               activeIndex={activeIndex}
-              length={collection.length}
+              length={displayCollection.length}
               drawingActive={drawingActive}
               enabled={enabled}
               onDraw={() => setDrawingActive(true)}

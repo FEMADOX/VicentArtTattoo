@@ -35,7 +35,7 @@ for (const viewport of viewports) {
     async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       const first = page
-        .locator('[data-gallery-work="1"]')
+        .locator('[data-gallery-work="9"]')
         .getByRole('button', { name: /^View original:/ })
       const dialog = page.getByRole('dialog', { name: 'Original tattoo work' })
       const image = dialog.getByRole('img')
@@ -59,11 +59,19 @@ for (const viewport of viewports) {
 
       // Cover every piece once; other viewports only need a layout transition.
       const pieceCount = viewport.width === 320 ? 12 : 2
-      let reference: unknown
+      let reference: {
+        x: number
+        y: number
+        width: number
+        height: number
+      } | null = null
+      const displayOrder = [9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8]
       for (let piece = 1; piece <= pieceCount; piece += 1) {
         if (piece > 1) await next.click()
+        const workId = displayOrder[piece - 1]
         const counter = dialog.getByText(`${piece} / 12`, { exact: true })
         await expect(counter).toBeVisible()
+        await expect(caption).toContainText(`Piece ${workId}:`)
         await expectCaptionVisible(caption)
         if (piece === 12) await expect(next).toBeDisabled()
 
@@ -73,7 +81,7 @@ for (const viewport of viewports) {
         expect(shell.y).toBeGreaterThanOrEqual(0)
         expect(shell.x + shell.width).toBeLessThanOrEqual(viewport.width + 1)
         expect(shell.y + shell.height).toBeLessThanOrEqual(viewport.height + 1)
-        if (reference === undefined) reference = shell
+        if (reference === null) reference = shell
         else expect(shell).toEqual(reference)
       }
 
@@ -103,7 +111,7 @@ test('recorded artwork preserves original image dimensions and restores its open
   await galleryTrigger.click()
   const dialog = page.getByRole('dialog', { name: 'Original tattoo work' })
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByText('2 / 12', { exact: true })).toBeVisible()
+  await expect(dialog.getByText('1 / 12', { exact: true })).toBeVisible()
   await dialog
     .getByRole('button', { name: 'Original photo', exact: true })
     .click()
