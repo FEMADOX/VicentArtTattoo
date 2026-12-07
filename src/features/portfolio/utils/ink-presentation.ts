@@ -13,14 +13,25 @@ const phaseLabels: Record<InkPhase, string> = {
   complete: 'Finished tattoo'
 }
 
-export function getStatusLabel (status: string, ready: boolean, phase: InkPhase, originalOnly: boolean) {
+export function getStatusLabel(
+  status: string,
+  ready: boolean,
+  phase: InkPhase,
+  originalOnly: boolean
+) {
   if (status === 'waiting') return ready ? 'Ready to draw' : 'Preparing image'
   if (status === 'complete' && originalOnly) return 'Original photograph'
   return phaseLabels[phase]
 }
 
-export function isOriginalShown (originalOnly: boolean, index: number, referenceIndex: number | undefined) {
-  return originalOnly && (referenceIndex === undefined || index === referenceIndex)
+export function isOriginalShown(
+  originalOnly: boolean,
+  index: number,
+  referenceIndex: number | undefined
+) {
+  return (
+    originalOnly && (referenceIndex === undefined || index === referenceIndex)
+  )
 }
 
 type InkPresentationArgs = {
@@ -33,7 +44,15 @@ type InkPresentationArgs = {
   index: number
 }
 
-export function getInkPresentation ({ enabled, ready, failed, originalVisible, status, referenceIndex, index }: InkPresentationArgs) {
+export function getInkPresentation({
+  enabled,
+  ready,
+  failed,
+  originalVisible,
+  status,
+  referenceIndex,
+  index
+}: InkPresentationArgs) {
   const renderable = ready && !failed
   const canReplay = enabled && renderable
   const originalOnly = originalVisible || failed
@@ -56,21 +75,37 @@ type InkDisplayStateArgs = {
   depthVisibility: 'visible' | 'hidden'
 }
 
-export function getInkDisplayState (sequence: TattooViewSequence | undefined, status: string, frame: TattooViewFrame, image: TattooImage): InkDisplayStateArgs {
+export function getInkDisplayState(
+  sequence: TattooViewSequence | undefined,
+  status: string,
+  frame: TattooViewFrame,
+  image: TattooImage
+): InkDisplayStateArgs {
   const exploring = sequence !== undefined && status === 'complete'
-  return { exploring, displayed: exploring ? frame : image, depthVisibility: sequence === undefined ? 'visible' : 'hidden' }
+  return {
+    exploring,
+    displayed: exploring ? frame : image,
+    depthVisibility: sequence === undefined ? 'visible' : 'hidden'
+  }
 }
 
-export const getViewIndexAttribute = (sequence: TattooViewSequence | undefined, index: number) =>
-  sequence !== undefined ? String(index) : undefined
+export const getViewIndexAttribute = (
+  sequence: TattooViewSequence | undefined,
+  index: number
+) => (sequence !== undefined ? String(index) : undefined)
 
-export const getDrawingState = (video: TattooVideoConfig | undefined, status: InkPlaybackStatus) =>
-  video === undefined ? undefined : status
+export const getDrawingState = (
+  video: TattooVideoConfig | undefined,
+  status: InkPlaybackStatus
+) => (video === undefined ? undefined : status)
 
-export const isViewInteractive = (status: InkPlaybackStatus, viewerOpen: boolean) =>
-  status === 'complete' && !viewerOpen
+export const isViewInteractive = (
+  status: InkPlaybackStatus,
+  viewerOpen: boolean
+) => status === 'complete' && !viewerOpen
 
 export const getVideoSource = (video: TattooVideoConfig | undefined) =>
   video?.sources.at(-1)?.src
 
-export const getDurationLabel = (speed: number) => (INK_DURATION / speed).toFixed(1) + ' s'
+export const getDurationLabel = (speed: number) =>
+  `${(INK_DURATION / speed).toFixed(1)} s`

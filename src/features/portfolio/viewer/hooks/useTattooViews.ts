@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import useAngleDrag from './useAngleDrag'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState
+} from 'react'
 import type { TattooImage } from '../../types'
 import type { TattooViewFrame, TattooViewSequence } from '../../utils/ink-views'
-import {
-  getViewIndex,
-  validateTattooSequence
-} from '../../utils/ink-views'
+import { getViewIndex, validateTattooSequence } from '../../utils/ink-views'
+import useAngleDrag from './useAngleDrag'
 
 type ViewOptions = {
   sequence?: TattooViewSequence | undefined
@@ -23,15 +26,24 @@ type ViewState = {
   error: string | null
 }
 
-function getValidation (image: TattooImage, sequence: TattooViewSequence | undefined) {
+function getValidation(
+  image: TattooImage,
+  sequence: TattooViewSequence | undefined
+) {
   return sequence ? validateTattooSequence(image, sequence) : null
 }
 
-function useTattooViews (options: ViewOptions) {
+function useTattooViews(options: ViewOptions) {
   const { image, sequence, visible, interactive } = options
   const validation = getValidation(image, sequence)
-  const key = JSON.stringify([image.src, image.srcSet, image.sizes,
-    image.width, image.height, sequence])
+  const key = JSON.stringify([
+    image.src,
+    image.srcSet,
+    image.sizes,
+    image.width,
+    image.height,
+    sequence
+  ])
   const latest = useRef({ options, key, validation })
   useLayoutEffect(() => {
     latest.current = { options, key, validation }
@@ -66,12 +78,13 @@ function useTattooViews (options: ViewOptions) {
     enabled: visible && interactive && Boolean(sequence) && !validation,
     onStart: () => {
       cancelPointer()
-      dragIndex.current = state.key === key ? state.index : sequence?.referenceIndex ?? 0
+      dragIndex.current =
+        state.key === key ? state.index : (sequence?.referenceIndex ?? 0)
     },
     onChange: (deltaX, width) => {
       const count = latest.current.options.sequence?.frames.length
       if (!count || width <= 0) return
-      const x = (dragIndex.current + 0.5) * width / count + deltaX
+      const x = ((dragIndex.current + 0.5) * width) / count + deltaX
       pending.current = { index: getViewIndex(x, width, count) }
       if (raf.current !== null) return
       raf.current = requestAnimationFrame(() => {
@@ -79,7 +92,8 @@ function useTattooViews (options: ViewOptions) {
         const next = pending.current
         pending.current = null
         const current = latest.current
-        if (next && current.options.visible && current.options.interactive) controller.current?.select(next.index, true)
+        if (next && current.options.visible && current.options.interactive)
+          controller.current?.select(next.index, true)
       })
     },
     onEnd: () => {
@@ -99,14 +113,18 @@ function useTattooViews (options: ViewOptions) {
     const { image: base, sequence: views } = current.options
     const reference = views?.referenceIndex ?? 0
 
-    const update = (patch: Partial<ViewState>) => setState(previous => {
-      const next = { ...previous, ...patch }
-      return previous.key === next.key && previous.frame === next.frame &&
-        previous.index === next.index && previous.ready === next.ready &&
-        previous.loading === next.loading && previous.error === next.error
-        ? previous
-        : next
-    })
+    const update = (patch: Partial<ViewState>) =>
+      setState(previous => {
+        const next = { ...previous, ...patch }
+        return previous.key === next.key &&
+          previous.frame === next.frame &&
+          previous.index === next.index &&
+          previous.ready === next.ready &&
+          previous.loading === next.loading &&
+          previous.error === next.error
+          ? previous
+          : next
+      })
 
     if (!visible || !views || current.validation) {
       if (current.key !== key) return
@@ -126,14 +144,17 @@ function useTattooViews (options: ViewOptions) {
     const { signal } = abortController
 
     let failed = false
-    let wanted = displayed.current.key === key ? displayed.current.index : reference
+    let wanted =
+      displayed.current.key === key ? displayed.current.index : reference
     let wantedDrag = false
     let wantedInteractive = false
     const cache = new Map<number, HTMLImageElement>()
     const active = new Map<number, HTMLImageElement>()
     const decoded = new Set<number>()
-    const queue = [wanted, ...views.frames.map((_, index) => index)
-      .filter(index => index !== wanted)]
+    const queue = [
+      wanted,
+      ...views.frames.map((_, index) => index).filter(index => index !== wanted)
+    ]
 
     const touch = (index: number, element: HTMLImageElement) => {
       cache.delete(index)
@@ -172,36 +193,43 @@ function useTattooViews (options: ViewOptions) {
       if (base.sizes) element.sizes = base.sizes
       if (frame.srcSet) element.srcset = frame.srcSet
       element.src = frame.src
-      void element.decode().then(() => {
-        if (signal.aborted || failed) return
-        if (!decodedDimensionsMatch(element, frame)) {
-          throw new Error('The view image dimensions do not match the original.')
-        }
-        active.delete(index)
-        touch(index, element)
-        decoded.add(index)
-        if (wanted === index) show(index)
-        pump()
-      }).catch(() => {
-        if (signal.aborted || failed) return
-        failed = true
-        stop()
-        update({
-          key,
-          frame: base,
-          index: reference,
-          ready: false,
-          loading: false,
-          error: 'Unable to load these views. The original photograph is shown.'
+      void element
+        .decode()
+        .then(() => {
+          if (signal.aborted || failed) return
+          if (!decodedDimensionsMatch(element, frame)) {
+            throw new Error(
+              'The view image dimensions do not match the original.'
+            )
+          }
+          active.delete(index)
+          touch(index, element)
+          decoded.add(index)
+          if (wanted === index) show(index)
+          pump()
         })
-      })
+        .catch(() => {
+          if (signal.aborted || failed) return
+          failed = true
+          stop()
+          update({
+            key,
+            frame: base,
+            index: reference,
+            ready: false,
+            loading: false,
+            error:
+              'Unable to load these views. The original photograph is shown.'
+          })
+        })
     }
 
     const pump = () => {
       if (signal.aborted || failed) return
       while (active.size < 2 && queue.length) {
         const index = queue.shift()
-        if (index === undefined || active.has(index) || cache.has(index)) continue
+        if (index === undefined || active.has(index) || cache.has(index))
+          continue
         load(index)
       }
       update({
@@ -211,8 +239,13 @@ function useTattooViews (options: ViewOptions) {
     }
 
     const request = (index: number, isDrag?: boolean) => {
-      if (signal.aborted || failed || !Number.isInteger(index) ||
-        !views.frames[index]) return
+      if (
+        signal.aborted ||
+        failed ||
+        !Number.isInteger(index) ||
+        !views.frames[index]
+      )
+        return
       wanted = index
       wantedDrag = isDrag === true
       wantedInteractive = true
@@ -231,7 +264,8 @@ function useTattooViews (options: ViewOptions) {
       freeze: dragOnly => {
         if (dragOnly && !wantedDrag) return
         // A late decode must not change the selected photo after a cancelled drag.
-        wanted = displayed.current.key === key ? displayed.current.index : reference
+        wanted =
+          displayed.current.key === key ? displayed.current.index : reference
         wantedDrag = false
         wantedInteractive = false
       }
@@ -264,14 +298,22 @@ function useTattooViews (options: ViewOptions) {
     }
   }, [visible, interactive, cancelPointer, clearDrag])
 
-  const select = useCallback((index: number) => {
-    const current = latest.current
-    if (!current.options.visible || !current.options.interactive ||
-      !current.options.sequence || current.validation) return
-    clearDrag()
-    cancelPointer()
-    controller.current?.select(index)
-  }, [cancelPointer, clearDrag])
+  const select = useCallback(
+    (index: number) => {
+      const current = latest.current
+      if (
+        !current.options.visible ||
+        !current.options.interactive ||
+        !current.options.sequence ||
+        current.validation
+      )
+        return
+      clearDrag()
+      cancelPointer()
+      controller.current?.select(index)
+    },
+    [cancelPointer, clearDrag]
+  )
 
   const reset = useCallback(() => {
     cancelPointer()
@@ -287,15 +329,16 @@ function useTattooViews (options: ViewOptions) {
     }))
   }, [cancelPointer, clearDrag])
 
-  const current = state.key === key
-    ? state
-    : {
-        frame: image,
-        index: sequence?.referenceIndex ?? 0,
-        ready: false,
-        loading: false,
-        error: validation
-      }
+  const current =
+    state.key === key
+      ? state
+      : {
+          frame: image,
+          index: sequence?.referenceIndex ?? 0,
+          ready: false,
+          loading: false,
+          error: validation
+        }
   return {
     frame: validation ? image : current.frame,
     index: current.index,
@@ -309,13 +352,23 @@ function useTattooViews (options: ViewOptions) {
   }
 }
 
-function decodedDimensionsMatch (element: HTMLImageElement, frame: TattooViewFrame) {
+function decodedDimensionsMatch(
+  element: HTMLImageElement,
+  frame: TattooViewFrame
+) {
   if (!element.naturalWidth || !element.naturalHeight) return false
   if (frame.srcSet) {
-    return Math.abs(element.naturalWidth / element.naturalHeight -
-      frame.width / frame.height) < 0.01
+    return (
+      Math.abs(
+        element.naturalWidth / element.naturalHeight -
+          frame.width / frame.height
+      ) < 0.01
+    )
   }
-  return element.naturalWidth === frame.width && element.naturalHeight === frame.height
+  return (
+    element.naturalWidth === frame.width &&
+    element.naturalHeight === frame.height
+  )
 }
 
 export default useTattooViews

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import type { PointerEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 
 type AngleDragOptions = {
   enabled: boolean
@@ -18,7 +18,7 @@ type DragSession = {
   dragging: boolean
 }
 
-function useAngleDrag (options: AngleDragOptions) {
+function useAngleDrag(options: AngleDragOptions) {
   const latest = useRef(options)
   const session = useRef<DragSession | null>(null)
   useLayoutEffect(() => {
@@ -28,7 +28,8 @@ function useAngleDrag (options: AngleDragOptions) {
   const release = useCallback(() => {
     const current = session.current
     session.current = null
-    if (current?.target.hasPointerCapture(current.id)) current.target.releasePointerCapture(current.id)
+    if (current?.target.hasPointerCapture(current.id))
+      current.target.releasePointerCapture(current.id)
     return current
   }, [])
 
@@ -41,16 +42,29 @@ function useAngleDrag (options: AngleDragOptions) {
   }, [options.enabled, cancel])
   useEffect(() => cancel, [cancel])
 
-  function onPointerDown (event: PointerEvent<HTMLElement>) {
-    if (!latest.current.enabled || !event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return
+  function onPointerDown(event: PointerEvent<HTMLElement>) {
+    if (
+      !latest.current.enabled ||
+      !event.isPrimary ||
+      (event.pointerType === 'mouse' && event.button !== 0)
+    )
+      return
     cancel()
-    session.current = { id: event.pointerId, target: event.currentTarget, x: event.clientX, y: event.clientY, width: event.currentTarget.getBoundingClientRect().width, dragging: false }
+    session.current = {
+      id: event.pointerId,
+      target: event.currentTarget,
+      x: event.clientX,
+      y: event.clientY,
+      width: event.currentTarget.getBoundingClientRect().width,
+      dragging: false
+    }
     latest.current.onStart()
   }
 
-  function onPointerMove (event: PointerEvent<HTMLElement>) {
+  function onPointerMove(event: PointerEvent<HTMLElement>) {
     const current = session.current
-    if (!current || current.id !== event.pointerId || !latest.current.enabled) return
+    if (!current || current.id !== event.pointerId || !latest.current.enabled)
+      return
     const deltaX = event.clientX - current.x
     const deltaY = event.clientY - current.y
     if (!current.dragging) {
@@ -60,25 +74,35 @@ function useAngleDrag (options: AngleDragOptions) {
         return
       }
       current.dragging = true
-      if (event.pointerType === 'mouse') current.target.setPointerCapture(current.id)
+      if (event.pointerType === 'mouse')
+        current.target.setPointerCapture(current.id)
     }
     event.preventDefault()
     latest.current.onChange(deltaX, current.width)
   }
 
-  function onPointerUp (event: PointerEvent<HTMLElement>) {
+  function onPointerUp(event: PointerEvent<HTMLElement>) {
     if (session.current?.id !== event.pointerId) return
     if (release()?.dragging) latest.current.onEnd()
   }
 
-  function onPointerCancel (event: PointerEvent<HTMLElement>) {
+  function onPointerCancel(event: PointerEvent<HTMLElement>) {
     if (session.current?.id !== event.pointerId) return
     const current = session.current
     session.current = null
     if (current.dragging) latest.current.onCancel()
   }
 
-  return { cancel, pointerHandlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onLostPointerCapture: onPointerCancel } }
+  return {
+    cancel,
+    pointerHandlers: {
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+      onLostPointerCapture: onPointerCancel
+    }
+  }
 }
 
 export default useAngleDrag

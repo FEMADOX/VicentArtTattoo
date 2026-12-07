@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react'
 import type { TattooImage } from '../types'
 import type { TattooVideoConfig } from '../utils/video-view'
-import TattooVideoViewer from './TattooVideoViewer'
-import { InkEnlargeButton } from './InkViewControls'
 import type useTattooViews from './hooks/useTattooViews'
+import { InkEnlargeButton } from './InkViewControls'
+import TattooVideoViewer from './TattooVideoViewer'
 
 const styles = {
-  frame: 'relative isolate block w-full overflow-hidden border border-border bg-[#f2f2f2] p-0 text-left text-[#171717]'
+  frame:
+    'relative isolate block w-full overflow-hidden border border-border bg-[#f2f2f2] p-0 text-left text-[#171717]'
 }
 
 export type InkDrawingFrameProps = {
@@ -25,12 +26,51 @@ export type InkDrawingFrameProps = {
   multiple: boolean
 }
 
-const InkDrawingFrame = ({ video, image, onFrameChange, complete, resetKey, reducedMotion, children, pointerHandlers, inDialog, onEnlarge, onEnlargeButton, statusId, multiple }: InkDrawingFrameProps) => {
-  if (video) return <TattooVideoViewer video={video} image={image} onFrameChange={onFrameChange} complete={complete} resetKey={resetKey} reducedMotion={reducedMotion}>{children}</TattooVideoViewer>
+const InkDrawingFrame = ({
+  video,
+  image,
+  onFrameChange,
+  complete,
+  resetKey,
+  reducedMotion,
+  children,
+  pointerHandlers,
+  inDialog,
+  onEnlarge,
+  onEnlargeButton,
+  statusId,
+  multiple
+}: InkDrawingFrameProps) => {
+  if (video)
+    return (
+      <TattooVideoViewer
+        video={video}
+        image={image}
+        onFrameChange={onFrameChange}
+        complete={complete}
+        resetKey={resetKey}
+        reducedMotion={reducedMotion}
+      >
+        {children}
+      </TattooVideoViewer>
+    )
   return (
-    <div ref={onFrameChange} className={styles.frame} {...pointerHandlers} style={{ touchAction: 'pan-y pinch-zoom' }}>
+    <div
+      ref={onFrameChange}
+      className={styles.frame}
+      {...pointerHandlers}
+      style={{ touchAction: 'pan-y pinch-zoom' }}
+    >
       {children}
-      {!inDialog && <InkEnlargeButton multiple={multiple} buttonRef={onEnlargeButton} onClick={onEnlarge} statusId={statusId} alt={image.alt} />}
+      {!inDialog && (
+        <InkEnlargeButton
+          multiple={multiple}
+          buttonRef={onEnlargeButton}
+          onClick={onEnlarge}
+          statusId={statusId}
+          alt={image.alt}
+        />
+      )}
     </div>
   )
 }

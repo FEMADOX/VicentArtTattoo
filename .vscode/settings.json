@@ -1,17 +1,14 @@
 {
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
-    "source.fixAll.oxc": "explicit"
+    "source.fixAll.biome": "explicit",
+    "source.organizeImports.biome": "explicit"
   },
   "editor.formatOnSaveMode": "file",
   "npm.scriptRunner": "vp",
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "tailwindCSS.classFunctions": ["cn", "cva", "clsx"],
-  "editor.defaultFormatter": "oxc.oxc-vscode",
-  "[typescriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false
-  },
+  "editor.defaultFormatter": "biomejs.biome",
   "tailwindCSS.experimental": {
     "classRegex": [
       [
@@ -19,23 +16,6 @@
         "'([^'\\r\\n]+)'"
       ]
     ]
-  },
-  "oxc.disableNestedConfig": true,
-  "oxc.fmt.disableNestedConfig": true,
-  "[javascript]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false
-  },
-  "[javascriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false
-  },
-  "[json]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "cSpell.words": ["vicentartattoo"]
 }

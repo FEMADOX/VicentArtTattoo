@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { createInkTimeline, getActiveInkStroke, getInkPhase, getStrokeProgress, COLOR_END, INK_DURATION, OUTLINE_END, SHADING_END } from '../../../src/features/portfolio/utils/ink-timeline'
+import {
+  COLOR_END,
+  createInkTimeline,
+  getActiveInkStroke,
+  getInkPhase,
+  getStrokeProgress,
+  INK_DURATION,
+  OUTLINE_END,
+  SHADING_END
+} from '../../../src/features/portfolio/utils/ink-timeline'
 
 describe('ink drawing timeline', () => {
   it('weights each stroke by its length and leaves a hidden travel gap', () => {
@@ -37,15 +46,26 @@ describe('ink drawing timeline', () => {
   })
 
   it.each([
-    [0, 'outline'], [OUTLINE_END - 0.001, 'outline'], [OUTLINE_END, 'shading'],
-    [SHADING_END - 0.001, 'shading'], [SHADING_END, 'color'],
-    [COLOR_END - 0.001, 'color'], [COLOR_END, 'photo'],
-    [INK_DURATION - 0.001, 'photo'], [INK_DURATION, 'complete']
+    [0, 'outline'],
+    [OUTLINE_END - 0.001, 'outline'],
+    [OUTLINE_END, 'shading'],
+    [SHADING_END - 0.001, 'shading'],
+    [SHADING_END, 'color'],
+    [COLOR_END - 0.001, 'color'],
+    [COLOR_END, 'photo'],
+    [INK_DURATION - 0.001, 'photo'],
+    [INK_DURATION, 'complete']
   ])('keeps phase transitions continuous at %s seconds', (time, phase) => {
     expect(getInkPhase(time)).toBe(phase)
   })
 
-  it.each([{ lengths: [] }, { lengths: [0] }, { lengths: [-2] }, { lengths: [Number.NaN] }, { lengths: [Number.POSITIVE_INFINITY] }])('rejects invalid sketch geometry $lengths', ({ lengths }) => {
+  it.each([
+    { lengths: [] },
+    { lengths: [0] },
+    { lengths: [-2] },
+    { lengths: [Number.NaN] },
+    { lengths: [Number.POSITIVE_INFINITY] }
+  ])('rejects invalid sketch geometry $lengths', ({ lengths }) => {
     expect(() => createInkTimeline(lengths)).toThrow()
   })
 

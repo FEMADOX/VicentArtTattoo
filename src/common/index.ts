@@ -1,3 +1,2 @@
-export { navigation } from './constants'
-export { accordionData } from './constants'
+export { accordionData, navigation } from './constants'
 export type { Navigation } from './types'

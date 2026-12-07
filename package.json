@@ -1,16 +1,25 @@
 {
   "name": "vicent-art-tattoo",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
+  "workspaces": {
+    "catalog": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@^1.5.0",
+      "vite-plus": "^1.5.0"
+    }
+  },
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "lint:fix": "vp lint . --fix",
+    "check": "biome ci .",
+    "check:fix": "biome check --write",
+    "lint": "biome lint",
+    "lint:fix": "biome lint --write",
     "lint:tailwind:fix": "vpx tailwind-lint --config ./src/global.css \"src/**/*.{ts,tsx}\" --fix",
-    "format": "vp check --fix",
-    "format:check": "vp check --deny-warnings",
+    "format": "biome check --write .",
+    "format:check": "biome ci .",
     "preview": "vp preview",
-    "prepare": "vp config && vp fmt --no-error-on-unmatched-pattern AGENTS.md",
+    "prepare": "vp config && biome format --write AGENTS.md",
     "check-all": "vpr check && vpr tsc && vpr lint:tailwind",
     "test:watch": "vp test watch"
   },
@@ -30,13 +39,12 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@playwright/test": "1.64.1",
-    "@stylistic/eslint-plugin": "5.7.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "globals": "^16.5.0",
     "oxc-transform-react": "^0.152.0",
     "shadcn": "^4.23.0",
     "tailwind-lint": "0.16.0",
@@ -45,18 +53,12 @@
     "vite": "catalog:",
     "vite-plus": "catalog:"
   },
-  "packageManager": "pnpm@12.16.1",
+  "overrides": {
+    "@tailwindcss/language-service@0.16.0>@csstools/media-query-list-parser": "3.0.1",
+    "vite@*": "catalog:"
+  },
   "engines": {
     "node": "^22.22.1 || ^24.11.0 || >=26.0.0"
   },
-  "workspaces": {
-    "catalog": {
-      "vite": "npm:@voidzero-dev/vite-plus-core@^1.5.0",
-      "vite-plus": "^1.5.0"
-    }
-  },
-  "overrides": {
-    "vite@*": "catalog:",
-    "@tailwindcss/language-service@0.16.0>@csstools/media-query-list-parser": "3.0.1"
-  }
+  "packageManager": "pnpm@12.16.1"
 }

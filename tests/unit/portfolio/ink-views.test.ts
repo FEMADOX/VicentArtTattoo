@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { getViewIndex, validateTattooSequence } from '../../../src/features/portfolio/utils/ink-views'
 import type { TattooImage } from '../../../src/features/portfolio/types'
 import type {
   TattooViewFrame,
   TattooViewSequence
+} from '../../../src/features/portfolio/utils/ink-views'
+import {
+  getViewIndex,
+  validateTattooSequence
 } from '../../../src/features/portfolio/utils/ink-views'
 
 const image: TattooImage = {
@@ -22,42 +25,53 @@ const sequence: TattooViewSequence = {
 describe('tattoo view sequence validation', () => {
   it('accepts the original photograph at any valid reference index', () => {
     expect(validateTattooSequence(image, sequence)).toBeNull()
-    expect(validateTattooSequence(image, {
-      referenceIndex: 0,
-      frames: [original, alternate]
-    })).toBeNull()
+    expect(
+      validateTattooSequence(image, {
+        referenceIndex: 0,
+        frames: [original, alternate]
+      })
+    ).toBeNull()
   })
 
   it('accepts the maximum sequence size', () => {
-    expect(validateTattooSequence(image, {
-      referenceIndex: 0,
-      frames: [original, ...Array.from({ length: 31 }, () => alternate)]
-    })).toBeNull()
+    expect(
+      validateTattooSequence(image, {
+        referenceIndex: 0,
+        frames: [original, ...Array.from({ length: 31 }, () => alternate)]
+      })
+    ).toBeNull()
   })
 
   it.each([0, 1, 33])('rejects %s frames', count => {
-    expect(validateTattooSequence(image, {
-      referenceIndex: 0,
-      frames: Array.from({ length: count }, () => original)
-    })).toMatch(/between 2 and 32/)
+    expect(
+      validateTattooSequence(image, {
+        referenceIndex: 0,
+        frames: Array.from({ length: count }, () => original)
+      })
+    ).toMatch(/between 2 and 32/)
   })
 
   it.each([-1, 2, 0.5, Number.NaN, Number.POSITIVE_INFINITY])(
     'rejects reference index %s',
     referenceIndex => {
-      expect(validateTattooSequence(image, {
-        ...sequence, referenceIndex
-      })).toMatch(/index/)
+      expect(
+        validateTattooSequence(image, {
+          ...sequence,
+          referenceIndex
+        })
+      ).toMatch(/index/)
     }
   )
 
   it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])(
     'rejects invalid original dimensions %s',
     dimension => {
-      expect(validateTattooSequence({ ...image, width: dimension }, sequence))
-        .toMatch(/invalid image details/)
-      expect(validateTattooSequence({ ...image, height: dimension }, sequence))
-        .toMatch(/invalid image details/)
+      expect(
+        validateTattooSequence({ ...image, width: dimension }, sequence)
+      ).toMatch(/invalid image details/)
+      expect(
+        validateTattooSequence({ ...image, height: dimension }, sequence)
+      ).toMatch(/invalid image details/)
     }
   )
 
@@ -67,9 +81,12 @@ describe('tattoo view sequence validation', () => {
     { ...alternate, width: Number.NaN },
     { ...alternate, height: Number.POSITIVE_INFINITY }
   ])('rejects a mismatched frame $width by $height', frame => {
-    expect(validateTattooSequence(image, {
-      ...sequence, frames: [frame, original]
-    })).toMatch(/dimensions/)
+    expect(
+      validateTattooSequence(image, {
+        ...sequence,
+        frames: [frame, original]
+      })
+    ).toMatch(/dimensions/)
   })
 
   it.each([
@@ -78,38 +95,55 @@ describe('tattoo view sequence validation', () => {
     { ...alternate, srcSet: '' },
     { ...alternate, srcSet: '  ' }
   ])('rejects empty image URLs', frame => {
-    expect(validateTattooSequence(image, {
-      ...sequence, frames: [frame, original]
-    })).toMatch(/non-empty image URL/)
+    expect(
+      validateTattooSequence(image, {
+        ...sequence,
+        frames: [frame, original]
+      })
+    ).toMatch(/non-empty image URL/)
   })
 
   it('requires the exact original photograph as the reference', () => {
-    expect(validateTattooSequence(image, {
-      ...sequence, frames: [original, alternate]
-    })).toMatch(/original photograph/)
+    expect(
+      validateTattooSequence(image, {
+        ...sequence,
+        frames: [original, alternate]
+      })
+    ).toMatch(/original photograph/)
   })
 
   it('requires the same responsive photograph, even when the fallback URL matches', () => {
     const responsiveImage = { ...image, srcSet: '/original-small.webp 600w' }
-    expect(validateTattooSequence(responsiveImage, sequence))
-      .toMatch(/original photograph/)
-    expect(validateTattooSequence(responsiveImage, {
-      ...sequence,
-      frames: [alternate, { ...original, srcSet: '/different-small.webp 600w' }]
-    })).toMatch(/original photograph/)
-    expect(validateTattooSequence(responsiveImage, {
-      ...sequence,
-      frames: [alternate, { ...original, srcSet: responsiveImage.srcSet }]
-    })).toBeNull()
-    expect(validateTattooSequence(image, {
-      ...sequence,
-      frames: [alternate, { ...original, srcSet: responsiveImage.srcSet }]
-    })).toMatch(/original photograph/)
+    expect(validateTattooSequence(responsiveImage, sequence)).toMatch(
+      /original photograph/
+    )
+    expect(
+      validateTattooSequence(responsiveImage, {
+        ...sequence,
+        frames: [
+          alternate,
+          { ...original, srcSet: '/different-small.webp 600w' }
+        ]
+      })
+    ).toMatch(/original photograph/)
+    expect(
+      validateTattooSequence(responsiveImage, {
+        ...sequence,
+        frames: [alternate, { ...original, srcSet: responsiveImage.srcSet }]
+      })
+    ).toBeNull()
+    expect(
+      validateTattooSequence(image, {
+        ...sequence,
+        frames: [alternate, { ...original, srcSet: responsiveImage.srcSet }]
+      })
+    ).toMatch(/original photograph/)
   })
 
   it('rejects an empty base photograph URL', () => {
-    expect(validateTattooSequence({ ...image, src: ' ' }, sequence))
-      .toMatch(/invalid image details/)
+    expect(validateTattooSequence({ ...image, src: ' ' }, sequence)).toMatch(
+      /invalid image details/
+    )
   })
 })
 
