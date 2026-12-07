@@ -1,16 +1,18 @@
 import { useEffect } from 'react'
-import type { SiteRoute } from './routes'
-import SiteLayout from './SiteLayout'
 import HomePage from './HomePage'
 import NotFoundPage from './NotFoundPage'
+import type { SiteRoute } from './routes'
+import SiteLayout from './SiteLayout'
 
-type SitePageRoute = Exclude<SiteRoute, { type: 'redirect', section: string }>
+type SitePageRoute = Exclude<SiteRoute, { type: 'redirect'; section: string }>
 
-function usePageMetadata (route: SitePageRoute) {
+function usePageMetadata(route: SitePageRoute) {
   useEffect(() => {
     if (route.type === 'home') return
     const previousTitle = document.title
-    const existing = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
+    const existing = document.querySelector<HTMLMetaElement>(
+      'meta[name="robots"]'
+    )
     const previousContent = existing?.content
     const robots = existing ?? document.createElement('meta')
     robots.name = 'robots'
@@ -30,7 +32,11 @@ type SiteAppProps = { route: SitePageRoute }
 const SiteApp = ({ route }: SiteAppProps) => {
   usePageMetadata(route)
   const home = route.type === 'home'
-  return <SiteLayout home={home}>{home ? <HomePage /> : <NotFoundPage />}</SiteLayout>
+  return (
+    <SiteLayout home={home}>
+      {home ? <HomePage /> : <NotFoundPage />}
+    </SiteLayout>
+  )
 }
 
 export default SiteApp

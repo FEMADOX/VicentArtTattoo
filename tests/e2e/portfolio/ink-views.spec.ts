@@ -1,22 +1,24 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const fixturePath = '/tests/fixtures/ink-views/index.html'
 const referenceSource = '/tests/fixtures/ink-views/view-2.svg'
 
-async function openStudy (page: Page, mode?: string) {
-  await page.goto(fixturePath + (mode ? '?case=' + mode : ''))
+async function openStudy(page: Page, mode?: string) {
+  await page.goto(fixturePath + (mode ? `?case=${mode}` : ''))
   return page.locator('[data-ink-study]')
 }
 
-async function waitForViews (study: Locator) {
-  await expect(study.getByRole('slider', { name: 'Viewing angle' })).toBeEnabled()
+async function waitForViews(study: Locator) {
+  await expect(
+    study.getByRole('slider', { name: 'Viewing angle' })
+  ).toBeEnabled()
 }
 
-async function expectDrawingComplete (study: Locator) {
+async function expectDrawingComplete(study: Locator) {
   await expect(study).toHaveAttribute('data-ink-state', 'complete')
 }
 
-async function openWarmTwelveAngleStudy (page: Page) {
+async function openWarmTwelveAngleStudy(page: Page) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page, '12frames')
   await expectDrawingComplete(study)
@@ -39,37 +41,53 @@ async function openWarmTwelveAngleStudy (page: Page) {
   return study
 }
 
-async function delaySecondIndexTwoRequest (page: Page) {
+async function delaySecondIndexTwoRequest(page: Page) {
   let requests = 0
-  await page.route(url => url.pathname.endsWith('/view-3.svg') && url.searchParams.get('angle') === '2', async route => {
-    requests++
-    if (requests === 2) {
-      await page.waitForFunction(() => document.documentElement.dataset.inkTestReleaseImage === 'true')
+  await page.route(
+    url =>
+      url.pathname.endsWith('/view-3.svg') &&
+      url.searchParams.get('angle') === '2',
+    async route => {
+      requests++
+      if (requests === 2) {
+        await page.waitForFunction(
+          () => document.documentElement.dataset.inkTestReleaseImage === 'true'
+        )
+      }
+      await route.continue()
     }
-    await route.continue()
-  })
+  )
   return {
     requests: () => requests,
-    releaseResponse: async () => await page.evaluate(() => {
-      document.documentElement.dataset.inkTestReleaseImage = 'true'
-    })
+    releaseResponse: async () =>
+      await page.evaluate(() => {
+        document.documentElement.dataset.inkTestReleaseImage = 'true'
+      })
   }
 }
 
-async function observePointerCancellation (frame: Locator) {
+async function observePointerCancellation(frame: Locator) {
   await frame.evaluate(element => {
     element.setAttribute('data-test-pointer-cancel-count', '0')
     element.setAttribute('data-test-lost-capture-count', '0')
     element.addEventListener('pointercancel', () => {
-      element.setAttribute('data-test-pointer-cancel-count', String(Number(element.getAttribute('data-test-pointer-cancel-count')) + 1))
+      element.setAttribute(
+        'data-test-pointer-cancel-count',
+        String(
+          Number(element.getAttribute('data-test-pointer-cancel-count')) + 1
+        )
+      )
     })
     element.addEventListener('lostpointercapture', () => {
-      element.setAttribute('data-test-lost-capture-count', String(Number(element.getAttribute('data-test-lost-capture-count')) + 1))
+      element.setAttribute(
+        'data-test-lost-capture-count',
+        String(Number(element.getAttribute('data-test-lost-capture-count')) + 1)
+      )
     })
   })
 }
 
-async function startTouchDragToIndexTwo (page: Page, study: Locator) {
+async function startTouchDragToIndexTwo(page: Page, study: Locator) {
   const frame = study.locator('img').first().locator('..')
   const bounds = await frame.boundingBox()
   if (!bounds) throw new Error('The test image frame has no layout box.')
@@ -77,10 +95,17 @@ async function startTouchDragToIndexTwo (page: Page, study: Locator) {
   await session.send('Network.enable')
   await session.send('Network.setCacheDisabled', { cacheDisabled: true })
   await session.send('Network.clearBrowserCache')
-  const touch = (x: number, y: number) => ({ id: 1, x, y, radiusX: 1, radiusY: 1, force: 1 })
+  const touch = (x: number, y: number) => ({
+    id: 1,
+    x,
+    y,
+    radiusX: 1,
+    radiusY: 1,
+    force: 1
+  })
   const centerY = bounds.y + bounds.height * 0.5
-  const selectedAngleX = bounds.x + bounds.width * 11.5 / 12
-  const requestedAngleX = bounds.x + bounds.width * 2.5 / 12
+  const selectedAngleX = bounds.x + (bounds.width * 11.5) / 12
+  const requestedAngleX = bounds.x + (bounds.width * 2.5) / 12
 
   await observePointerCancellation(frame)
   await session.send('Input.dispatchTouchEvent', {
@@ -94,7 +119,9 @@ async function startTouchDragToIndexTwo (page: Page, study: Locator) {
   return { frame, image: study.locator('img').first(), session }
 }
 
-test('draws automatically at speed 2 and enables angles after all images decode', async ({ page }) => {
+test('draws automatically at speed 2 and enables angles after all images decode', async ({
+  page
+}) => {
   test.setTimeout(20000)
   await page.setViewportSize({ width: 768, height: 120 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -110,14 +137,20 @@ test('draws automatically at speed 2 and enables angles after all images decode'
   await expect(speed).toHaveAttribute('aria-valuenow', '2')
 
   await page.setViewportSize({ width: 768, height: 900 })
-  await expect(study).toHaveAttribute('data-ink-state', 'playing', { timeout: 5000 })
+  await expect(study).toHaveAttribute('data-ink-state', 'playing', {
+    timeout: 5000
+  })
   await expect(study).toHaveAttribute('data-ink-views', '1')
-  await expect(study).toHaveAttribute('data-ink-state', 'complete', { timeout: 15000 })
+  await expect(study).toHaveAttribute('data-ink-state', 'complete', {
+    timeout: 15000
+  })
   await waitForViews(study)
   await expect(angle).toHaveAttribute('aria-valuetext', 'View 2 of 4')
 })
 
-test('mouse, slider and enlarged image keep the chosen angle and restore focus', async ({ page }) => {
+test('mouse, slider and enlarged image keep the chosen angle and restore focus', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.mouse.move(0, 0)
   const study = await openStudy(page)
@@ -132,16 +165,31 @@ test('mouse, slider and enlarged image keep the chosen angle and restore focus',
   const frame = image.locator('..')
   const bounds = await frame.boundingBox()
   if (!bounds) throw new Error('The test image frame has no layout box.')
-  await page.mouse.move(bounds.x + bounds.width * 0.375, bounds.y + bounds.height * 0.5)
-  await page.mouse.move(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.375,
+    bounds.y + bounds.height * 0.5
+  )
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.875,
+    bounds.y + bounds.height * 0.5
+  )
   await expect(study).toHaveAttribute('data-ink-views', '1')
-  await page.mouse.move(bounds.x + bounds.width * 0.375, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.375,
+    bounds.y + bounds.height * 0.5
+  )
   await page.mouse.down()
   await expect(study).toHaveAttribute('data-ink-views', '1')
-  await page.mouse.move(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.875,
+    bounds.y + bounds.height * 0.5
+  )
   await page.mouse.up()
   await expect(study).toHaveAttribute('data-ink-views', '3')
-  await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg')
+  await expect(image).toHaveAttribute(
+    'src',
+    '/tests/fixtures/ink-views/view-4.svg'
+  )
 
   const angle = study.getByRole('slider', { name: 'Viewing angle' })
   await angle.focus()
@@ -157,14 +205,22 @@ test('mouse, slider and enlarged image keep the chosen angle and restore focus',
   await enlarge.click()
   const dialog = page.getByRole('dialog', { name: 'Original photograph' })
   await expect(dialog).toBeVisible()
-  await expect(dialog.getByRole('img')).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg')
+  await expect(dialog.getByRole('img')).toHaveAttribute(
+    'src',
+    '/tests/fixtures/ink-views/view-4.svg'
+  )
   await page.keyboard.press('Escape')
   await expect(dialog).not.toBeVisible()
   await expect(enlarge).toBeFocused()
-  await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg')
+  await expect(image).toHaveAttribute(
+    'src',
+    '/tests/fixtures/ink-views/view-4.svg'
+  )
 })
 
-test('replay preserves speed and Show original returns to the reference angle', async ({ page }) => {
+test('replay preserves speed and Show original returns to the reference angle', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const study = await openStudy(page)
   const speed = study.getByRole('slider', { name: 'Drawing speed' })
@@ -173,7 +229,10 @@ test('replay preserves speed and Show original returns to the reference angle', 
   await speed.focus()
   await speed.press('ArrowRight')
   await expect(speed).toHaveAttribute('aria-valuenow', '1.25')
-  await expect(speed).toHaveAttribute('aria-valuetext', '1.25 times normal speed')
+  await expect(speed).toHaveAttribute(
+    'aria-valuetext',
+    '1.25 times normal speed'
+  )
   await speed.press('Home')
   await expect(speed).toHaveAttribute('aria-valuenow', '0.25')
   await speed.press('End')
@@ -206,7 +265,9 @@ test('replay preserves speed and Show original returns to the reference angle', 
   await expect(speed).toHaveAttribute('aria-valuenow', '2')
 })
 
-test('initial reduced motion skips drawing but keeps manual angle controls', async ({ page }) => {
+test('initial reduced motion skips drawing but keeps manual angle controls', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page)
   const speed = study.getByRole('slider', { name: 'Drawing speed' })
@@ -220,11 +281,20 @@ test('initial reduced motion skips drawing but keeps manual angle controls', asy
 
   const bounds = await study.locator('img').first().locator('..').boundingBox()
   if (!bounds) throw new Error('The test image frame has no layout box.')
-  await page.mouse.move(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.875,
+    bounds.y + bounds.height * 0.5
+  )
   await expect(study).toHaveAttribute('data-ink-views', '1')
-  await page.mouse.move(bounds.x + bounds.width * 0.375, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.375,
+    bounds.y + bounds.height * 0.5
+  )
   await page.mouse.down()
-  await page.mouse.move(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+  await page.mouse.move(
+    bounds.x + bounds.width * 0.875,
+    bounds.y + bounds.height * 0.5
+  )
   await page.mouse.up()
   await expect(study).toHaveAttribute('data-ink-views', '3')
 
@@ -237,7 +307,9 @@ test('initial reduced motion skips drawing but keeps manual angle controls', asy
   await expect(angle).toBeEnabled()
 })
 
-test('a live reduced-motion change stops drawing and still permits manual selection', async ({ page }) => {
+test('a live reduced-motion change stops drawing and still permits manual selection', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const study = await openStudy(page)
   const speed = study.getByRole('slider', { name: 'Drawing speed' })
@@ -260,7 +332,9 @@ test('a live reduced-motion change stops drawing and still permits manual select
   await expect(study.getByRole('button', { name: 'Animation' })).toBeEnabled()
 })
 
-test('touch drag selects angles and cancellation keeps the last completed selection', async ({ page }) => {
+test('touch drag selects angles and cancellation keeps the last completed selection', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page)
   await expectDrawingComplete(study)
@@ -271,121 +345,212 @@ test('touch drag selects angles and cancellation keeps the last completed select
   const bounds = await frame.boundingBox()
   if (!bounds) throw new Error('The test image frame has no layout box.')
   const session = await page.context().newCDPSession(page)
-  const touch = (x: number, y: number) => ({ id: 1, x, y, radiusX: 1, radiusY: 1, force: 1 })
+  const touch = (x: number, y: number) => ({
+    id: 1,
+    x,
+    y,
+    radiusX: 1,
+    radiusY: 1,
+    force: 1
+  })
 
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
-    touchPoints: [touch(bounds.x + bounds.width * 0.375, bounds.y + bounds.height * 0.5)]
+    touchPoints: [
+      touch(bounds.x + bounds.width * 0.375, bounds.y + bounds.height * 0.5)
+    ]
   })
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchMove',
-    touchPoints: [touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)]
+    touchPoints: [
+      touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+    ]
   })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: []
+  })
   await expect(study).toHaveAttribute('data-ink-views', '3')
 
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
-    touchPoints: [touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)]
+    touchPoints: [
+      touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+    ]
   })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchCancel',
+    touchPoints: []
+  })
   await expect(study).toHaveAttribute('data-ink-views', '3')
 
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
-    touchPoints: [touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)]
+    touchPoints: [
+      touch(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+    ]
   })
   await session.send('Input.dispatchTouchEvent', {
     type: 'touchMove',
-    touchPoints: [touch(bounds.x + bounds.width * 0.125, bounds.y + bounds.height * 0.5)]
+    touchPoints: [
+      touch(bounds.x + bounds.width * 0.125, bounds.y + bounds.height * 0.5)
+    ]
   })
-  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: []
+  })
   await expect(study).toHaveAttribute('data-ink-views', '0')
   await session.detach()
 })
 
-test('a cancelled touch stays on the last photo when an evicted angle decodes late', async ({ page }) => {
+test('a cancelled touch stays on the last photo when an evicted angle decodes late', async ({
+  page
+}) => {
   const delayedFrame = await delaySecondIndexTwoRequest(page)
-  let session: Awaited<ReturnType<ReturnType<Page['context']>['newCDPSession']>> | undefined = undefined
+  let session:
+    | Awaited<ReturnType<ReturnType<Page['context']>['newCDPSession']>>
+    | undefined
 
   try {
     const study = await openWarmTwelveAngleStudy(page)
     const image = study.locator('img').first()
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
     expect(delayedFrame.requests()).toBe(1)
 
-    const requestedFrame = page.waitForRequest(request => request.url().endsWith('/view-3.svg?angle=2'))
+    const requestedFrame = page.waitForRequest(request =>
+      request.url().endsWith('/view-3.svg?angle=2')
+    )
     const drag = await startTouchDragToIndexTwo(page, study)
     session = drag.session
     await requestedFrame
     await expect.poll(delayedFrame.requests).toBe(2)
     await expect(study).toHaveAttribute('data-ink-views', '11')
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
-    await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
-    await expect(drag.frame).toHaveAttribute('data-test-pointer-cancel-count', '1')
-    await expect(drag.frame).toHaveAttribute('data-test-lost-capture-count', '1')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchCancel',
+      touchPoints: []
+    })
+    await expect(drag.frame).toHaveAttribute(
+      'data-test-pointer-cancel-count',
+      '1'
+    )
+    await expect(drag.frame).toHaveAttribute(
+      'data-test-lost-capture-count',
+      '1'
+    )
     await expect(study).toHaveAttribute('data-ink-views', '11')
 
-    const response = page.waitForResponse(result => result.url().endsWith('/view-3.svg?angle=2'))
+    const response = page.waitForResponse(result =>
+      result.url().endsWith('/view-3.svg?angle=2')
+    )
     await delayedFrame.releaseResponse()
     await response
     await page.waitForLoadState('networkidle')
     await expect(study).toHaveAttribute('data-ink-views', '11')
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
   } finally {
     await delayedFrame.releaseResponse()
   }
 })
 
-test('the enlarged photo remains static when a pending angle finishes loading', async ({ page }) => {
+test('the enlarged photo remains static when a pending angle finishes loading', async ({
+  page
+}) => {
   const delayedFrame = await delaySecondIndexTwoRequest(page)
-  let session: Awaited<ReturnType<ReturnType<Page['context']>['newCDPSession']>> | undefined = undefined
+  let session:
+    | Awaited<ReturnType<ReturnType<Page['context']>['newCDPSession']>>
+    | undefined
 
   try {
     const study = await openWarmTwelveAngleStudy(page)
     const image = study.locator('img').first()
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
     expect(delayedFrame.requests()).toBe(1)
 
-    const requestedFrame = page.waitForRequest(request => request.url().endsWith('/view-3.svg?angle=2'))
+    const requestedFrame = page.waitForRequest(request =>
+      request.url().endsWith('/view-3.svg?angle=2')
+    )
     const drag = await startTouchDragToIndexTwo(page, study)
     session = drag.session
     await requestedFrame
     await expect.poll(delayedFrame.requests).toBe(2)
     await expect(study).toHaveAttribute('data-ink-views', '11')
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
-    await session.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
-    await expect(drag.frame).toHaveAttribute('data-test-pointer-cancel-count', '1')
-    await expect(drag.frame).toHaveAttribute('data-test-lost-capture-count', '1')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchCancel',
+      touchPoints: []
+    })
+    await expect(drag.frame).toHaveAttribute(
+      'data-test-pointer-cancel-count',
+      '1'
+    )
+    await expect(drag.frame).toHaveAttribute(
+      'data-test-lost-capture-count',
+      '1'
+    )
 
     const enlarge = study.getByRole('button', { name: 'Enlarge image' })
     await enlarge.click()
     const dialog = page.getByRole('dialog', { name: 'Original photograph' })
     await expect(dialog).toBeVisible()
-    await expect(dialog.getByRole('img')).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
+    await expect(dialog.getByRole('img')).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
 
-    const response = page.waitForResponse(result => result.url().endsWith('/view-3.svg?angle=2'))
+    const response = page.waitForResponse(result =>
+      result.url().endsWith('/view-3.svg?angle=2')
+    )
     await delayedFrame.releaseResponse()
     await response
     await page.waitForLoadState('networkidle')
-    await expect(dialog.getByRole('img')).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg?angle=11')
+    await expect(dialog.getByRole('img')).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg?angle=11'
+    )
     await expect(study).toHaveAttribute('data-ink-views', '11')
   } finally {
     await delayedFrame.releaseResponse()
   }
 })
 
-test('loading a requested angle while other frames decode does not lose it', async ({ page }) => {
+test('loading a requested angle while other frames decode does not lose it', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.route('**/view-4.svg', async route => {
-    await page.waitForFunction(() => document.documentElement.dataset.inkTestReleaseFrame === 'true')
+    await page.waitForFunction(
+      () => document.documentElement.dataset.inkTestReleaseFrame === 'true'
+    )
     await route.continue()
   })
-  const releaseFrame = async () => await page.evaluate(() => {
-    document.documentElement.dataset.inkTestReleaseFrame = 'true'
-  })
-  const requestedFrame = page.waitForRequest(request => request.url().endsWith('/view-4.svg'))
+  const releaseFrame = async () =>
+    await page.evaluate(() => {
+      document.documentElement.dataset.inkTestReleaseFrame = 'true'
+    })
+  const requestedFrame = page.waitForRequest(request =>
+    request.url().endsWith('/view-4.svg')
+  )
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
 
@@ -393,20 +558,33 @@ test('loading a requested angle while other frames decode does not lose it', asy
     const study = await openStudy(page)
     const image = study.locator('img').first()
     await requestedFrame
-    await expect(study.locator('[data-ink-views-status]')).toContainText('Preparing other views')
-    await expect(study.getByRole('slider', { name: 'Viewing angle' })).toBeDisabled()
+    await expect(study.locator('[data-ink-views-status]')).toContainText(
+      'Preparing other views'
+    )
+    await expect(
+      study.getByRole('slider', { name: 'Viewing angle' })
+    ).toBeDisabled()
 
     await study.getByRole('button', { name: 'Show original' }).click()
     await expectDrawingComplete(study)
     const bounds = await image.locator('..').boundingBox()
     if (!bounds) throw new Error('The test image frame has no layout box.')
-    await page.mouse.move(bounds.x + bounds.width * 0.125, bounds.y + bounds.height * 0.5)
+    await page.mouse.move(
+      bounds.x + bounds.width * 0.125,
+      bounds.y + bounds.height * 0.5
+    )
     await page.mouse.down()
-    await page.mouse.move(bounds.x + bounds.width * 0.875, bounds.y + bounds.height * 0.5)
+    await page.mouse.move(
+      bounds.x + bounds.width * 0.875,
+      bounds.y + bounds.height * 0.5
+    )
     await page.mouse.up()
     await releaseFrame()
 
-    await expect(image).toHaveAttribute('src', '/tests/fixtures/ink-views/view-4.svg')
+    await expect(image).toHaveAttribute(
+      'src',
+      '/tests/fixtures/ink-views/view-4.svg'
+    )
     await waitForViews(study)
     expect(errors).toEqual([])
   } finally {
@@ -414,7 +592,9 @@ test('loading a requested angle while other frames decode does not lose it', asy
   }
 })
 
-test('a missing angle leaves the exact original photograph available', async ({ page }) => {
+test('a missing angle leaves the exact original photograph available', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page, 'missingframe')
   const image = study.locator('img').first()
@@ -424,21 +604,31 @@ test('a missing angle leaves the exact original photograph available', async ({ 
     'Unable to load these views. The original photograph is shown.'
   )
   await expect(image).toHaveAttribute('src', referenceSource)
-  await expect(study.getByRole('slider', { name: 'Viewing angle' })).toBeDisabled()
+  await expect(
+    study.getByRole('slider', { name: 'Viewing angle' })
+  ).toBeDisabled()
 })
 
-test('an invalid reference is reported while preserving the original photograph', async ({ page }) => {
+test('an invalid reference is reported while preserving the original photograph', async ({
+  page
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page, 'invalidref')
   const image = study.locator('img').first()
 
   await expectDrawingComplete(study)
-  await expect(study.locator('[data-ink-views-status]')).toHaveText('The original view index is invalid.')
+  await expect(study.locator('[data-ink-views-status]')).toHaveText(
+    'The original view index is invalid.'
+  )
   await expect(image).toHaveAttribute('src', referenceSource)
-  await expect(study.getByRole('slider', { name: 'Viewing angle' })).toBeDisabled()
+  await expect(
+    study.getByRole('slider', { name: 'Viewing angle' })
+  ).toBeDisabled()
 })
 
-test('synthetic views retain their image ratio without horizontal overflow', async ({ page }) => {
+test('synthetic views retain their image ratio without horizontal overflow', async ({
+  page
+}) => {
   await page.setViewportSize({ width: 320, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page)
@@ -449,7 +639,8 @@ test('synthetic views retain their image ratio without horizontal overflow', asy
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     const measurements = await image.evaluate(element => {
-      if (!(element instanceof HTMLImageElement)) throw new Error('The test image element is not an image.')
+      if (!(element instanceof HTMLImageElement))
+        throw new Error('The test image element is not an image.')
       const bounds = element.getBoundingClientRect()
       return {
         naturalWidth: element.naturalWidth,
@@ -463,7 +654,14 @@ test('synthetic views retain their image ratio without horizontal overflow', asy
     expect(measurements.naturalWidth).toBe(512)
     expect(measurements.naturalHeight).toBe(768)
     expect(measurements.renderedWidth).toBeGreaterThan(0)
-    expect(Math.abs(measurements.renderedWidth / measurements.renderedHeight / (512 / 768) - 1)).toBeLessThan(0.01)
-    expect(measurements.documentWidth - measurements.viewportWidth).toBeLessThanOrEqual(1)
+    expect(
+      Math.abs(
+        measurements.renderedWidth / measurements.renderedHeight / (512 / 768) -
+          1
+      )
+    ).toBeLessThan(0.01)
+    expect(
+      measurements.documentWidth - measurements.viewportWidth
+    ).toBeLessThanOrEqual(1)
   }
 })

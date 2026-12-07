@@ -35,7 +35,7 @@ export default defineConfig({
   },
   staged: {
     '!{.agents,.claude,.aiassistant,.continue,.junie,.stitch,.impeccable}/**':
-      'biome check --write'
+      'biome check --write --no-errors-on-unmatched'
   },
   plugins: lazyPlugins(() => [react({ compiler: true }), tailwindcss()]),
   resolve: {

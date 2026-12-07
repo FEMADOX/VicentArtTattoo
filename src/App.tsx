@@ -1,12 +1,23 @@
 import './global.css'
-import SiteApp from './app/SiteApp'
 import { legacyHref, resolveSiteRoute } from './app/routes'
+import SiteApp from './app/SiteApp'
 
 const requestedRoute = resolveSiteRoute(window.location.pathname)
-const route = requestedRoute.type === 'redirect' ? { type: 'home' as const } : requestedRoute
+const route =
+  requestedRoute.type === 'redirect'
+    ? { type: 'home' as const }
+    : requestedRoute
 
 if (requestedRoute.type === 'redirect')
-  window.history.replaceState(null, '', legacyHref(requestedRoute.section, window.location.search, window.location.hash))
+  window.history.replaceState(
+    null,
+    '',
+    legacyHref(
+      requestedRoute.section,
+      window.location.search,
+      window.location.hash
+    )
+  )
 
 const App = () => <SiteApp route={route} />
 

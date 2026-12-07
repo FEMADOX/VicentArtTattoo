@@ -1,7 +1,7 @@
-import artworks from './artworks'
-import { tattooVideoStudies } from './tattoo-video-studies'
 import type { TattooImage } from '../types'
 import type { TattooVideoConfig } from '../utils/video-view'
+import artworks from './artworks'
+import { tattooVideoStudies } from './tattoo-video-studies'
 
 export type PortfolioWork = TattooImage & {
   id: number
@@ -10,13 +10,15 @@ export type PortfolioWork = TattooImage & {
   video?: TattooVideoConfig
 }
 
-const recordings = tattooVideoStudies.map((study, index): PortfolioWork => ({
-  ...study.image,
-  id: 9 + index,
-  title: study.label,
-  drawingUrl: study.drawingUrl,
-  video: study.video
-}))
+const recordings = tattooVideoStudies.map(
+  (study, index): PortfolioWork => ({
+    ...study.image,
+    id: 9 + index,
+    title: study.label,
+    drawingUrl: study.drawingUrl,
+    video: study.video
+  })
+)
 
 export const portfolioWorks: readonly PortfolioWork[] = [
   artworks[0],

@@ -6,9 +6,19 @@ import portfolio5 from './portfolio5.webp'
 import portfolio6 from './portfolio6.webp'
 import portfolio7 from './portfolio7.webp'
 import portfolio8 from './portfolio8.webp'
+
 export { default as about_me_working } from './about_me_working.webp'
 
-export { portfolio1, portfolio2, portfolio3, portfolio4, portfolio5, portfolio6, portfolio7, portfolio8 }
+export {
+  portfolio1,
+  portfolio2,
+  portfolio3,
+  portfolio4,
+  portfolio5,
+  portfolio6,
+  portfolio7,
+  portfolio8
+}
 
 export const portfolioImages = [
   {

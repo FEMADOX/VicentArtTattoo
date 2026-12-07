@@ -1,10 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { RefCallback } from 'react'
 import { animate, useMotionValue, useMotionValueEvent } from 'motion/react'
-import type { InkFillPattern } from '../../utils/ink-drawing'
+import type { RefCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { TattooImage } from '../../types'
-import { COLOR_END, createInkTimeline, getActiveInkStroke, getInkPhase, INK_DURATION, OUTLINE_END, SHADING_END } from '../../utils/ink-timeline'
+import type { InkFillPattern } from '../../utils/ink-drawing'
 import type { InkPhase, InkStrokeTiming } from '../../utils/ink-timeline'
+import {
+  COLOR_END,
+  createInkTimeline,
+  getActiveInkStroke,
+  getInkPhase,
+  INK_DURATION,
+  OUTLINE_END,
+  SHADING_END
+} from '../../utils/ink-timeline'
 
 type InkPlaybackOptions = {
   enabled: boolean
@@ -17,18 +25,27 @@ type InkPlaybackOptions = {
   onAnimationStart?: (() => void) | undefined
 }
 
-function useInkPlayback ({ enabled, inView, initialComplete = false, image, paths, fill, speed, onAnimationStart }: InkPlaybackOptions) {
+function useInkPlayback({
+  enabled,
+  inView,
+  initialComplete = false,
+  fill,
+  speed,
+  onAnimationStart
+}: InkPlaybackOptions) {
   const imageRef = useRef<HTMLImageElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const needleRef = useRef<SVGGElement>(null)
   const geometryRef = useRef<SVGPathElement[]>([])
   const timingsRef = useRef<InkStrokeTiming[]>([])
-  const animationRef = useRef<{ stop: () => void, speed: number } | null>(null)
+  const animationRef = useRef<{ stop: () => void; speed: number } | null>(null)
   const animationStartRef = useRef(onAnimationStart)
   const startedRef = useRef(initialComplete)
   const initialTime = enabled && !initialComplete ? 0 : INK_DURATION
   const clock = useMotionValue(initialTime)
-  const playback = useMotionValue<'waiting' | 'playing' | 'complete'>(initialTime === 0 ? 'waiting' : 'complete')
+  const playback = useMotionValue<'waiting' | 'playing' | 'complete'>(
+    initialTime === 0 ? 'waiting' : 'complete'
+  )
   const phaseValue = useMotionValue<InkPhase>(getInkPhase(initialTime))
   const [timings, setTimings] = useState<InkStrokeTiming[]>([])
   const [ready, setReady] = useState(false)
@@ -87,8 +104,12 @@ function useInkPlayback ({ enabled, inView, initialComplete = false, image, path
     const distance = active.progress * active.length
     const point = path.getPointAtLength(distance)
     const next = path.getPointAtLength(Math.min(active.length, distance + 1))
-    const angle = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI
-    needle.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')')
+    const angle =
+      (Math.atan2(next.y - point.y, next.x - point.x) * 180) / Math.PI
+    needle.setAttribute(
+      'transform',
+      `translate(${point.x} ${point.y}) rotate(${angle})`
+    )
     needle.dataset.stroke = String(active.index)
     needle.dataset.distance = String(distance)
     needle.dataset.pass = path.dataset.inkStroke
@@ -101,19 +122,28 @@ function useInkPlayback ({ enabled, inView, initialComplete = false, image, path
     const photo = imageRef.current
     const svg = svgRef.current
 
-    async function prepare () {
+    async function prepare() {
       try {
         if (!photo || !svg) throw new Error('Drawing frame is unavailable')
         await photo.decode()
         if (signal.aborted) return
-        if (!Number.isFinite(fill.strokeWidth) || fill.strokeWidth <= 0) throw new Error('Invalid fill width')
+        if (!Number.isFinite(fill.strokeWidth) || fill.strokeWidth <= 0)
+          throw new Error('Invalid fill width')
         const region = svg.querySelector<SVGPathElement>('[data-ink-region]')
-        if (!region || region.getTotalLength() <= 0) throw new Error('Tattoo region is unavailable')
-        const outlines = Array.from(svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="outline"]'))
-        const shading = Array.from(svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="shading"]'))
-        const color = Array.from(svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="color"]'))
+        if (!region || region.getTotalLength() <= 0)
+          throw new Error('Tattoo region is unavailable')
+        const outlines = Array.from(
+          svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="outline"]')
+        )
+        const shading = Array.from(
+          svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="shading"]')
+        )
+        const color = Array.from(
+          svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="color"]')
+        )
         const geometry = [...outlines, ...shading, ...color]
-        const lengths = (strokes: SVGPathElement[]) => strokes.map(path => path.getTotalLength())
+        const lengths = (strokes: SVGPathElement[]) =>
+          strokes.map(path => path.getTotalLength())
         const nextTimings = [
           ...createInkTimeline(lengths(outlines)),
           ...createInkTimeline(lengths(shading), OUTLINE_END, SHADING_END),
@@ -136,7 +166,7 @@ function useInkPlayback ({ enabled, inView, initialComplete = false, image, path
       animationRef.current?.stop()
       animationRef.current = null
     }
-  }, [image.src, paths, fill, finish])
+  }, [fill, finish])
 
   const setImageRef: RefCallback<HTMLImageElement> = useCallback(element => {
     imageRef.current = element
@@ -148,7 +178,19 @@ function useInkPlayback ({ enabled, inView, initialComplete = false, image, path
     needleRef.current = element
   }, [])
 
-  return { clock, playback, phaseValue, timings, ready, failure, imageRef: setImageRef, svgRef: setSvgRef, needleRef: setNeedleRef, finish, play }
+  return {
+    clock,
+    playback,
+    phaseValue,
+    timings,
+    ready,
+    failure,
+    imageRef: setImageRef,
+    svgRef: setSvgRef,
+    needleRef: setNeedleRef,
+    finish,
+    play
+  }
 }
 
 export default useInkPlayback

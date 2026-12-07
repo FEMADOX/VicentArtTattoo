@@ -23,19 +23,17 @@ Portal overlays use layers 80/81, above page navigation. Both entering and exiti
 
 ## Portfolio selection
 
-The public portfolio initially mounts four works in the shared Embla Carousel. On desktop
-with a fine pointer and sufficient viewport height, scrolling down advances the
-sticky horizontal selection. Small screens and reduced motion use manual swipe
-and arrow controls. Focused artwork and manual navigation take priority over
-scroll-driven selection; there is no autoplay or wheel interception.
+The public portfolio separates four recorded-view works in Life movement from
+eight photographs in Still tattoos. Desktop uses two and three columns
+respectively; both sections stack on mobile. Drawing data loads near the
+viewport, and each drawing starts once its artwork enters view. Reduced motion
+preserves the finished photograph. Recorded views retain deliberate drag and
+keyboard angle controls.
 
-View more projects reveals the other four works in the existing masonry layout.
-The shared Dialog can still browse the entire collection and returns focus to
-the photograph that opened it. Portfolio cards share a 3:4 image frame and an
-80px minimum caption height across the rail and expanded gallery. Images use
-object-contain against the dark canvas, preserving the complete original file.
-The rail caps card width to fit its image and controls in the viewport. The
-the enlarged viewer retains its existing viewport-based containment.
+Each work has a View original button. The shared Dialog browses all twelve
+works and returns focus to the button that opened it. Photographs preserve
+their intrinsic dimensions and use object-contain. The enlarged viewer retains
+its viewport-based containment.
 
 ## Image viewer
 

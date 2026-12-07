@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { clampVideoPosition, crossesVideoCut, getPointerVideoPosition, getVideoPositionText, getVideoTime, isTattooVideoConfig, type TattooVideoConfig } from '../../../src/features/portfolio/utils/video-view'
+import {
+  clampVideoPosition,
+  crossesVideoCut,
+  getPointerVideoPosition,
+  getVideoPositionText,
+  getVideoTime,
+  isTattooVideoConfig,
+  type TattooVideoConfig
+} from '../../../src/features/portfolio/utils/video-view'
 
 const video: TattooVideoConfig = {
   sources: [{ src: '/videos/tattoos/example.mp4', width: 720, height: 1280 }],
@@ -48,8 +56,34 @@ describe('footage viewing position', () => {
 describe('footage config boundary', () => {
   it('accepts consistent variants and rejects unusable timelines or media', () => {
     expect(isTattooVideoConfig(video)).toBe(true)
-    expect(isTattooVideoConfig({ ...video, sources: [...video.sources, { src: '/small.mp4', width: 480, height: 854 }] })).toBe(true)
-    for (const invalid of [null, {}, { ...video, sources: [] }, { ...video, fps: 0 }, { ...video, referenceTime: 0 }, { ...video, referenceTime: 10 }, { ...video, duration: Number.NaN }, { ...video, cuts: [6, 2] }, { ...video, cuts: [0] }, { ...video, sources: [{ src: '', width: 1, height: 1 }] }, { ...video, sources: [...video.sources, { src: '/bad.mp4', width: 720, height: 720 }] }]) {
+    expect(
+      isTattooVideoConfig({
+        ...video,
+        sources: [
+          ...video.sources,
+          { src: '/small.mp4', width: 480, height: 854 }
+        ]
+      })
+    ).toBe(true)
+    for (const invalid of [
+      null,
+      {},
+      { ...video, sources: [] },
+      { ...video, fps: 0 },
+      { ...video, referenceTime: 0 },
+      { ...video, referenceTime: 10 },
+      { ...video, duration: Number.NaN },
+      { ...video, cuts: [6, 2] },
+      { ...video, cuts: [0] },
+      { ...video, sources: [{ src: '', width: 1, height: 1 }] },
+      {
+        ...video,
+        sources: [
+          ...video.sources,
+          { src: '/bad.mp4', width: 720, height: 720 }
+        ]
+      }
+    ]) {
       expect(isTattooVideoConfig(invalid)).toBe(false)
     }
   })
