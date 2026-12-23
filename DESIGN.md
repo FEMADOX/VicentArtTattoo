@@ -15,7 +15,7 @@ colors:
   destructive: "#ffb4ab"
 typography:
   display:
-    fontFamily: "Saira Condensed, Arial Narrow, sans-serif"
+    fontFamily: "EB Garamond, Garamond, Georgia, serif"
     fontSize: "clamp(2rem, 5vw, 4rem)"
     fontWeight: 400
     lineHeight: 1.1
@@ -37,7 +37,7 @@ typography:
   title-large:
     fontSize: "1.875rem"
   label:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "EB Garamond, Garamond, Georgia, serif"
     fontSize: "0.75rem"
     fontWeight: 400
     lineHeight: 1.4
@@ -73,7 +73,7 @@ components:
 
 ## Overview
 
-**Creative North Star: "The artwork takes the room"**
+### Creative North Star: "The artwork takes the room"
 
 An editorial gallery on a black canvas frames Vicent's original tattoo photography. The interface recedes: generous space, crisp rectangular imagery, and quiet outlined controls keep attention on the work. The original logo and contact channels carry the artist's identity.
 
@@ -83,7 +83,7 @@ The approved direction adapts the supplied monochrome editorial reference to thi
 
 - Original artwork and photography lead.
 - Black surfaces with white headings and readable gray body copy.
-- Three regular-weight type roles, self-hosted.
+- One self-hosted font family, used across display, body, and label roles.
 - Rectangular imagery and pill controls.
 - Flat surfaces, restrained borders, and purposeful motion.
 
@@ -93,23 +93,31 @@ Black is the canvas; imagery supplies the color. White identifies primary conten
 
 **The Quiet Border Rule.** The hairline border is decorative separation. Interactive boundaries use the stronger control-border token or white; do not rely on the decorative hairline to identify a control.
 
-Inline links use the pale blue link token and an underline. The destructive token is a reserved semantic color for a destructive or invalid control; it is not a brand accent. Text and placeholders must meet 4.5:1 contrast, and interactive outlines must meet 3:1 against adjacent surfaces.
+Inline links use the pale blue link token and an animated centered underline on hover and keyboard focus; button-styled actions remain unadorned. Reduced-motion preferences show the underline without a visible transition. The destructive token is a reserved semantic color for a destructive or invalid control; it is not a brand accent. Text and placeholders must meet 4.5:1 contrast, and interactive outlines must meet 3:1 against adjacent surfaces.
 
 ## Typography
 
-Display uses self-hosted **Saira Condensed**, body uses self-hosted **EB Garamond**, and controls and captions use self-hosted **JetBrains Mono**. All three ship at regular weight (400) with normal style and font-display swap. Licenses and exact download provenance live in src/assets/fonts/README.md.
+All display, body, and label roles use self-hosted **EB Garamond** at regular weight (400), normal style, and font-display swap. Hierarchy comes from size, spacing, and case rather than another font family. Licenses and exact download provenance live in src/assets/fonts/README.md.
 
-Headlines are uppercase with generous tracking and balanced wrapping. Body text stays in sentence case with a comfortable reading measure, about 65â€“75 characters where layout allows. Labels remain concise and uppercase.
+Headlines are uppercase with generous tracking and balanced wrapping. Body text stays in sentence case with a comfortable reading measure, about 65–75 characters where layout allows. Labels remain concise and uppercase.
 
 The fixed size ramp is 12, 14, 16, 18, 20, 24 and 30px, represented by the Tailwind text-xs through text-3xl steps. Responsive display headings use the documented fluid scale; avoid one-off fixed sizes between these steps.
 
-**The Three Roles Rule.** Use family, scale, spacing, and case for hierarchy. Do not simulate bold or italic weights that are not shipped.
+**The One Family Rule.** Use EB Garamond for headings, body copy, and labels. Distinguish roles by scale, spacing, and case. Do not simulate bold or italic weights that are not shipped.
 
 ## Layout
 
 Use a four-pixel rhythm, generous separation between editorial bands, and tighter grouping within a control or caption. Standard content can center within roughly 1280px; imagery may bleed to the viewport. Section spacing can grow toward 120px on wide screens and compress on small screens without crowding content.
 
 Small screens stack content and retain the same artwork, contact path, and keyboard access. Long labels must wrap or have room; they must not cause horizontal page overflow. The component showcase is a reference surface and may use denser rows than the public portfolio.
+
+## Hero composition
+
+The home hero is a monochrome introduction led by the supplied photograph of Vicent tattooing. Below 768px, preserve the centered image-to-identity stack and its short-screen proportions. From 768px, use a cinematic two-column composition within 90rem: the photograph occupies approximately 53% and a centered identity column occupies 47%. Preserve the photograph's original proportions and keep the lamp, face, tattoo machine, and hands visible; bound its size by available viewport height instead of stretching or cropping it. CSS fades blend the bottom and side edges into the black canvas, with a broader fade toward the identity column. This photographic transition is the sole gradient exception; do not extend it to text, buttons, cards, or other sections.
+
+On mobile, center the original studio logo across the image-to-black transition. In the wider identity column, remove that overlap and center the logo, VICENTART wordmark, profession and location, concise introduction, and two stacked existing actions. Scale the wordmark and logo fluidly so the complete identity fits tablet widths; retain intentional breathing room above and below. If the photograph fails, center the identity across the full composition without an empty column. The hero wordmark uses the site-wide EB Garamond family at the hero's fluid display scale, consistent with all other headings. Keep the contact link as the outlined primary pill and portfolio exploration as a quieter text link with the shared animated underline. The photograph is informative and has descriptive alternative text; the adjacent logo is decorative when the wordmark supplies the identity.
+
+Scale the portrait and logo down on narrow or short viewports without clipping the text or actions. Keep the framing still as the artist follows short strokes with a slight nod and the task light gently brightens. Pause the motion offscreen or in a hidden tab, offer a keyboard-accessible pause control, and show the original photograph for reduced motion. This treatment does not change the navigation logo, About portrait, or portfolio artwork.
 
 ## Elevation & Depth
 
@@ -159,6 +167,6 @@ State transitions use 150ms; overlay and accordion transitions use 240ms; image 
 
 - Don't add invented booking, availability, prices, reviews, or credentials.
 - Don't introduce automotive content or proprietary reference-site assets.
-- Don't round artwork or add card shadows, gradients, or decorative glows.
+- Don't round artwork or add card shadows, arbitrary gradients, or decorative glows. The hero's black photographic fade is the sole gradient exception.
 - Don't use a faint decorative divider as the only visible control boundary.
 - Don't add a second autoplay controller or replace accessible primitives with custom lookalikes.
