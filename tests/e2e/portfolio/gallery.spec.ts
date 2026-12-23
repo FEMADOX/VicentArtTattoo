@@ -131,9 +131,11 @@ test('portfolio separates movement studies from still tattoos in responsive grid
 
   for (const cards of [movementCards, stillCards]) {
     for (const card of await cards.all()) {
-      await expect(
-        card.getByRole('button', { name: /^View original:/ })
-      ).toBeVisible()
+      const viewOriginal = card.getByRole('button', {
+        name: /^View original:/
+      })
+      await expect(viewOriginal).toBeVisible()
+      await expect(viewOriginal).toContainText('View original')
     }
   }
 

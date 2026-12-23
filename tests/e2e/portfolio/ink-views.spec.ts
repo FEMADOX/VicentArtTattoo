@@ -119,6 +119,30 @@ async function startTouchDragToIndexTwo(page: Page, study: Locator) {
   return { frame, image: study.locator('img').first(), session }
 }
 
+test('single-view study keeps its visible View original action', async ({
+  page
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const study = await openStudy(page, 'single')
+  await expectDrawingComplete(study)
+  await expect(
+    study.getByRole('slider', { name: 'Viewing angle' })
+  ).toHaveCount(0)
+
+  const enlarge = study.getByRole('button', {
+    name: 'View original: Synthetic multi-angle test photograph'
+  })
+  await expect(enlarge).toBeVisible()
+  await expect(
+    enlarge.getByText('View original', { exact: true })
+  ).toBeVisible()
+
+  await enlarge.click()
+  await expect(
+    page.getByRole('dialog', { name: 'Original photograph' })
+  ).toBeVisible()
+})
+
 test('draws automatically at speed 2 and enables angles after all images decode', async ({
   page
 }) => {

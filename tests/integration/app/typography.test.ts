@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vite-plus/test'
 import indexHtml from '../../../index.html?raw'
@@ -14,6 +15,13 @@ const globalCss = readFileSync(
 const fontsDirectory = fileURLToPath(
   new URL('../../../src/assets/fonts/', import.meta.url)
 )
+const sourceDirectory = fileURLToPath(new URL('../../../src/', import.meta.url))
+
+function uiSourceFiles(directory: string) {
+  return readdirSync(directory, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile() && /\.(?:css|ts|tsx)$/.test(entry.name))
+    .map(entry => join(entry.parentPath, entry.name))
+}
 
 function fontFaceBlocks(css: string) {
   return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(match => match[1])
@@ -58,6 +66,14 @@ describe('site typography', () => {
   it('keeps removed font families out of the stylesheet and document head', () => {
     expect(globalCss).not.toMatch(removedFamilies)
     expect(indexHtml).not.toMatch(/saira|jetbrains/i)
+  })
+
+  it('keeps the removed monospace utility out of UI source', () => {
+    const offenders = uiSourceFiles(sourceDirectory).filter(file =>
+      /\bfont-mono\b/.test(readFileSync(file, 'utf8'))
+    )
+
+    expect(offenders).toEqual([])
   })
 
   it('preloads the EB Garamond woff2 asset once', () => {
