@@ -1,6 +1,8 @@
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import cn from '@/lib/utils'
 import ArtworkDialog from '../ArtworkDialog'
+import { inlineArtworkStyles } from '../styles'
 import useInkDrawingController from './hooks/useInkDrawingController'
 import InkDrawingFrame from './InkDrawingFrame'
 import InkDrawingSurface from './InkDrawingSurface'
@@ -25,7 +27,9 @@ const InkDrawing = ({
   sequence,
   initialComplete,
   onAnimationStart,
-  inDialog = false
+  inDialog = false,
+  inlineGallery,
+  originalAction
 }: InkDrawingProps) => {
   const ink = useInkDrawingController({
     video,
@@ -52,9 +56,10 @@ const InkDrawing = ({
         speed={ink.speed}
         disabled={ink.speedDisabled}
         onChange={ink.changeSpeed}
+        inlineGallery={inlineGallery}
       />
-      <InkDrawingFrame {...ink.frame}>
-        <InkDrawingSurface {...ink.surface} />
+      <InkDrawingFrame {...ink.frame} inlineGallery={inlineGallery}>
+        <InkDrawingSurface {...ink.surface} inlineGallery={inlineGallery} />
       </InkDrawingFrame>
       <InkViewControls
         sequence={sequence}
@@ -62,14 +67,26 @@ const InkDrawing = ({
         active={ink.exploring}
         viewerOpen={ink.viewerOpen}
       />
-      <div className={styles.status}>
+      <div
+        className={inlineGallery ? inlineArtworkStyles.status : styles.status}
+      >
         <p id={ink.statusId} role="status">
           {ink.label}
         </p>
         <span>{ink.duration}</span>
       </div>
-      <div className={styles.controls}>
+      <div
+        className={
+          inlineGallery
+            ? cn(
+                inlineArtworkStyles.actions,
+                originalAction && inlineArtworkStyles.actionsWithOriginal
+              )
+            : styles.controls
+        }
+      >
         <Button
+          className="hover:cursor-pointer"
           variant="outline"
           onClick={ink.replay}
           disabled={!ink.canReplay}
@@ -78,6 +95,7 @@ const InkDrawing = ({
           Animation
         </Button>
         <InkOriginalControls
+          className="hover:cursor-pointer"
           video={video}
           inDialog={inDialog}
           status={ink.status}
@@ -87,6 +105,7 @@ const InkDrawing = ({
           onShowViewer={ink.showViewer}
           onOriginalButton={ink.setOriginalElement}
         />
+        {originalAction}
       </div>
       {!inDialog && (
         <ArtworkDialog

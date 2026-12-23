@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import Slider from '@/components/ui/slider'
 import cn from '@/lib/utils'
+import { inlineArtworkStyles } from '../styles'
 import type { TattooImage } from '../types'
 import {
   getPointerVideoPosition,
@@ -15,7 +16,7 @@ const styles = {
   frame: 'relative overflow-hidden bg-black',
   layer: 'pointer-events-none absolute inset-0 size-full object-contain',
   controls: 'flex flex-col gap-3 border-t border-border px-4 py-3',
-  angle: 'grid items-center gap-2 font-mono text-xs sm:grid-cols-1 sm:gap-4',
+  angle: 'grid items-center gap-2 font-label text-xs sm:grid-cols-1 sm:gap-4',
   footer: 'flex flex-wrap items-center justify-between gap-3',
   hint: 'max-w-96 text-sm text-muted-foreground'
 }
@@ -42,6 +43,7 @@ type TattooVideoViewerProps = {
   resetKey: number
   reducedMotion: boolean
   children: ReactNode
+  inlineGallery?: boolean | undefined
 }
 
 const TattooVideoViewer = ({
@@ -51,7 +53,8 @@ const TattooVideoViewer = ({
   complete,
   resetKey,
   reducedMotion,
-  children
+  children,
+  inlineGallery
 }: TattooVideoViewerProps) => {
   const angleId = useId()
   const startPosition = useRef(0)
@@ -90,6 +93,8 @@ const TattooVideoViewer = ({
     onEnd: flushPosition,
     onCancel: cancelPosition
   })
+  const videoFailed = state instanceof Error
+  const inlineRetry = inlineGallery && videoFailed
 
   useEffect(() => {
     if (lastResetKey.current === resetKey) return
@@ -107,13 +112,16 @@ const TattooVideoViewer = ({
     <div>
       <div
         ref={frameRef}
-        className={styles.frame}
+        className={cn(styles.frame, inlineGallery && inlineArtworkStyles.frame)}
         style={{
-          aspectRatio: `${image.width} / ${image.height}`,
+          aspectRatio: inlineGallery
+            ? undefined
+            : `${image.width} / ${image.height}`,
           touchAction: 'pan-y pinch-zoom'
         }}
+        data-gallery-frame={inlineGallery ? '' : undefined}
         data-ink-video-frame
-        data-video-state={state instanceof Error ? 'error' : state}
+        data-video-state={videoFailed ? 'error' : state}
         data-video-position={position}
         data-video-time={time}
         data-video-transition={transition}
@@ -154,21 +162,28 @@ const TattooVideoViewer = ({
           }}
         />
       </div>
-      <div className={styles.controls}>
+      <div
+        className={
+          inlineGallery ? inlineArtworkStyles.recordedControls : styles.controls
+        }
+      >
         <div className={styles.angle}>
           <div className="flex justify-between items-center gap-3">
             <span id={angleId}>Viewing angle</span>
             <Button
+              className="hover:cursor-pointer"
               type="button"
               variant="outline"
               size="sm"
-              disabled={!interactive}
-              onClick={reset}
+              disabled={!interactive && !inlineRetry}
+              onClick={inlineRetry ? retry : reset}
+              aria-label={inlineRetry ? 'Retry recorded views' : undefined}
             >
-              Reset view
+              {inlineRetry ? 'Retry' : 'Reset view'}
             </Button>
           </div>
           <Slider
+            className="hover:cursor-pointer"
             aria-labelledby={angleId}
             aria-valuetext={getVideoPositionText(position)}
             min={-100}
@@ -182,11 +197,20 @@ const TattooVideoViewer = ({
             }}
           />
         </div>
-        <div className={styles.footer}>
-          <p className={styles.hint} role="status">
+        <div
+          className={
+            inlineGallery
+              ? 'grid content-start justify-items-start gap-2'
+              : styles.footer
+          }
+        >
+          <p
+            className={cn(styles.hint, inlineGallery && 'self-start')}
+            role="status"
+          >
             {getVideoHint(state, interactive, complete)}
           </p>
-          {state instanceof Error && (
+          {videoFailed && !inlineGallery && (
             <Button type="button" variant="outline" size="sm" onClick={retry}>
               Retry recorded views
             </Button>

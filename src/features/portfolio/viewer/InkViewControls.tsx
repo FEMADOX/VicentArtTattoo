@@ -37,7 +37,7 @@ export const InkViewControls = ({
   if (!sequence) return null
   return (
     <div className="mt-4 flex flex-col gap-2">
-      <div className="mb-4 flex flex-wrap items-center gap-3 font-mono text-xs text-body">
+      <div className="mb-4 flex flex-wrap items-center gap-3 font-label text-xs text-body">
         <span id={id}>Viewing angle</span>
         <Slider
           className="min-w-0 flex-1"
@@ -55,7 +55,7 @@ export const InkViewControls = ({
         </span>
       </div>
       <p
-        className="font-mono text-xs text-muted-foreground"
+        className="font-label text-xs text-muted-foreground"
         aria-live="polite"
         data-ink-views-status=""
       >
@@ -106,7 +106,7 @@ export const InkEnlargeButton = ({
       aria-describedby={statusId}
     >
       <span
-        className="absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 border border-border bg-background/90 px-3 py-2 font-mono text-xs text-foreground"
+        className="absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 border border-border bg-background/90 px-3 py-2 font-label text-xs text-foreground"
         aria-hidden="true"
       >
         <Maximize2 size={16} />

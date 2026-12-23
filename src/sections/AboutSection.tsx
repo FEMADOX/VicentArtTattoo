@@ -13,7 +13,7 @@ const styles = {
   aboutInner:
     'grid grid-cols-[0.8fr_1fr] items-center gap-16 max-[900px]:gap-8 max-[700px]:grid-cols-1',
   artistPortrait:
-    'm-0 min-w-0 max-w-120 [&_img]:h-auto [&_img]:w-full [&_img]:grayscale [&_figcaption]:mt-4 [&_figcaption]:flex [&_figcaption]:justify-between [&_figcaption]:gap-4 [&_figcaption]:font-mono [&_figcaption]:text-xs [&_figcaption]:text-muted-foreground max-[700px]:max-w-none',
+    'm-0 min-w-0 max-w-120 [&_img]:h-auto [&_img]:w-full [&_img]:grayscale [&_figcaption]:mt-4 [&_figcaption]:flex [&_figcaption]:justify-between [&_figcaption]:gap-4 [&_figcaption]:font-label [&_figcaption]:text-xs [&_figcaption]:text-muted-foreground max-[700px]:max-w-none',
   aboutHeading: 'mb-8',
   philosophy: 'mt-8 border border-border bg-surface px-6'
 }
@@ -47,9 +47,7 @@ const AboutSection = () => {
             <h2 className={siteStyles.heading} id="about-heading">
               About Vicent
             </h2>
-            <p
-              className={`${siteStyles.profession} text-sm/[inherit] [@media(width<=700px)]:text-sm/[inherit]`}
-            >
+            <p className={siteStyles.profession}>
               Tattoo artist · New Port Richey
             </p>
           </m.header>

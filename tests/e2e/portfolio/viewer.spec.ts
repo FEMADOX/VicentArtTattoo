@@ -26,6 +26,18 @@ async function expectCaptionVisible(caption: Locator) {
   ).toBe(true)
 }
 
+async function expectEbGaramond(locator: Locator, description: string) {
+  const family = await locator.evaluate(element =>
+    getComputedStyle(element).fontFamily.replace(/["']/g, '')
+  )
+  expect(family, `${description} must start with EB Garamond`).toMatch(
+    /^eb garamond\b/i
+  )
+  expect(family, `${description} must not use a removed family`).not.toMatch(
+    /saira|arial narrow|jetbrains/i
+  )
+}
+
 for (const viewport of viewports) {
   test(
     'gallery viewer keeps its shell within the viewport while navigating at ' +
@@ -56,6 +68,15 @@ for (const viewport of viewports) {
       await expect(dialog).toHaveCSS('opacity', '1')
       await expect(image).toHaveCSS('object-fit', 'contain')
       await expect(previous).toBeDisabled()
+      await expectEbGaramond(
+        dialog.getByRole('heading', { name: 'Original tattoo work' }),
+        'viewer title'
+      )
+      await expectEbGaramond(caption, 'viewer caption')
+      await expectEbGaramond(
+        dialog.getByRole('button', { name: 'Close dialog' }),
+        'viewer close action'
+      )
 
       // Cover every piece once; other viewports only need a layout transition.
       const pieceCount = viewport.width === 320 ? 12 : 2
@@ -128,6 +149,15 @@ test('recorded artwork preserves original image dimensions and restores its open
   await expect(image).toHaveAttribute('width', width ?? '')
   await expect(image).toHaveAttribute('height', height ?? '')
   await expectCaptionVisible(caption)
+  await expectEbGaramond(
+    dialog.getByRole('heading', { name: 'Original tattoo work' }),
+    'viewer title'
+  )
+  await expectEbGaramond(caption, 'viewer caption')
+  await expectEbGaramond(
+    dialog.getByRole('button', { name: 'Close dialog' }),
+    'viewer close action'
+  )
 
   await page.keyboard.press('Escape')
   await expect(dialog).not.toBeVisible()

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import cn from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border font-mono text-xs font-normal uppercase tracking-[0.14em] transition-colors duration-150 outline-none disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring data-[preview-state=focus]:outline-2 data-[preview-state=focus]:outline-solid data-[preview-state=focus]:outline-offset-4 data-[preview-state=focus]:outline-ring aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border font-label text-xs font-normal uppercase tracking-[0.14em] transition-colors duration-150 outline-none disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring data-[preview-state=focus]:outline-2 data-[preview-state=focus]:outline-solid data-[preview-state=focus]:outline-offset-4 data-[preview-state=focus]:outline-ring aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "border-input bg-secondary text-secondary-foreground hover:bg-accent active:bg-popover data-[preview-state=hover]:bg-accent data-[preview-state=pressed]:bg-popover",
         ghost:
           "border-transparent bg-transparent text-foreground hover:bg-accent active:bg-secondary data-[preview-state=hover]:bg-accent data-[preview-state=pressed]:bg-secondary",
-        link: "border-transparent bg-transparent text-link underline underline-offset-4 hover:text-foreground active:text-body data-[preview-state=hover]:text-foreground data-[preview-state=pressed]:text-body",
+        link: "animated-link-underline border-transparent bg-transparent text-link hover:text-foreground active:text-body data-[preview-state=hover]:text-foreground data-[preview-state=pressed]:text-body",
       },
       size: {
         default: "h-11 px-6 py-3 has-[>svg]:px-5",

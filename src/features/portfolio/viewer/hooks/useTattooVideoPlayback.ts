@@ -43,6 +43,7 @@ function useTattooVideoPlayback({
   const pointerRequestRef = useRef(0)
   const visible = useInView(frameRef, { once: true, amount: 0.25 })
   const [attempt, setAttempt] = useState(0)
+  const failedAttemptRef = useRef<number | null>(null)
   const [state, setState] = useState<'waiting' | 'loading' | 'ready' | Error>(
     'waiting'
   )
@@ -141,6 +142,7 @@ function useTattooVideoPlayback({
       if (signal.aborted || playback.blocked) return
 
       playback.blocked = true
+      failedAttemptRef.current = attempt
       playback.busy = false
       cancelDecode()
       clearTimeout(playback.timeout)
@@ -318,7 +320,12 @@ function useTattooVideoPlayback({
     }
 
     function loading() {
-      if (!signal.aborted) setState('loading')
+      if (
+        !signal.aborted &&
+        !playback.blocked &&
+        failedAttemptRef.current !== attempt
+      )
+        setState('loading')
     }
 
     function cancelSeek() {
@@ -392,7 +399,10 @@ function useTattooVideoPlayback({
     cancelSeekRef.current?.()
   }, [])
 
-  const retry = () => setAttempt(value => value + 1)
+  const retry = () => {
+    failedAttemptRef.current = null
+    setAttempt(value => value + 1)
+  }
 
   return {
     videoRef,

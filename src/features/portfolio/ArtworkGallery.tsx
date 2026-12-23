@@ -11,36 +11,48 @@ import ArtworkDialog from './ArtworkDialog'
 import artworks from './data/artworks'
 import type { PortfolioWork } from './data/portfolio-works'
 import portfolioStyles from './styles'
+import InlineArtworkFallback from './viewer/InlineArtworkFallback'
 import TattooDrawReveal from './viewer/TattooDrawReveal'
 
 type ArtworkDrawingProps = {
   artwork: PortfolioWork
+  index: number
+  onOpen: (index: number, element: HTMLButtonElement) => void
 }
 
-const ArtworkDrawing = ({ artwork }: ArtworkDrawingProps) => {
+const ArtworkDrawing = ({ artwork, index, onOpen }: ArtworkDrawingProps) => {
   const frame = useRef<HTMLDivElement>(null)
   const visible = useInView(frame, { margin: '300px', once: true })
-  return (
-    <div
-      ref={frame}
-      className="min-w-0 overflow-hidden border border-border bg-card"
+
+  const originalAction = (
+    <Button
+      variant="outline"
+      className="col-span-full row-start-2 [@media(width<=390px)]:row-start-3 hover:cursor-pointer"
+      data-gallery-original=""
+      aria-haspopup="dialog"
+      aria-label={`View original: ${artwork.alt}`}
+      onClick={event => onOpen(index, event.currentTarget)}
     >
+      View original <ArrowRight size={16} aria-hidden="true" />
+    </Button>
+  )
+
+  return (
+    <div ref={frame} className="min-w-0">
       {visible ? (
         <TattooDrawReveal
           image={artwork}
           video={artwork.video}
           drawingUrl={artwork.drawingUrl}
           inDialog
+          inlineGallery
+          originalAction={originalAction}
         />
       ) : (
-        <img
-          className="block h-auto w-full object-contain"
-          src={artwork.src}
-          alt={artwork.alt}
-          width={artwork.width}
-          height={artwork.height}
-          loading="lazy"
-          decoding="async"
+        <InlineArtworkFallback
+          image={artwork}
+          recorded={Boolean(artwork.video)}
+          originalAction={originalAction}
         />
       )}
     </div>
@@ -58,23 +70,18 @@ const ArtworkCard = ({ artwork, index, reveal, onOpen }: ArtworkCardProps) => (
   <motion.article
     {...reveal((index % 2) * 0.08)}
     data-gallery-work={artwork.id}
-    className="min-w-0"
+    className="min-w-0 @container border border-input/40 bg-card"
   >
-    <h4 className="mb-3 text-xl">
+    <h4 className={cn(siteStyles.cardTitle, 'px-4 pt-4 pb-3')}>
       {artwork.title ?? `Piece ${String(artwork.id).padStart(2, '0')}`}
     </h4>
-    <ArtworkDrawing artwork={artwork} />
-    <Button
-      variant="outline"
-      className="mt-4"
-      aria-haspopup="dialog"
-      aria-label={`View original: ${artwork.alt}`}
-      onClick={event => onOpen(index, event.currentTarget)}
-    >
-      View original <ArrowRight size={16} aria-hidden="true" />
-    </Button>
+    <ArtworkDrawing artwork={artwork} index={index} onOpen={onOpen} />
   </motion.article>
 )
+
+type ArtworkGalleryProps = {
+  works?: readonly PortfolioWork[] | undefined
+}
 
 const getArtworkDialogBody = (
   artwork: PortfolioWork,
@@ -130,7 +137,7 @@ const ArtworkDialogControls = ({
           Previous
         </span>
       </Button>
-      <span className="whitespace-nowrap font-mono text-xs text-muted-foreground tabular-nums">
+      <span className="whitespace-nowrap font-label text-xs text-muted-foreground tabular-nums">
         {activeIndex + 1} / {length}
       </span>
       <Button
@@ -150,16 +157,13 @@ const ArtworkDialogControls = ({
   </div>
 )
 
-type ArtworkGalleryProps = {
-  works?: readonly PortfolioWork[] | undefined
-}
-
 const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const collection: readonly PortfolioWork[] = works ?? artworks
   const [activeIndex, setActiveIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const [drawingActive, setDrawingActive] = useState(false)
   const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null)
+  const triggerCard = useRef<Element | null>(null)
   const movementWorks = collection.filter(work => work.video)
   const stillWorks = collection
     .filter(work => !work.video)
@@ -170,6 +174,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
 
   function openArtwork(index: number, element: HTMLButtonElement) {
     setTrigger(element)
+    triggerCard.current = element.closest('[data-gallery-work]')
     setActiveIndex(index)
     setDrawingActive(false)
     setOpen(true)
@@ -212,6 +217,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
       onOpen={openArtwork}
     />
   ))
+
   const movement = cards.slice(0, movementWorks.length)
   const still = cards.slice(movementWorks.length)
   const body =
@@ -262,7 +268,14 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
           open={open}
           onClose={close}
           onKeyDown={handleArrowKey}
-          returnFocus={() => trigger?.focus({ preventScroll: true })}
+          returnFocus={() => {
+            const button = trigger?.isConnected
+              ? trigger
+              : triggerCard.current?.querySelector<HTMLButtonElement>(
+                  '[data-gallery-original]'
+                )
+            button?.focus({ preventScroll: true })
+          }}
         >
           {body}
         </ArtworkDialog>

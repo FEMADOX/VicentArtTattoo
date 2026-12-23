@@ -2,27 +2,11 @@
 @import "tw-animate-css";
 
 @font-face {
-  font-family: "Saira Condensed";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/saira-condensed-latin-400.woff2") format("woff2");
-}
-
-@font-face {
   font-family: "EB Garamond";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("./assets/fonts/eb-garamond-latin-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("./assets/fonts/jetbrains-mono-latin-400.woff2") format("woff2");
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -60,14 +44,12 @@
   --design-border: var(--border);
   --design-muted: var(--muted-foreground);
   --design-header-height: 5rem;
-  --font-cinzel: "Saira Condensed", "Arial Narrow", sans-serif;
-  --font-roboto: "EB Garamond", Garamond, Georgia, serif;
 }
 
 @theme inline {
-  --font-display: "Saira Condensed", "Arial Narrow", sans-serif;
+  --font-display: "EB Garamond", Garamond, Georgia, serif;
   --font-body: "EB Garamond", Garamond, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-label: "EB Garamond", Garamond, Georgia, serif;
   --radius-sm: 0px;
   --radius-md: 0px;
   --radius-lg: 0px;
@@ -96,6 +78,77 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-link: var(--link);
+}
+
+@utility animated-link-underline {
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+
+  &::after {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    transform: translateX(-50%);
+    background-color: currentColor;
+    content: "";
+    transition: width 300ms;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    width: var(--animated-link-underline-width, 60%);
+  }
+
+  @media (width >= 48rem) {
+    &:hover::after,
+    &:focus-visible::after {
+      width: var(--animated-link-underline-width, 70%);
+    }
+  }
+
+  @media (width >= 64rem) {
+    &:hover::after,
+    &:focus-visible::after {
+      width: var(--animated-link-underline-width, 60%);
+    }
+  }
+
+  a:hover &::after,
+  a:focus-visible &::after {
+    width: var(--animated-link-underline-width, 60%);
+  }
+
+  @media (width >= 48rem) {
+    a:hover &::after,
+    a:focus-visible &::after {
+      width: var(--animated-link-underline-width, 70%);
+    }
+  }
+
+  @media (width >= 64rem) {
+    a:hover &::after,
+    a:focus-visible &::after {
+      width: var(--animated-link-underline-width, 60%);
+    }
+  }
+
+  nav[data-mobile-menu] a:hover &::after,
+  nav[data-mobile-menu] a:focus-visible &::after {
+    width: calc(100% + 0.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition-duration: 0.01ms;
+    }
+  }
+}
+
+@utility animated-link-underline-full {
+  --animated-link-underline-width: 100%;
 }
 
 @layer base {
@@ -166,16 +219,6 @@
   input,
   textarea {
     accent-color: var(--foreground);
-  }
-}
-
-@layer utilities {
-  .font-cinzel {
-    font-family: var(--font-cinzel);
-  }
-
-  .font-roboto {
-    font-family: var(--font-roboto);
   }
 }
 

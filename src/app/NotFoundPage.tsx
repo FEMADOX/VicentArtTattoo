@@ -12,7 +12,9 @@ const NotFoundPage = () => (
       Explore Vicent&apos;s work and contact the artist.
     </p>
     <Button asChild className="mt-8">
-      <a href="/">Back to VicentArt</a>
+      <a href="/">
+        <span className="animated-link-underline">Back to VicentArt</span>
+      </a>
     </Button>
   </main>
 )

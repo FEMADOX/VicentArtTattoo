@@ -1,11 +1,17 @@
-import { type ReactElement, useEffect, useState } from 'react'
+import { type ReactElement, type ReactNode, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
+import cn from '@/lib/utils'
 import ArtworkDialog from '../ArtworkDialog'
+import { inlineArtworkStyles } from '../styles'
 import type { TattooImage } from '../types'
 import type { TattooDrawingData } from '../utils/ink-drawing'
 import { parseTattooDrawing } from '../utils/ink-drawing'
 import type { TattooVideoConfig } from '../utils/video-view'
+import {
+  InlineArtworkPhoto,
+  InlineArtworkPhotoFrame
+} from './InlineArtworkFallback'
 import TattooVideoViewer from './TattooVideoViewer'
 
 type PreparedTattooDrawingProps = {
@@ -16,6 +22,8 @@ type PreparedTattooDrawingProps = {
   onAnimationStart?: (() => void) | undefined
   playOnMount?: boolean | undefined
   inDialog?: boolean | undefined
+  inlineGallery?: boolean | undefined
+  originalAction?: ReactNode
   renderDrawing: (drawing: TattooDrawingData) => ReactElement
 }
 
@@ -54,6 +62,7 @@ type PreparedDrawingPhotoProps = {
   originalVisible: boolean
   enabled: boolean
   complete: boolean
+  inlineGallery?: boolean | undefined
 }
 
 const PreparedDrawingPhoto = ({
@@ -61,9 +70,12 @@ const PreparedDrawingPhoto = ({
   video,
   originalVisible,
   enabled,
-  complete
+  complete,
+  inlineGallery
 }: PreparedDrawingPhotoProps) => {
-  const photograph = (
+  const photograph = inlineGallery ? (
+    <InlineArtworkPhoto image={image} />
+  ) : (
     <img
       className="block h-auto w-full border border-border bg-card object-contain"
       src={image.src}
@@ -81,21 +93,28 @@ const PreparedDrawingPhoto = ({
         complete={complete}
         resetKey={0}
         reducedMotion={!enabled}
+        inlineGallery={inlineGallery}
       >
         {photograph}
       </TattooVideoViewer>
     )
-  return <div className="relative">{photograph}</div>
+  return inlineGallery ? (
+    <InlineArtworkPhotoFrame image={image} recorded={Boolean(video)} />
+  ) : (
+    <div className="relative">{photograph}</div>
+  )
 }
 
 type PreparedDrawingStatusProps = {
   failed: boolean
   requested: boolean
+  inlineGallery?: boolean | undefined
 }
 
 const PreparedDrawingStatus = ({
   failed,
-  requested
+  requested,
+  inlineGallery
 }: PreparedDrawingStatusProps) => {
   const label = failed
     ? 'Drawing unavailable. The original photograph is still available.'
@@ -103,7 +122,12 @@ const PreparedDrawingStatus = ({
       ? 'Preparing drawing'
       : 'Finished tattoo'
   return (
-    <p className="py-4 text-base text-body" role="status">
+    <p
+      className={
+        inlineGallery ? inlineArtworkStyles.status : 'py-4 text-base text-body'
+      }
+      role="status"
+    >
       {label}
     </p>
   )
@@ -196,6 +220,8 @@ type PreparedDrawingViewProps = {
   complete: boolean
   enabled: boolean
   onRetry: () => void
+  inlineGallery?: boolean | undefined
+  originalAction?: ReactNode
 }
 
 const PreparedDrawingView = ({
@@ -206,28 +232,16 @@ const PreparedDrawingView = ({
   requested,
   complete,
   enabled,
-  onRetry
+  onRetry,
+  inlineGallery,
+  originalAction
 }: PreparedDrawingViewProps) => {
   const [originalVisible, setOriginalVisible] = useState(false)
   const [viewerOpen, setViewerOpen] = useState(false)
   const [originalElement, setOriginalElement] =
     useState<HTMLButtonElement | null>(null)
-  return (
-    <div
-      data-ink-study=""
-      data-ink-video={video?.sources.at(-1)?.src}
-      data-drawing-state={
-        failed ? 'unavailable' : requested ? 'preparing' : 'idle'
-      }
-    >
-      <PreparedDrawingPhoto
-        image={image}
-        video={video}
-        originalVisible={originalVisible}
-        enabled={enabled}
-        complete={complete}
-      />
-      <PreparedDrawingStatus failed={failed} requested={requested} />
+  const actions = (
+    <>
       <PreparedDrawingPhotoToggle
         inDialog={inDialog}
         video={video}
@@ -240,6 +254,43 @@ const PreparedDrawingView = ({
         enabled={enabled}
         onRetry={onRetry}
       />
+    </>
+  )
+  return (
+    <div
+      data-ink-study=""
+      data-ink-video={video?.sources.at(-1)?.src}
+      data-drawing-state={
+        failed ? 'unavailable' : requested ? 'preparing' : 'idle'
+      }
+    >
+      {inlineGallery && <div className={inlineArtworkStyles.speed} />}
+      <PreparedDrawingPhoto
+        image={image}
+        video={video}
+        originalVisible={originalVisible}
+        enabled={enabled}
+        complete={complete}
+        inlineGallery={inlineGallery}
+      />
+      <PreparedDrawingStatus
+        failed={failed}
+        requested={requested}
+        inlineGallery={inlineGallery}
+      />
+      {inlineGallery ? (
+        <div
+          className={cn(
+            inlineArtworkStyles.actions,
+            originalAction && inlineArtworkStyles.actionsWithOriginal
+          )}
+        >
+          {actions}
+          {originalAction}
+        </div>
+      ) : (
+        actions
+      )}
       <OutsideOriginalPhoto
         inDialog={inDialog}
         image={image}
@@ -259,6 +310,8 @@ const PreparedTattooDrawing = ({
   drawingUrl,
   playOnMount = true,
   inDialog = false,
+  inlineGallery,
+  originalAction,
   renderDrawing
 }: PreparedTattooDrawingProps) => {
   const {
@@ -276,6 +329,8 @@ const PreparedTattooDrawing = ({
       image={image}
       video={video}
       inDialog={inDialog}
+      inlineGallery={inlineGallery}
+      originalAction={originalAction}
       failed={failed}
       requested={requested}
       complete={!playOnMount || failed || !enabled}

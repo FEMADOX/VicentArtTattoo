@@ -16,7 +16,7 @@ const ProcessSection = () => {
   return (
     <section
       id="process"
-      className="border-y border-border bg-surface py-16 md:py-24 xl:py-30"
+      className={`${siteStyles.section} border-y border-border bg-surface`}
       aria-labelledby="process-heading"
     >
       <div className={siteStyles.container}>
@@ -24,40 +24,60 @@ const ProcessSection = () => {
           <h2 id="process-heading" className={siteStyles.heading}>
             The studio process
           </h2>
-          <p className={siteStyles.copy}>
-            I mostly work by appointment. Here is what to prepare and what to
-            expect before booking.
-          </p>
         </motion.header>
-        <ol className="mb-16 grid list-none grid-cols-3 gap-10 p-0 [&_li>span]:mb-6 [&_li>span]:block [&_li>span]:text-2xl/[1.6] [&_li>span]:text-muted-foreground [&_li>span]:font-display [&_h3]:mb-3 [&_h3]:text-xl [&_p]:text-base [&_p]:leading-[1.8] [&_p]:text-(--design-muted) [@media(width<=720px)]:mb-10 [@media(width<=720px)]:grid-cols-1 [@media(width<=720px)]:gap-8 [@media(width<=720px)]:[&_li>span]:mb-2">
-          <motion.li {...reveal()}>
-            <span>01</span>
-            <h3>Share your idea</h3>
-            <p>
+        <ol className="grid list-none grid-cols-3 gap-8 p-0 [@media(width<=720px)]:grid-cols-1 [@media(width<=720px)]:gap-6">
+          <motion.li {...reveal()} className={siteStyles.panel}>
+            <span className={`${siteStyles.label} mb-4 block`}>01</span>
+            <h3 className={siteStyles.subheading}>Share your idea</h3>
+            <p className="text-base leading-relaxed text-body">
               Send a description of your tattoo, desired size and placement,
               dates that work for you, and budget.
             </p>
           </motion.li>
-          <motion.li {...reveal(0.09)}>
-            <span>02</span>
-            <h3>Confirm your appointment</h3>
-            <p>
+          <motion.li {...reveal(0.09)} className={siteStyles.panel}>
+            <span className={`${siteStyles.label} mb-4 block`}>02</span>
+            <h3 className={siteStyles.subheading}>Confirm your appointment</h3>
+            <p className="text-base leading-relaxed text-body">
               A deposit is required and is included in your total price. Your
               appointment is confirmed once the deposit is received.
             </p>
           </motion.li>
-          <motion.li {...reveal(0.18)}>
-            <span>03</span>
-            <h3>See your design</h3>
-            <p>
+          <motion.li {...reveal(0.18)} className={siteStyles.panel}>
+            <span className={`${siteStyles.label} mb-4 block`}>03</span>
+            <h3 className={siteStyles.subheading}>See your design</h3>
+            <p className="text-base leading-relaxed text-body">
               Each piece is designed before you arrive and shown to you on your
               appointment date.
             </p>
           </motion.li>
         </ol>
+      </div>
+    </section>
+  )
+}
+
+export const PreparationSection = () => {
+  const { reveal } = useSiteMotionContext()
+
+  return (
+    <section
+      id="booking"
+      className={`${siteStyles.section} border-b border-border bg-background`}
+      aria-labelledby="booking-heading"
+    >
+      <div className={siteStyles.container}>
+        <motion.header {...reveal()} className={siteStyles.sectionIntro}>
+          <h2 id="booking-heading" className={siteStyles.heading}>
+            Preparation and booking
+          </h2>
+          <p className={siteStyles.copy}>
+            I mostly work by appointment. Here is what to prepare and what to
+            expect before booking.
+          </p>
+        </motion.header>
         <div className="grid grid-cols-2 items-start gap-12 [@media(width<=720px)]:grid-cols-1 [@media(width<=720px)]:gap-8">
-          <motion.div {...reveal()} id="booking" className={siteStyles.panel}>
-            <h3>Before you get in touch</h3>
+          <motion.div {...reveal()} className={siteStyles.panel}>
+            <h3 className={siteStyles.subheading}>Before you get in touch</h3>
             <p className={siteStyles.copy}>
               Include these details in your first message.
             </p>
@@ -71,7 +91,9 @@ const ProcessSection = () => {
             </ul>
           </motion.div>
           <div className="min-w-0">
-            <h3 className="mb-4 text-2xl">Booking questions</h3>
+            <h3 className={`${siteStyles.subheading} mb-4`}>
+              Booking questions
+            </h3>
             <Accordion type="multiple">
               <AccordionItem value="booking-1">
                 <AccordionTrigger>When will I see my design?</AccordionTrigger>
