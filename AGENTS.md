@@ -2,7 +2,7 @@
 
 # Using Vite+, the Unified Toolchain for the Web
 
-This project uses Vite+ for Vite, Rolldown, Vitest, tsdown, package management, and Vite Task. Biome handles linting and formatting. Vite+ wraps runtime management, package management, and frontend tasks in the `vp` CLI; it invokes Vite through `vp dev` and `vp build`. Run `vp help` or `vp <command> --help` for command details.
+This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
 
 Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
 
@@ -24,7 +24,7 @@ release. Add a tool name to select part of the graph. For example, run
 ## Review Checklist
 
 - [ ] Run `vp install` after pulling remote changes and before getting started.
-- [ ] Run `rtk vpr format:check`, `rtk vpr check-all` and `rtk vp test` to verify formatting, lint, types, Tailwind classes and tests.
+- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
 - [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
 - [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
 
@@ -65,6 +65,13 @@ release. Add a tool name to select part of the graph. For example, run
 - Inspect `rtk git status --short` before editing. Preserve existing dirty changes, keep the patch scoped to the requested work, and do not run whole-repository format or fix commands unless their effects are intended.
 - Report only validation commands actually run and their actual results. Distinguish static source inspection from build, test, and browser verification. An empty test suite is not a passing test suite.
 - For tooling-only tasks, keep unrelated UX changes separately scoped.
+
+### Commits, pull requests, and migrations
+
+- Follow the repository's Conventional Commit pattern: `type(scope): concise imperative summary`. Recent examples include `feat(ui): ...`, `docs(ui): ...`, and `test(portfolio): ...`. Use an accurate type and scope; do not invent a release type or issue reference.
+- Do not commit, push, or open a pull request unless the user asks. When requested, stage only files owned by the task, inspect the staged diff, and never use `git add -A` in a working tree containing unrelated changes.
+- Keep pull requests focused. Use an imperative title under 72 characters and describe the purpose, implementation, actual validation results, and any migration or rollout notes. Confirm the head branch contains only the requested work before publishing it.
+- For a migration, Planner must identify the source and target, affected code/configuration/data, compatibility constraints, staged steps, validation, and rollback or recovery path. Implementer follows the accepted plan incrementally and preserves compatibility unless the request explicitly changes it. Tester verifies both the migrated behavior and relevant compatibility or repeatability cases. Reviewer checks for data loss, incomplete conversion, compatibility regressions, and whether the stated rollback or recovery path is credible.
 
 ### Delegation
 
