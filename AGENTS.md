@@ -66,6 +66,13 @@ release. Add a tool name to select part of the graph. For example, run
 - Report only validation commands actually run and their actual results. Distinguish static source inspection from build, test, and browser verification. An empty test suite is not a passing test suite.
 - For tooling-only tasks, keep unrelated UX changes separately scoped.
 
+### Commits, pull requests, and migrations
+
+- Follow the repository's Conventional Commit pattern: `type(scope): concise imperative summary`. Recent examples include `feat(ui): ...`, `docs(ui): ...`, and `test(portfolio): ...`. Use an accurate type and scope; do not invent a release type or issue reference.
+- Do not commit, push, or open a pull request unless the user asks. When requested, stage only files owned by the task, inspect the staged diff, and never use `git add -A` in a working tree containing unrelated changes.
+- Keep pull requests focused. Use an imperative title under 72 characters and describe the purpose, implementation, actual validation results, and any migration or rollout notes. Confirm the head branch contains only the requested work before publishing it.
+- For a migration, Planner must identify the source and target, affected code/configuration/data, compatibility constraints, staged steps, validation, and rollback or recovery path. Implementer follows the accepted plan incrementally and preserves compatibility unless the request explicitly changes it. Tester verifies both the migrated behavior and relevant compatibility or repeatability cases. Reviewer checks for data loss, incomplete conversion, compatibility regressions, and whether the stated rollback or recovery path is credible.
+
 ### Delegation
 
 - Delegate when two or more independent workstreams materially benefit from parallel execution. Keep requirements, decisions, coordination, and the final result with the primary agent.
