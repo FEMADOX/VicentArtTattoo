@@ -16,10 +16,10 @@ colors:
 typography:
   display:
     fontFamily: "EB Garamond, Garamond, Georgia, serif"
-    fontSize: "clamp(2rem, 5vw, 4rem)"
+    fontSize: "clamp(2rem, 3.6vw, 3.5rem)"
     fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "0.05em"
+    lineHeight: 1.25
+    letterSpacing: "0.025em"
   body:
     fontFamily: "EB Garamond, Garamond, Georgia, serif"
     fontSize: "1.125rem"
