@@ -9,6 +9,7 @@
   "js/ts.tsdk.promptToUseWorkspaceVersion": true,
   "tailwindCSS.classFunctions": ["cn", "cva", "clsx"],
   "editor.defaultFormatter": "biomejs.biome",
+  "biome.lsp.bin": null,
   "tailwindCSS.experimental": {
     "classRegex": [
       [
@@ -17,5 +18,7 @@
       ]
     ]
   },
-  "cSpell.words": ["vicentartattoo"]
+  "[chatagent]": {
+    "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+  }
 }

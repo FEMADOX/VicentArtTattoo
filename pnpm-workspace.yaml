@@ -1,25 +1,20 @@
 allowBuilds:
   "@tailwindcss/oxide": false
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vite-plus: 1.6.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite-plus: 1.11.1
 minimumReleaseAgeExclude:
-  - "@voidzero-dev/vite-plus-core@1.6.0"
-  - "@voidzero-dev/vite-plus-darwin-arm64@1.6.0"
-  - "@voidzero-dev/vite-plus-darwin-x64@1.6.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.6.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.6.0"
-  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.6.0"
-  - "@voidzero-dev/vite-plus-linux-x64-musl@1.6.0"
-  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.6.0"
-  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.6.0"
-  - vite-plus@1.6.0
+  - "@voidzero-dev/vite-plus-core@8.4.4001"
+  - "@voidzero-dev/vite-plus-darwin-arm64@1.11.1"
+  - "@voidzero-dev/vite-plus-darwin-x64@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.11.1"
+  - "@voidzero-dev/vite-plus-linux-x64-musl@1.11.1"
+  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.11.1"
+  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.11.1"
+  - vite-plus@1.11.1
 overrides:
   vite@*: "catalog:"
   # Match the v3 tokenizer and parser APIs used by this language-service release.
   "@tailwindcss/language-service@0.16.0>@csstools/media-query-list-parser": "3.0.1"
-peerDependencyRules:
-  allowAny:
-    - vite
-  allowedVersions:
-    vite: "*"
