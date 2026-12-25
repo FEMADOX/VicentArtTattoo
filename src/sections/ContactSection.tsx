@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Camera,
   ExternalLink,
   Mail,
@@ -47,9 +46,13 @@ const ContactSection = () => {
               price. Deposits are non-refundable; a second deposit is required
               to change your appointment day.
             </p>
-            <a className={cn(siteStyles.textLink, 'mt-2')} href="#process">
-              Review the full studio process{' '}
-              <ArrowRight size={16} aria-hidden="true" />
+            <a
+              className={cn(siteStyles.textLink, 'mt-2 text-base after:hidden')}
+              href="#process"
+            >
+              <span className="animated-link-underline animated-link-underline-full">
+                Review the full studio process
+              </span>
             </a>
           </div>
         </div>
@@ -77,10 +80,10 @@ const ContactSection = () => {
           </div>
           <motion.div
             {...reveal(0.12)}
-            className="flex flex-col items-start gap-4 rounded-none border border-(--design-border) bg-surface p-9 [&_h3]:text-2xl/[1.2] [&_:is(address,p)]:text-base [&_:is(address,p)]:text-(--design-muted) [@media(width<=1000px)]:p-6"
+            className="flex flex-col items-start gap-4 rounded-none border border-(--design-border) bg-surface p-9 [&_:is(address,p)]:text-base [&_:is(address,p)]:text-(--design-muted) [@media(width<=1000px)]:p-6"
           >
             <MapPin size={28} aria-hidden="true" />
-            <h3>New Port Richey</h3>
+            <h3 className={siteStyles.subheading}>New Port Richey</h3>
             <address>{address}</address>
             <p>Contact Vicent directly to discuss your idea and appointment.</p>
           </motion.div>

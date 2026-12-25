@@ -6,7 +6,7 @@ The shared CSS source is src/global.css; components.json points shadcn there. Co
 
 background, foreground, body, surface, card, popover, muted-foreground, border, input, ring, and link are semantic color utilities. border is decorative; input is the stronger interactive boundary. The dark palette is on :root, and html.dark plus color-scheme: dark keep browser controls and portals coherent.
 
-Use font-display, font-body, and font-mono. Local WOFF2 files include their OFL licenses and SHA-256 provenance in src/assets/fonts/README.md. Only regular normal Latin fonts ship. Legacy font aliases temporarily resolve to the new families. The fixed type ramp is 12, 14, 16, 18, 20, 24 and 30px; display headings can use the documented fluid scale.
+Use font-display for headings, font-body for copy, and font-label for controls and captions; all three resolve to EB Garamond. The label role differentiates through size, case, and tracking. Local WOFF2 files include their OFL licenses and SHA-256 provenance in src/assets/fonts/README.md. Only regular normal Latin EB Garamond 400 ships. Saira Condensed and JetBrains Mono were removed in the December 2026 single-family consolidation. The fixed type ramp is 12, 14, 16, 18, 20, 24 and 30px; display headings can use the documented fluid scale.
 
 --design-bg, --design-surface, --design-border, --design-muted, and --design-header-height preserve the design-version interface. Durations are --duration-fast (150ms), --duration-overlay (240ms), and --duration-image (500ms), with --ease-out. The entire corner scale is zero; use rounded-full explicitly for controls.
 
@@ -20,6 +20,12 @@ Use font-display, font-body, and font-mono. Local WOFF2 files include their OFL 
 - Carousel: existing Embla API, orientation, plugins and exports. Arrow controls are 44px. The calling section owns autoplay decisions.
 
 Portal overlays use layers 80/81, above page navigation. Both entering and exiting animations last 240ms; global reduced-motion rules suppress nonessential movement. Dialog content scrolls within a mobile dynamic viewport. These are shared component responsibilities, not caller-specific patches.
+
+### Home hero
+
+The home hero keeps its centered photograph-to-identity stack below 768px, including the compact short-phone treatment. From 768px, a vertically centered 53% photograph / 47% identity grid spans at most 90rem. The right column holds the original studio logo without negative overlap, the fluid VICENTART wordmark, location, concise introduction, and two stacked existing in-page actions. Preserve the photo's natural proportions and visible lamp, face, tattoo machine, and hands; constrain its size by available viewport height and blend it into the black canvas with bottom and side fades, broadening the fade toward the identity. If the photo fails, the identity spans and centers across the grid. This image fade is the only gradient exception; gradients do not extend to controls, cards, or other sections.
+
+Use EB Garamond regular for the hero wordmark and every heading; the hero keeps its fluid display scale. The contact action remains an outlined pill linking to `#contact`; portfolio exploration remains a text link to `#portfolio` with the shared animated underline. Inline links and link-variant navigation controls use the same centered underline on hover and keyboard focus, with a near-instant transition for reduced motion. In the mobile menu, text-link underlines extend slightly beyond their labels while preserving full-width touch targets; the outlined contact action stays unadorned. Provide descriptive alternative text for the informative portrait and empty alternative text for the adjacent decorative logo. Scale imagery and spacing on narrow and short viewports without clipping the copy or actions. Entrance motion is restrained and reduced motion renders the complete hero without animation. Keep navigation branding, the About portrait, and portfolio assets unchanged.
 
 ## Portfolio selection
 
@@ -66,7 +72,7 @@ runs and must not be added together as unique cases.
 | Subsequent catalog/state regression run | 34 tests passed.                                                                                                                                    |
 | Subsequent C / About regression run     | 5 tests passed.                                                                                                                                     |
 | Final check-all                         | Passed: formatting checked 22 files, quality checked 54 files, TypeScript passed, and Tailwind scanned all 49 source TS/TSX files with zero issues. |
-| Final production build                  | Passed both build steps; emitted CSS was 69.26KB and all three local WOFF2 files were present.                                                      |
+| Final production build                  | Passed both build steps; emitted CSS was 69.26KB and the local EB Garamond WOFF2 file was present.                                                  |
 | Independent visual finish review        | Ship, with no findings in the eight required desktop/mobile captures.                                                                               |
 
 The visual review was scoped to the supplied captures in .impeccable/review/final; the retained-view captures were in .impeccable/review/catalog. This is not a claim of exhaustive browser, device, or WCAG certification. A separate actual-Chrome production-route smoke check was tracked by that task.

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { inlineArtworkStyles } from '../styles'
 import type { TattooImage } from '../types'
 import type { TattooVideoConfig } from '../utils/video-view'
 import type useTattooViews from './hooks/useTattooViews'
@@ -24,6 +25,7 @@ export type InkDrawingFrameProps = {
   onEnlargeButton: (element: HTMLButtonElement | null) => void
   statusId: string
   multiple: boolean
+  inlineGallery?: boolean | undefined
 }
 
 const InkDrawingFrame = ({
@@ -39,7 +41,8 @@ const InkDrawingFrame = ({
   onEnlarge,
   onEnlargeButton,
   statusId,
-  multiple
+  multiple,
+  inlineGallery
 }: InkDrawingFrameProps) => {
   if (video)
     return (
@@ -50,6 +53,7 @@ const InkDrawingFrame = ({
         complete={complete}
         resetKey={resetKey}
         reducedMotion={reducedMotion}
+        inlineGallery={inlineGallery}
       >
         {children}
       </TattooVideoViewer>
@@ -57,9 +61,14 @@ const InkDrawingFrame = ({
   return (
     <div
       ref={onFrameChange}
-      className={styles.frame}
+      className={
+        inlineGallery
+          ? `${inlineArtworkStyles.frame} isolate bg-card`
+          : styles.frame
+      }
       {...pointerHandlers}
       style={{ touchAction: 'pan-y pinch-zoom' }}
+      data-gallery-frame={inlineGallery ? '' : undefined}
     >
       {children}
       {!inDialog && (

@@ -20,10 +20,10 @@ const SiteLayout = ({ home, children }: SiteLayoutProps) => {
       <div className={siteStyles.preview} data-motion={home}>
         <ScrollProgressBar />
         <a
-          className="absolute top-2 left-4 z-100 translate-y-[-200%] bg-primary p-4 font-mono text-sm text-primary-foreground focus:translate-y-0"
+          className="absolute top-2 left-4 z-100 translate-y-[-200%] bg-primary p-4 font-label text-sm text-primary-foreground focus:translate-y-0"
           href="#main-content"
         >
-          Skip to content
+          <span className="animated-link-underline">Skip to content</span>
         </a>
         <SiteHeader home={home} />
         {children}

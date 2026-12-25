@@ -27,10 +27,13 @@ const image = {
   width: 512,
   height: 768
 }
-const sequence = {
-  referenceIndex: mode === 'invalidref' ? 4 : 1,
-  frames: frames.map(src => ({ src, width: 512, height: 768 }))
-}
+const sequence =
+  mode === 'single'
+    ? undefined
+    : {
+        referenceIndex: mode === 'invalidref' ? 4 : 1,
+        frames: frames.map(src => ({ src, width: 512, height: 768 }))
+      }
 const paths = [
   'M 148 198 C 213 142 299 142 364 198',
   'M 148 570 C 216 626 296 626 364 570'

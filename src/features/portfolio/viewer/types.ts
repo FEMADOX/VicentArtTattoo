@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { TattooImage } from '../types'
 import type { InkFillPattern } from '../utils/ink-drawing'
 import type { TattooViewSequence } from '../utils/ink-views'
@@ -12,4 +13,6 @@ export type InkDrawingProps = {
   initialComplete?: boolean | undefined
   onAnimationStart?: (() => void) | undefined
   inDialog?: boolean | undefined
+  inlineGallery?: boolean | undefined
+  originalAction?: ReactNode
 }

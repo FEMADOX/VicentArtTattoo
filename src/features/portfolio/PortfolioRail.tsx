@@ -99,7 +99,7 @@ const PortfolioRail = ({ children }: PortfolioRailProps) => {
             ))}
           </CarouselContent>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <p className="flex items-center gap-2 font-label text-xs text-muted-foreground">
               {linked ? (
                 <>
                   <ArrowDown size={16} aria-hidden="true" />
@@ -132,7 +132,7 @@ const PortfolioPreview = ({ children }: PortfolioPreviewProps) => {
     <>
       <PortfolioRail>{children.slice(0, 4)}</PortfolioRail>
       <div className="my-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
-        <p className="font-mono text-xs text-muted-foreground">
+        <p className="font-label text-xs text-muted-foreground">
           {expanded ? children.length : 4} of {children.length} original works
         </p>
         <Button

@@ -1,4 +1,103 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
+
+type GalleryMetrics = {
+  cardWidth: number
+  cardHeight: number
+  frameLeft: number
+  frameTop: number
+  frameWidth: number
+  frameHeight: number
+  buttonLeft: number
+  buttonTop: number
+  buttonWidth: number
+  buttonHeight: number
+}
+
+const galleryMetricKeys: (keyof GalleryMetrics)[] = [
+  'cardWidth',
+  'cardHeight',
+  'frameLeft',
+  'frameTop',
+  'frameWidth',
+  'frameHeight',
+  'buttonLeft',
+  'buttonTop',
+  'buttonWidth',
+  'buttonHeight'
+]
+
+async function measureGalleryCard(card: Locator): Promise<GalleryMetrics> {
+  return await card.evaluate(article => {
+    const frame =
+      article.querySelector<HTMLElement>('[data-gallery-frame]') ??
+      article.querySelector<HTMLImageElement>('img[width][height]')
+    const button = article.querySelector<HTMLButtonElement>(
+      'button[aria-label^="View original:"]'
+    )
+    if (!frame || !button)
+      throw new Error('Gallery frame or outer View original button is missing')
+
+    const articleBounds = article.getBoundingClientRect()
+    const frameBounds = frame.getBoundingClientRect()
+    const buttonBounds = button.getBoundingClientRect()
+    return {
+      cardWidth: articleBounds.width,
+      cardHeight: articleBounds.height,
+      frameLeft: frameBounds.left - articleBounds.left,
+      frameTop: frameBounds.top - articleBounds.top,
+      frameWidth: frameBounds.width,
+      frameHeight: frameBounds.height,
+      buttonLeft: buttonBounds.left - articleBounds.left,
+      buttonTop: buttonBounds.top - articleBounds.top,
+      buttonWidth: buttonBounds.width,
+      buttonHeight: buttonBounds.height
+    }
+  })
+}
+
+function expectGalleryMetricsStable(
+  baseline: GalleryMetrics,
+  current: GalleryMetrics,
+  label: string
+) {
+  for (const key of galleryMetricKeys) {
+    expect(
+      Math.abs(current[key] - baseline[key]),
+      `${label}: ${key} changed by more than 1 CSS px`
+    ).toBeLessThanOrEqual(1)
+  }
+}
+
+function expectThreeByFourFrame(metrics: GalleryMetrics, label: string) {
+  expect(
+    Math.abs(metrics.frameHeight - metrics.frameWidth * (4 / 3)),
+    `${label}: frame is not 3:4`
+  ).toBeLessThanOrEqual(1)
+}
+
+async function waitForFonts(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
+}
+
+async function expectSameRow(first: Locator, second: Locator) {
+  const rowOffset = await second.evaluate(
+    (secondCard, firstSelector) => {
+      const firstCard = document.querySelector<HTMLElement>(firstSelector)
+      if (!firstCard) throw new Error('First gallery card is missing')
+      return (
+        secondCard.getBoundingClientRect().top -
+        firstCard.getBoundingClientRect().top
+      )
+    },
+    `[data-gallery-work="${await first.getAttribute('data-gallery-work')}"]`
+  )
+  expect(
+    Math.abs(rowOffset),
+    'Neighboring desktop cards left their shared row'
+  ).toBeLessThanOrEqual(1)
+}
 
 async function visitPortfolio(page: Page) {
   await page.goto('/#portfolio')
@@ -32,9 +131,11 @@ test('portfolio separates movement studies from still tattoos in responsive grid
 
   for (const cards of [movementCards, stillCards]) {
     for (const card of await cards.all()) {
-      await expect(
-        card.getByRole('button', { name: /^View original:/ })
-      ).toBeVisible()
+      const viewOriginal = card.getByRole('button', {
+        name: /^View original:/
+      })
+      await expect(viewOriginal).toBeVisible()
+      await expect(viewOriginal).toContainText('View original')
     }
   }
 
@@ -89,4 +190,390 @@ test('a still tattoo starts drawing while its photo is in the viewport', async (
       { timeout: 10000 }
     )
     .toBeGreaterThan(0)
+})
+
+test('still-card geometry stays fixed through a held drawing failure and retry', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+
+  let drawingRequests = 0
+  let resolveHeldRequest!: () => void
+  const heldRequest = new Promise<void>(resolve => {
+    resolveHeldRequest = resolve
+  })
+  let releaseHeldRequest!: () => void
+  const releaseGate = new Promise<void>(resolve => {
+    releaseHeldRequest = resolve
+  })
+  let retryAllowed = false
+
+  await page.route(
+    '**/drawings/tattoos/portfolio1-drawing.json',
+    async route => {
+      drawingRequests += 1
+      if (!retryAllowed) {
+        if (drawingRequests === 1) resolveHeldRequest()
+        await releaseGate
+        if (!retryAllowed) {
+          await route.abort('failed')
+          return
+        }
+      }
+      await route.continue()
+    }
+  )
+
+  try {
+    await page.goto('/')
+    await waitForFonts(page)
+    const card1 = page.locator('#portfolio [data-gallery-work="1"]')
+    const card2 = page.locator('#portfolio [data-gallery-work="2"]')
+
+    const poster1 = await measureGalleryCard(card1)
+    const poster2 = await measureGalleryCard(card2)
+    expectThreeByFourFrame(poster1, 'work 1 poster')
+    expectThreeByFourFrame(poster2, 'work 2 poster')
+    expectGalleryMetricsStable(
+      poster1,
+      poster2,
+      'work 1 vs work 2 poster baseline'
+    )
+    expect(await card1.locator('[data-ink-study]').count()).toBe(0)
+
+    await card1.evaluate(element => element.scrollIntoView({ block: 'start' }))
+    await expect(card1.locator('[data-drawing-state]')).toHaveAttribute(
+      'data-drawing-state',
+      'preparing'
+    )
+    await heldRequest
+    await expect(
+      card2.locator('[data-ink-study][data-ink-state]')
+    ).toHaveAttribute('data-ink-state', /^(playing|complete)$/, {
+      timeout: 20_000
+    })
+
+    const pending1 = await measureGalleryCard(card1)
+    const pending2 = await measureGalleryCard(card2)
+    expectGalleryMetricsStable(poster1, pending1, 'work 1 pending drawing')
+    expectGalleryMetricsStable(poster2, pending2, 'healthy work 2 ready')
+    await expectSameRow(card1, card2)
+
+    releaseHeldRequest()
+    await expect(card1.locator('[data-drawing-state]')).toHaveAttribute(
+      'data-drawing-state',
+      'unavailable',
+      { timeout: 20_000 }
+    )
+    await expect(
+      card1.getByRole('button', { name: 'Retry drawing', exact: true })
+    ).toBeEnabled()
+
+    const failed1 = await measureGalleryCard(card1)
+    const failed2 = await measureGalleryCard(card2)
+    expectGalleryMetricsStable(poster1, failed1, 'work 1 drawing failure')
+    expectGalleryMetricsStable(
+      poster2,
+      failed2,
+      'healthy work 2 during failure'
+    )
+    await expectSameRow(card1, card2)
+
+    const failedRequestCount = drawingRequests
+    retryAllowed = true
+    await card1
+      .getByRole('button', { name: 'Retry drawing', exact: true })
+      .click()
+    await expect
+      .poll(() => drawingRequests, { timeout: 20_000 })
+      .toBeGreaterThan(failedRequestCount)
+    await expect(
+      card1.locator('[data-ink-study][data-ink-state]')
+    ).toHaveAttribute('data-ink-state', /^(playing|complete)$/, {
+      timeout: 20_000
+    })
+    await expect(
+      card1.getByRole('button', { name: 'Animation', exact: true })
+    ).toBeVisible()
+
+    const ready1 = await measureGalleryCard(card1)
+    const ready2 = await measureGalleryCard(card2)
+    expectGalleryMetricsStable(poster1, ready1, 'work 1 successful retry')
+    expectGalleryMetricsStable(poster2, ready2, 'healthy work 2 after retry')
+    expectThreeByFourFrame(ready1, 'work 1 ready')
+    await expectSameRow(card1, card2)
+  } finally {
+    releaseHeldRequest()
+  }
+})
+
+test('recorded-media failure and retry preserve mobile card geometry', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+
+  let videoRequests = 0
+  let retryAllowed = false
+  const initialVideoRelease = Promise.withResolvers<'abort' | 'continue'>()
+  const retryVideoRelease = Promise.withResolvers<'abort' | 'continue'>()
+  const initialVideoIntercepted = Promise.withResolvers<undefined>()
+  const retryVideoIntercepted = Promise.withResolvers<undefined>()
+
+  try {
+    await page.route('**/videos/tattoos/ghostface-*.mp4', async route => {
+      videoRequests += 1
+      if (!retryAllowed) {
+        initialVideoIntercepted.resolve(undefined)
+        if ((await initialVideoRelease.promise) === 'abort')
+          await route.abort('failed')
+        else await route.continue()
+        return
+      }
+      retryVideoIntercepted.resolve(undefined)
+      if ((await retryVideoRelease.promise) === 'abort')
+        await route.abort('failed')
+      else await route.continue()
+    })
+
+    await page.goto('/')
+    await waitForFonts(page)
+    const card9 = page.locator('#portfolio [data-gallery-work="9"]')
+    const card10 = page.locator('#portfolio [data-gallery-work="10"]')
+    await expect(card9.locator('[data-gallery-frame]')).toBeAttached()
+    await expect(card10.locator('[data-gallery-frame]')).toBeAttached()
+
+    const poster9 = await measureGalleryCard(card9)
+    const poster10 = await measureGalleryCard(card10)
+    expectThreeByFourFrame(poster9, 'work 9 poster')
+    expectThreeByFourFrame(poster10, 'work 10 poster')
+    await card9.evaluate(element => element.scrollIntoView({ block: 'start' }))
+
+    const frame9 = card9.locator('[data-video-state]')
+    await initialVideoIntercepted.promise
+    await expect(frame9).toHaveAttribute('data-video-state', 'loading')
+    const initialPending9 = await measureGalleryCard(card9)
+    expectGalleryMetricsStable(
+      poster9,
+      initialPending9,
+      'work 9 initial recorded-view load'
+    )
+
+    initialVideoRelease.resolve('abort')
+    await expect(frame9).toHaveAttribute('data-video-state', 'error', {
+      timeout: 20_000
+    })
+    await frame9.locator('video[data-tattoo-video]').dispatchEvent('loadstart')
+    await expect(frame9).toHaveAttribute('data-video-state', 'error')
+    await expect(
+      card9.getByRole('button', { name: 'Retry recorded views', exact: true })
+    ).toBeVisible()
+    const failed9 = await measureGalleryCard(card9)
+    const failed10 = await measureGalleryCard(card10)
+    expectGalleryMetricsStable(poster9, failed9, 'work 9 recorded-view failure')
+    expectGalleryMetricsStable(poster10, failed10, 'healthy neighbor work 10')
+
+    const failedRequestCount = videoRequests
+    retryAllowed = true
+    await card9
+      .getByRole('button', { name: 'Retry recorded views', exact: true })
+      .click()
+    await retryVideoIntercepted.promise
+    await expect(frame9).toHaveAttribute('data-video-state', 'loading')
+    const retryPending9 = await measureGalleryCard(card9)
+    expectGalleryMetricsStable(
+      poster9,
+      retryPending9,
+      'work 9 retry recorded-view load'
+    )
+
+    retryVideoRelease.resolve('continue')
+    await expect(frame9).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 20_000
+    })
+    await expect(frame9.locator('video[data-tattoo-video]')).toHaveJSProperty(
+      'paused',
+      true
+    )
+    await expect
+      .poll(() => videoRequests, { timeout: 20_000 })
+      .toBeGreaterThan(failedRequestCount)
+
+    const ready9 = await measureGalleryCard(card9)
+    expectGalleryMetricsStable(poster9, ready9, 'work 9 successful retry')
+    expectThreeByFourFrame(ready9, 'work 9 after retry')
+
+    await card10.evaluate(element => element.scrollIntoView({ block: 'start' }))
+    await expect(card10.locator('[data-video-state]')).toHaveAttribute(
+      'data-video-state',
+      'ready',
+      { timeout: 20_000 }
+    )
+    const ready10 = await measureGalleryCard(card10)
+    expectGalleryMetricsStable(poster10, ready10, 'work 10 successful media')
+  } finally {
+    initialVideoRelease.resolve('abort')
+    retryVideoRelease.resolve('continue')
+  }
+})
+
+test('drawing failure preserves inline recorded card geometry and photo toggles', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route(
+    '**/videos/tattoos/ghostface-drawing.json',
+    async route => await route.abort('failed')
+  )
+
+  await page.goto('/')
+  await waitForFonts(page)
+  const card9 = page.locator('#portfolio [data-gallery-work="9"]')
+  const poster = await measureGalleryCard(card9)
+  expectThreeByFourFrame(poster, 'work 9 poster before drawing failure')
+  await card9.evaluate(element => element.scrollIntoView({ block: 'start' }))
+
+  const study = card9.locator('[data-ink-study][data-drawing-state]')
+  await expect(study).toHaveAttribute('data-drawing-state', 'unavailable', {
+    timeout: 20_000
+  })
+  await expect(
+    card9.getByRole('status').filter({ hasText: 'Drawing unavailable' })
+  ).toBeVisible()
+  const unavailable = await measureGalleryCard(card9)
+  expectGalleryMetricsStable(poster, unavailable, 'work 9 drawing failure')
+  expectThreeByFourFrame(unavailable, 'work 9 drawing unavailable')
+
+  const frame9 = card9.locator('[data-video-state]')
+  await expect(frame9).toHaveAttribute('data-video-state', 'ready', {
+    timeout: 20_000
+  })
+  await expect(frame9.locator('video[data-tattoo-video]')).toHaveJSProperty(
+    'paused',
+    true
+  )
+  const ready = await measureGalleryCard(card9)
+  expectGalleryMetricsStable(
+    unavailable,
+    ready,
+    'work 9 recorded media ready with drawing unavailable'
+  )
+
+  await card9
+    .getByRole('button', { name: 'Original photo', exact: true })
+    .click()
+  await expect(
+    card9.getByRole('button', { name: 'Explore recorded views', exact: true })
+  ).toBeVisible()
+  await expect(card9.locator('[data-video-state]')).toHaveCount(0)
+  const originalPhoto = await measureGalleryCard(card9)
+  expectGalleryMetricsStable(ready, originalPhoto, 'work 9 original photo')
+
+  await card9
+    .getByRole('button', { name: 'Explore recorded views', exact: true })
+    .click()
+  await expect(frame9).toHaveAttribute('data-video-state', 'ready', {
+    timeout: 20_000
+  })
+  await expect(frame9.locator('video[data-tattoo-video]')).toHaveJSProperty(
+    'paused',
+    true
+  )
+  await expect(study).toHaveAttribute('data-drawing-state', 'unavailable')
+  const restored = await measureGalleryCard(card9)
+  expectGalleryMetricsStable(ready, restored, 'work 9 recorded views restored')
+})
+
+test('normal-motion still drawing keeps its dark frame after Skip and restores focus', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const portfolio = await visitPortfolio(page)
+  const card = portfolio.locator('[data-gallery-work="1"]')
+  const viewOriginal = card.getByRole('button', { name: /^View original:/ })
+  await card.evaluate(element => element.scrollIntoView({ block: 'start' }))
+
+  const study = card.locator('[data-ink-study][data-ink-state]')
+  await expect(study).toHaveAttribute('data-ink-state', 'playing', {
+    timeout: 20_000
+  })
+  const frame = card.locator('[data-gallery-frame]')
+  const paper = frame.locator(':scope > span')
+  await expect(paper).toBeAttached()
+  await expect(paper).toHaveJSProperty('hidden', false)
+  const playing = await measureGalleryCard(card)
+
+  await card.getByRole('button', { name: 'Skip drawing', exact: true }).click()
+  await expect(study).toHaveAttribute('data-ink-state', 'complete')
+  await expect(paper).toHaveJSProperty('hidden', true)
+  const completed = await measureGalleryCard(card)
+  expectGalleryMetricsStable(playing, completed, 'work 1 after Skip drawing')
+
+  const frameColors = await frame.evaluate(element => {
+    const probe = document.createElement('div')
+    probe.style.backgroundColor = 'var(--card)'
+    document.body.append(probe)
+    const tokenSurface = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return {
+      frame: getComputedStyle(element).backgroundColor,
+      tokenSurface
+    }
+  })
+  expect(frameColors.frame).toBe(frameColors.tokenSurface)
+
+  await card.getByRole('button', { name: 'Animation', exact: true }).click()
+  await expect(study).toHaveAttribute('data-ink-state', 'playing')
+  await expect(paper).toHaveJSProperty('hidden', false)
+  const alignedLayers = await frame.evaluate(element => {
+    const paperBounds = element
+      .querySelector(':scope > span')
+      ?.getBoundingClientRect()
+    const photoBounds = element
+      .querySelector(':scope > img')
+      ?.getBoundingClientRect()
+    const frameBounds = element.getBoundingClientRect()
+    if (!paperBounds || !photoBounds)
+      throw new Error('Drawing paper or photograph layer is missing')
+    return {
+      frame: { width: frameBounds.width, height: frameBounds.height },
+      paper: {
+        x: paperBounds.x,
+        y: paperBounds.y,
+        width: paperBounds.width,
+        height: paperBounds.height
+      },
+      photo: {
+        x: photoBounds.x,
+        y: photoBounds.y,
+        width: photoBounds.width,
+        height: photoBounds.height
+      }
+    }
+  })
+  expectThreeByFourFrame(
+    {
+      ...completed,
+      frameWidth: alignedLayers.frame.width,
+      frameHeight: alignedLayers.frame.height
+    },
+    'work 1 replay'
+  )
+  for (const key of ['x', 'y', 'width', 'height'] as const) {
+    expect(
+      Math.abs(alignedLayers.paper[key] - alignedLayers.photo[key])
+    ).toBeLessThanOrEqual(1)
+  }
+
+  await card.getByRole('button', { name: 'Skip drawing', exact: true }).click()
+  await expect(paper).toHaveJSProperty('hidden', true)
+  await viewOriginal.click()
+  const dialog = page.getByRole('dialog', { name: 'Original tattoo work' })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+  await expect(viewOriginal).toBeFocused()
 })

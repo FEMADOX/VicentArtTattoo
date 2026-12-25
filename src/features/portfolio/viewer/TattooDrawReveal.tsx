@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import type { TattooDrawingData } from '../utils/ink-drawing'
+import InlineArtworkFallback from './InlineArtworkFallback'
 import PreparedTattooDrawing from './PreparedTattooDrawing'
 import type { InkDrawingProps } from './types'
 
@@ -13,10 +14,17 @@ type PreparedTattooDrawingProps = Omit<InkDrawingProps, 'paths' | 'fill'> & {
 type TattooDrawRevealProps = InkDrawingProps | PreparedTattooDrawingProps
 
 const TattooDrawReveal = (props: TattooDrawRevealProps) => {
-  const fallback = (
+  const fallback = props.inlineGallery ? (
+    <InlineArtworkFallback
+      image={props.image}
+      recorded={Boolean(props.video)}
+      originalAction={props.originalAction}
+      preparing
+    />
+  ) : (
     <div data-ink-study="" data-drawing-state="preparing">
       <img
-        className="block h-auto w-full object-contain"
+        className="block h-auto w-full border border-border bg-card object-contain"
         src={props.image.src}
         alt={props.image.alt}
         width={props.image.width}
@@ -48,6 +56,8 @@ const TattooDrawReveal = (props: TattooDrawRevealProps) => {
               initialComplete={playOnMount && props.initialComplete}
               onAnimationStart={props.onAnimationStart}
               inDialog={props.inDialog}
+              inlineGallery={props.inlineGallery}
+              originalAction={props.originalAction}
             />
           </Suspense>
         )}

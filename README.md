@@ -47,7 +47,7 @@ Prefix shell commands with `rtk`. Use `rtk vpr <name>` to run scripts from `pack
 
 Vitest discovers `*.test.ts`, `*.test.tsx`, `*.spec.ts` and `*.spec.tsx` files under `tests/unit/` and `tests/integration/`. Playwright recursively discovers browser tests under `tests/e2e/`, and its task builds the app first. TypeScript checks both `src/` and `tests/`.
 
-Sections in `src/sections/` and the portfolio feature in `src/features/portfolio/` use Tailwind v4 utilities and reusable class constants, without dedicated stylesheets or CSS Modules. `src/global.css` contains the Tailwind entry point, local fonts and shared dark theme. `DESIGN.md` and [the component system](docs/component-system.md) document the shadcn/Radix standard; DaisyUI has been removed. `lint:tailwind:fix` canonicalizes utility classes; conflicts without an automatic fix are reviewed manually. Editor settings include the `styles`, `portfolioStyles` and `siteStyles` constants in class extraction.
+Sections in `src/sections/` and the portfolio feature in `src/features/portfolio/` use Tailwind v4 utilities and reusable class constants, without dedicated stylesheets or CSS Modules except for the hero portrait motion stylesheet, `src/sections/ArtistMotion.module.css`. `src/global.css` contains the Tailwind entry point, local fonts and shared dark theme. `DESIGN.md` and [the component system](docs/component-system.md) document the shadcn/Radix standard; DaisyUI has been removed. `lint:tailwind:fix` canonicalizes utility classes; conflicts without an automatic fix are reviewed manually. Editor settings include the `styles`, `portfolioStyles` and `siteStyles` constants in class extraction.
 
 ## Formatting
 

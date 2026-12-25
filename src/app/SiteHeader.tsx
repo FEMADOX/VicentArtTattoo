@@ -35,19 +35,31 @@ const SiteNavigation = ({
     className={
       menu ? 'flex flex-col items-stretch gap-3' : 'flex items-center gap-4'
     }
+    data-mobile-menu={menu || undefined}
     aria-label="Main navigation"
   >
     {navigation.map((link, index) => {
       const href = (home ? '' : '/') + link.href
+      const isButtonAction = index === navigation.length - 1
       return (
         <Button
           key={link.href}
           asChild
-          variant={index === navigation.length - 1 ? 'outline' : 'link'}
-          className={menu ? 'justify-start' : undefined}
+          variant={isButtonAction ? 'outline' : 'link'}
+          className={
+            menu
+              ? isButtonAction
+                ? 'justify-start'
+                : 'justify-start after:hidden'
+              : undefined
+          }
         >
           <a href={href} onClick={() => onNavigate?.(href)}>
-            {link.label}
+            {menu && !isButtonAction ? (
+              <span className="animated-link-underline">{link.label}</span>
+            ) : (
+              link.label
+            )}
           </a>
         </Button>
       )
@@ -83,7 +95,7 @@ const SiteHeader = ({ home }: SiteHeaderProps) => {
           aria-label="VicentArt home"
         >
           <img src="/logo.svg" width={44} height={44} alt="" />
-          <span>VicentArt</span>
+          <span className="animated-link-underline">VicentArt</span>
         </a>
         <div className="max-[900px]:hidden">
           <SiteNavigation home={home} />

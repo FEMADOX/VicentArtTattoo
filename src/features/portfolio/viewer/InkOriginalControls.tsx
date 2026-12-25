@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import type { TattooVideoConfig } from '../utils/video-view'
 
 type InkOriginalControlsProps = {
+  className?: string
   video: TattooVideoConfig | undefined
   inDialog: boolean
   status: string
@@ -13,6 +14,7 @@ type InkOriginalControlsProps = {
 }
 
 const InkOriginalControls = ({
+  className,
   video,
   inDialog,
   status,
@@ -25,6 +27,7 @@ const InkOriginalControls = ({
   if (inDialog)
     return (
       <Button
+        className={className}
         variant="outline"
         onClick={onFinish}
         disabled={status === 'complete'}
@@ -37,6 +40,7 @@ const InkOriginalControls = ({
     return (
       <>
         <Button
+          className={className}
           variant="outline"
           onClick={onFinish}
           disabled={status === 'complete'}
@@ -45,6 +49,7 @@ const InkOriginalControls = ({
         </Button>
         <Button
           ref={onOriginalButton}
+          className={className}
           variant="outline"
           onClick={onShowViewer}
           disabled={status !== 'complete'}
@@ -56,6 +61,7 @@ const InkOriginalControls = ({
 
   return (
     <Button
+      className={className}
       variant="outline"
       onClick={onShowOriginal}
       disabled={showOriginalDisabled}

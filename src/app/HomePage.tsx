@@ -2,7 +2,7 @@ import AboutSection from '@/sections/AboutSection'
 import ContactSection from '@/sections/ContactSection'
 import HeroSection from '@/sections/HeroSection'
 import PortfolioSection from '@/sections/PortfolioSection'
-import ProcessSection from '@/sections/ProcessSection'
+import ProcessSection, { PreparationSection } from '@/sections/ProcessSection'
 
 const HomePage = () => (
   <main
@@ -14,6 +14,7 @@ const HomePage = () => (
     <PortfolioSection />
     <AboutSection />
     <ProcessSection />
+    <PreparationSection />
     <ContactSection />
   </main>
 )
