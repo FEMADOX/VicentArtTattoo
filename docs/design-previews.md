@@ -85,7 +85,7 @@ For the earlier photo study, `check-all`, `test` and `build` passed with 50 test
 
 The enhancement review compared every pixel in both photos: none outside the mask changed. Ink samples darkened while interior skin, the red iris and blue reflection stayed unchanged. The original comparison, Replay, reduced motion at load and live, the viewer, focus restoration, fallback and four viewport widths were checked in Chrome.
 
-Visual references and original exports remain in [the Stitch proposals](../.stitch/designs/redesign-2026-10-31/README.md).
+Visual references and original exports remain in [the Stitch cloud snapshot](../.stitch/designs/stitch-cloud-2026-12-25/README.md); the ignored local exports live under `.stitch/designs/stitch-cloud-2026-12-25/exports/`.
 
 ## Ink angle studies
 

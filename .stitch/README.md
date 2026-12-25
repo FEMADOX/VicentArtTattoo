@@ -1,86 +1,70 @@
 # VicentArtTattoo in Stitch
 
-This folder records the current website baseline for future design work in
-[the existing private Stitch project](https://stitch.withgoogle.com/projects/14587093072929101256).
-The earlier designs remain in that project as references.
+This folder records the current read-only snapshot of the visible designs in
+[the private Stitch project](https://stitch.withgoogle.com/projects/14587093072929101256).
+The snapshot was captured on 2026-12-25 without modifying the cloud project.
+The project title is preserved verbatim as the old prompt-like string
+`I want to create a Web for a Tatto Store like the image provided.`.
 
-## Integration records
+## Snapshot records
 
-- `DESIGN.md` describes the source-derived design system and observed rendering.
-- `integration-manifest.json` lists the exact upload files, hashes, source inputs,
-  viewports, and captured states.
-- `metadata.json` records the remote project, screens, design system, and current
-  integration status. Check its status before treating an import as complete.
+- [`designs/stitch-cloud-2026-12-25/README.md`](designs/stitch-cloud-2026-12-25/README.md)
+  is the snapshot overview and per-screen inventory.
+- [`metadata.json`](metadata.json) records the project metadata, counts, design
+  systems, design documents, verification status, and the approved manifest
+  SHA-256. It uses schema version 2.
+- [`integration-manifest.json`](integration-manifest.json) is the schema version 2
+  file manifest with exact cloud resource names, byte counts, SHA-256 hashes, and
+  limitations for the snapshot.
+- [`DESIGN.md`](DESIGN.md) is the unchanged website design baseline. The cloud
+  `DESIGN.md` document was downloaded and its bytes match this file exactly, so it
+  was not rewritten.
 
-## Coverage
+The snapshot contains the 27 currently visible screens: 25 `DESIGN` screens
+captured as HTML and PNG pairs, plus 2 `DOCUMENT` screens. The 33 hidden screen
+instances in the project are excluded. Both cloud design-system assets are stored
+as exact raw JSON reads in
+[`designs/stitch-cloud-2026-12-25/design-systems/`](designs/stitch-cloud-2026-12-25/design-systems/):
 
-The site has one route, `/`, containing Home, Portfolio, Contact, About, navigation,
-and the footer. Nine full-page captures cover these views:
+- `assets/07557a4e4eee4a659edbe53cd5f5c146` — **VicentArt Mobile Home**
+- `assets/f4d12f1305024789a7246059272b3877` — **Vicentart Tattoo Artist**
 
-| Capture | Viewport | State |
-| --- | --- | --- |
-| `home-desktop` | 1440 × 900 | Desktop tabs, Me open |
-| `home-mobile` | 390 × 844 | Mobile menu closed, Me open |
-| `home-small-tablet` | 680 × 900 | Mobile navigation, four portfolio item widths |
-| `home-tablet` | 768 × 1024 | Desktop navigation and two-column About |
-| `home-mobile-menu` | 390 × 844 | Mobile dropdown open |
-| `home-desktop-philosophy` | 1440 × 900 | My Philosophy open |
-| `home-mobile-philosophy` | 390 × 844 | My Philosophy open |
-| `home-desktop-collapsed` | 1440 × 900 | Both accordion topics closed |
-| `home-mobile-collapsed` | 390 × 844 | Both accordion topics closed |
+Twelve legacy screen IDs keep their existing slugs; the thirteen newer visible
+screens use descriptive slugs recorded in the manifest. The second cloud document,
+`VicentArt Mobile Home` (screen `10736539552074100813`), is saved at
+`designs/stitch-cloud-2026-12-25/documents/vicentart-mobile-home.md`.
 
-## Capture method and validation
+## Local artifacts and policy
 
-The approved method is the installed `stitch::code-to-design` workflow using its
-Puppeteer snapshot script. Puppeteer tooling was installed in a separate temporary
-directory; the application dependencies and source were not changed for capture.
+The snapshot's downloaded HTML/PNG pairs live under the Git-ignored local path
+`.stitch/designs/stitch-cloud-2026-12-25/exports/`; the local review workspace is
+`.stitch/designs/stitch-cloud-2026-12-25/review/`. The snapshot `.gitignore`
+ignores `/exports/` and `/review/`. Raw API responses and capture records stay in
+the ignored `.stitch/.cache/` directory. Commit the tracked README, document,
+design-system JSON files, and integration records; use the manifest to verify
+local downloads rather than committing generated exports.
 
-Each HTML embeds its images, background artwork, favicon, and fonts, including
-fonts referenced by nested CSS imports. Scripts and development overlays are
-removed. Checkbox state is serialized and viewport-based CSS lengths are frozen
-for the recorded viewport. These exports are static visual references; they do
-not reproduce live React handlers or carousel autoplay.
+The Stitch project was read with `get_project`, `list_screens`, `get_screen`,
+`list_design_systems`, and `download_file` only; no mutating Stitch calls were
+made. Recorded cloud values are preserved verbatim, including these limitations:
 
-All nine HTML files were opened in Chrome with HTTP requests blocked. Checks
-verified zero external requests, loaded Cinzel and Roboto fonts, all ten images,
-section sizes, full-page dimensions, and menu/accordion state. The associated PNGs
-were rendered from those verified HTML files. Desktop and mobile PNGs were also
-visually reviewed.
+- The project title remains the old prompt-like string shown above.
+- Screen `924e8098c52c463d9e039cb3ad8d881b` is titled
+  `VicentArt — Mobile Cover (Editorial Collage)` in Stitch metadata, while its
+  instance label and HTML `<title>` read `VicentArt — The Cover`.
+- Screen `15577708642330069045` is titled `/` and captures the desktop home page;
+  it uses the assigned slug `desktop-home-by-appointment`.
+- Five screenshot PNGs have pixel dimensions different from the
+  `list_screens`/`get_screen` metadata; both sets of dimensions are recorded.
+- The **VicentArt Mobile Home** design system theme and `manifestJson` reference
+  Anton for headlines, while its `designMd` prose and the cloud
+  `VicentArt Mobile Home` document specify Saira Condensed regular 400. The theme
+  background `#141313` also differs from the document's `#000000` ink black.
+- The **Vicentart Tattoo Artist** design system preserves Stitch's native
+  extraction (Cinzel/Roboto, `#131313`, `ROUND_EIGHT`), which differs from the
+  unchanged `.stitch/DESIGN.md` baseline.
 
-The live app reports an existing AboutAccordion warning about using `checked`
-together with `defaultChecked`. The reference import preserves the current app;
-that warning and fixed-navbar anchor behavior can be addressed during later web
-improvements.
-
-## Remote verification and native design-system mapping
-
-All 19 approved files were downloaded through Stitch's authenticated
-download_file tool. Their SHA-256 hashes match the manifest exactly. All nine
-new screen instances and the design document are present, and all 11 earlier
-screen instances were preserved.
-
-The native design-system asset is assets/f4d12f1305024789a7246059272b3877
-(**Vicentart Tattoo Artist**). Its automatic extraction retains Cinzel headings
-and Roboto labels but infers Roboto for body text, Material surfaces/background
-of #131313, and global ROUND_EIGHT. The source uses the system sans stack,
-a black #000000 page, a 10px base radius, and 14px/16px image radii.
-
-The current MCP update schema accepts preset global font enums and does not
-expose the custom global font-family fields returned on read. Correction
-attempts returned an invalid argument, so the generated asset is retained with
-these differences recorded in metadata.json. The uploaded DESIGN.md and HTML
-captures are the exact baseline for future work. The native asset was not
-applied to the earlier screens or used to regenerate the captured website.
-
-## Local files and future updates
-
-Generated HTML, PNGs, logs, and raw API responses live under `.stitch/.cache/`.
-The existing `.cache` ignore rule keeps these large generated copies out of Git.
-Commit the design document and integration records instead; the manifest records
-the remote-backed files and their hashes.
-
-Stitch is a snapshot of the recorded source, not an automatic synchronization
-service. For another import, repeat the installed code-to-design workflow,
-re-check the existing project before adding screens, and update the manifest and
-remote metadata after verifying the new upload. Use the recorded current-site
-design system for future iterations instead of the older project theme.
+Stitch is a point-in-time snapshot, not an automatic synchronization service. For
+another capture, re-read the cloud project, keep hidden-screens handling explicit,
+write new exports under the ignored path, and recompute all hashes and the
+approved manifest SHA-256 from the bytes actually written.

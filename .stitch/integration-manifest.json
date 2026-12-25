@@ -1,497 +1,889 @@
 {
-  "schemaVersion": 1,
-  "preparedAt": "2026-10-31T12:32:08.912063+00:00",
+  "schemaVersion": 2,
+  "capturedAt": "2026-12-25T19:01:17.549Z",
   "projectId": "14587093072929101256",
   "projectUrl": "https://stitch.withgoogle.com/projects/14587093072929101256",
   "source": {
-    "gitHead": "8eab271d5fdac636ac47f2b3b1cd0a34564060a9",
-    "includesUncommittedChanges": true,
-    "sha256": "c13999303926b0422fed5a2b226a2eddda5f1ae2df6da320870929ce1372fc88",
-    "files": [
-      {
-        "path": "index.html",
-        "sha256": "fdc8a0265068cb215a3433dfcf1a9bb075a69a86c298198ed3827ca91dc2ad78"
-      },
-      {
-        "path": "package.json",
-        "sha256": "6e1bdbccbb1749d315a02b8f8e05a8abf787f9f59118a71b41653328a7740dd5"
-      },
-      {
-        "path": "pnpm-lock.yaml",
-        "sha256": "829513c8698e97f14adf0495f25c8a757311bb6cac01dd5667abf33b83485ec7"
-      },
-      {
-        "path": "public/logo.svg",
-        "sha256": "fd3ede4a25adb52e34c87fe6ce84dc25f092818f294024c9ea91125efd768867"
-      },
-      {
-        "path": "src/App.css",
-        "sha256": "677603fab37a3cd0ff8f806d5aa819e6c44ed1c428a182be5aa40c0c512470b0"
-      },
-      {
-        "path": "src/App.tsx",
-        "sha256": "04aca7b0424da6397df77994f91215b0e5819fc255e0c3c402ea055b8c397963"
-      },
-      {
-        "path": "src/assets/images/Background.webp",
-        "sha256": "f4ee3f3656d73775377b9d64458468314b0c055332501702098485d546363175"
-      },
-      {
-        "path": "src/assets/images/about_me_working.webp",
-        "sha256": "473bba7357613d394b1f81737dd3b9c6b6729e5c77f39a81ae274112e7abd776"
-      },
-      {
-        "path": "src/assets/images/index.ts",
-        "sha256": "637c1d373d976d9ccaf8d5b9fb39a420cfb2b8e0bf3eefcd2215da6c829585a0"
-      },
-      {
-        "path": "src/assets/images/portfolio1.webp",
-        "sha256": "113797e1436aaa311787de2add332bc9f3fd7ba66570dd9bf9a9cd53ec25d397"
-      },
-      {
-        "path": "src/assets/images/portfolio2.webp",
-        "sha256": "87309ca99b98212d785750a1984c33f11dd032dbb1db62a014141adae5812a26"
-      },
-      {
-        "path": "src/assets/images/portfolio3.webp",
-        "sha256": "1d10c3cdb224f7b8b29691af9d4924c3e4f19b702e33c5af5e09f9a435f938e0"
-      },
-      {
-        "path": "src/assets/images/portfolio4.webp",
-        "sha256": "54f5022494022562210890fbbedd32656f7736b6ee4d56cbd5061955f070cdab"
-      },
-      {
-        "path": "src/assets/images/portfolio5.webp",
-        "sha256": "a21bc12e4a6cadf98a096a62fffb445f35369a8595c213467ac750a2fb84bb81"
-      },
-      {
-        "path": "src/assets/images/portfolio6.webp",
-        "sha256": "298b078d92e7626e630a7cb56c864a24a83f2f61112be73a02d33846eba06f80"
-      },
-      {
-        "path": "src/assets/images/portfolio7.webp",
-        "sha256": "84d7b8681409084cfcf9d40a091e9a6b1c7160b0394addd85092fe9a6a494228"
-      },
-      {
-        "path": "src/assets/images/portfolio8.webp",
-        "sha256": "cfe7d00665006fb53580fd9ea0a995f28bb2cb89561cd2babfacb6ab20238130"
-      },
-      {
-        "path": "src/common/constants.ts",
-        "sha256": "9966d54627ee578f5b42a039a020651518345a9bb8f13dee896e1922250b6300"
-      },
-      {
-        "path": "src/common/index.ts",
-        "sha256": "a84cb47603f8de5d1522900cfbc611ab4d498def86b6af6b46cbd027102fb37f"
-      },
-      {
-        "path": "src/common/types.ts",
-        "sha256": "a96f7be41bd1a98b05bdf924dacd78287ac1bacc92fbd8f2758251b3f5ee1478"
-      },
-      {
-        "path": "src/components/AboutAccordion.tsx",
-        "sha256": "7cf0e84c4a5437d7c103f9b3b07409396d968aba8c4091ea38b0ef7b1bef5850"
-      },
-      {
-        "path": "src/components/AboutSection.tsx",
-        "sha256": "bf0f04a35e42565f1d221e212c262204762d5e9d282360561b26c0ab7a2e120f"
-      },
-      {
-        "path": "src/components/ContactSection.tsx",
-        "sha256": "202c31ca37ed707f7c0583b88a08da8bda64c9e0f7b9a401ec92ff4efc4aaf68"
-      },
-      {
-        "path": "src/components/Footer.tsx",
-        "sha256": "0fdb9d7e1039f21c6a51db0634acd52b52a55614e846f9962d59e00982a5c1bb"
-      },
-      {
-        "path": "src/components/HomeSection.tsx",
-        "sha256": "d228c454aa44829addc0152a2a02e12ac97ab27227a02762b64f1b56cd8b530e"
-      },
-      {
-        "path": "src/components/MobileNavbar.tsx",
-        "sha256": "2c856ea749c8d843fa6d628f8e5ee72dc1d349b63f04e5357b5e7aa02c7ca3bf"
-      },
-      {
-        "path": "src/components/NavigationBar.tsx",
-        "sha256": "6182a4b71d5ba513f6c7044f0d9e17dc289e8fbe05efafb4da629b1d75497091"
-      },
-      {
-        "path": "src/components/PortfolioCard.tsx",
-        "sha256": "1dbf57cd5dae5fdd1f7630a62b7cbbe5f3655cf075951b2f49afc2aa9a7017c1"
-      },
-      {
-        "path": "src/components/PortfolioCarousel.tsx",
-        "sha256": "b05ebc1438bdd2b6081693b647bd04448de35c7c507b43186b45ad300a997ae3"
-      },
-      {
-        "path": "src/components/PortfolioSection.tsx",
-        "sha256": "2b5a4e1d5b3fa052830ec1b0651c7e002d163fc008279ee109d65b14587f2c86"
-      },
-      {
-        "path": "src/components/index.ts",
-        "sha256": "7353267a771aa4475095db5703fc7b403c86d749245b106716e205751c434ea9"
-      },
-      {
-        "path": "src/components/ui/button.tsx",
-        "sha256": "274096e460c392a15160e8afc01f582f6c3fb49e49976530762508c0931b7857"
-      },
-      {
-        "path": "src/components/ui/carousel.tsx",
-        "sha256": "23be6d2925964a69e5087fe3154913d0217449da37ceea10f630d243add4f918"
-      },
-      {
-        "path": "src/hooks/index.ts",
-        "sha256": "53474fd74fdcb0db612aac0b28fa70daf8171c2f3cf21504947c960ac537c6cb"
-      },
-      {
-        "path": "src/hooks/useAccordion.ts",
-        "sha256": "225f87f7c1bba48d34eab9c5499773104741e1c90ebb6ea2c605be3b117a0556"
-      },
-      {
-        "path": "src/hooks/useCarousel.ts",
-        "sha256": "8272000abd60833da7028d5b84662de0bb0c0c53cbe053d78cec147bdc024817"
-      },
-      {
-        "path": "src/hooks/useNavigation.ts",
-        "sha256": "12ad3155d4b2d221dea95232bd3afdea364ce67d8be11efb14d52bc89cf8106e"
-      },
-      {
-        "path": "src/lib/utils.ts",
-        "sha256": "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3"
-      },
-      {
-        "path": "src/main.tsx",
-        "sha256": "9719f1ac89b2c0ee9cef50e435935415c0acea3e536a012a5c86c019a3e25f62"
-      },
-      {
-        "path": "src/utils/accordionUtils.ts",
-        "sha256": "0fe5f14fa51338b8ccba7fcbdc5b6244902c0303ab48729b5a1e29a440387aee"
-      },
-      {
-        "path": "src/utils/index.ts",
-        "sha256": "b3ef2c87c49ca5a50e407157c702dad9c198477352089a8d5faea68b9c4e7827"
-      },
-      {
-        "path": "src/vite-env.d.ts",
-        "sha256": "5650e2957c15f72f8bd5461ceda885b7ef5739b08d435a9cac9661b8510740f6"
-      },
-      {
-        "path": "vite.config.ts",
-        "sha256": "b760cb8f5ed45323c4299075bfad4b85d02ca170d84b8302aa7505eef27f94be"
-      }
-    ]
+    "type": "stitch-cloud",
+    "projectTitle": "I want to create a Web for a Tatto Store like the image provided.",
+    "visibility": "PRIVATE",
+    "projectType": "IMAGE_TO_UI",
+    "projectDeviceType": "DESKTOP",
+    "projectCreatedAt": "2025-09-17T22:23:00.866023Z",
+    "projectUpdatedAt": "2026-12-20T09:52:29.878602Z",
+    "projectDesignTheme": {
+      "colorMode": "DARK",
+      "customColor": "#141414",
+      "font": "SPACE_GROTESK",
+      "roundness": "ROUND_EIGHT",
+      "saturation": 2
+    },
+    "snapshotDirectory": ".stitch/designs/stitch-cloud-2026-12-25",
+    "captureMethod": "Read-only Stitch MCP tools via Code Mode",
+    "toolsUsed": [
+      "get_project",
+      "list_screens",
+      "get_screen",
+      "list_design_systems",
+      "download_file"
+    ],
+    "cloudMutated": false
   },
-  "captureMethod": "Puppeteer / stitch::code-to-design",
-  "designDocument": {
-    "path": ".stitch/DESIGN.md",
-    "bytes": 14770,
-    "mimeType": "text/markdown",
-    "sha256": "54e5b4c86fe936abd585e299289b05801828d34db1783492014063fb30441e72"
+  "counts": {
+    "projectInstanceCount": 62,
+    "visibleProjectInstanceCount": 29,
+    "hiddenProjectInstanceCount": 33,
+    "visibleScreenCount": 27,
+    "visibleDesignScreenCount": 25,
+    "visibleDocumentScreenCount": 2,
+    "designSystemInstanceCount": 2,
+    "designSystemCount": 2,
+    "hiddenScreensExcluded": 33,
+    "exportedHtmlCount": 25,
+    "exportedPngCount": 25
   },
-  "screens": [
+  "designDocuments": [
     {
-      "key": "home-desktop",
-      "route": "/",
-      "deviceType": "DESKTOP",
-      "state": "default",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "frame": {
-        "width": 1440,
-        "height": 3039
-      },
-      "menuOpen": false,
-      "accordion": [
-        true,
-        false
-      ],
-      "slideLabel": "Slide 2 of 6",
-      "html": {
-        "path": ".stitch/.cache/exports/home-desktop.html",
-        "bytes": 5684325,
-        "mimeType": "text/html",
-        "sha256": "411e6800f4aaf94c9e86e79114d1b26e4c51c5dcd74f1007d7ad2c702ba6be33"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-desktop.png",
-        "bytes": 1570816,
-        "mimeType": "image/png",
-        "sha256": "b3c04c19f2702b18c6e0c04b6f86696e605c9f00bf3034194a7ba51ddddf4f60"
-      }
+      "title": "DESIGN.md",
+      "screenId": "2180304302419543128",
+      "screenName": "projects/14587093072929101256/screens/2180304302419543128",
+      "screenType": "DOCUMENT",
+      "width": 780,
+      "height": 1768,
+      "resourceName": "projects/14587093072929101256/files/2180304302419544965",
+      "resourceMimeType": "text/markdown",
+      "key": "design-md",
+      "written": false,
+      "matchesExistingFile": true,
+      "remoteMatchesLocal": true,
+      "change": "unchanged; cloud bytes match the existing baseline file",
+      "path": ".stitch/DESIGN.md",
+      "bytes": 14770,
+      "sha256": "54e5b4c86fe936abd585e299289b05801828d34db1783492014063fb30441e72",
+      "mimeType": "text/markdown"
     },
     {
-      "key": "home-mobile",
-      "route": "/",
-      "deviceType": "MOBILE",
-      "state": "default",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "frame": {
-        "width": 390,
-        "height": 3345
-      },
-      "menuOpen": false,
-      "accordion": [
-        true,
-        false
-      ],
-      "slideLabel": "Slide 2 of 8",
-      "html": {
-        "path": ".stitch/.cache/exports/home-mobile.html",
-        "bytes": 5684325,
-        "mimeType": "text/html",
-        "sha256": "d3bef214af1716b66ee295dd8b0e742e5c0d45e211dc2a139a933efee208db20"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-mobile.png",
-        "bytes": 530683,
-        "mimeType": "image/png",
-        "sha256": "d5073f9346705d1ffdfd5a22e2ac268972cb38ea81ef5fa59ad7a2f6c0b725df"
-      }
-    },
-    {
-      "key": "home-small-tablet",
-      "route": "/",
-      "deviceType": "TABLET",
-      "state": "default",
-      "viewport": {
-        "width": 680,
-        "height": 900
-      },
-      "frame": {
-        "width": 680,
-        "height": 3286
-      },
-      "menuOpen": false,
-      "accordion": [
-        true,
-        false
-      ],
-      "slideLabel": "Slide 2 of 6",
-      "html": {
-        "path": ".stitch/.cache/exports/home-small-tablet.html",
-        "bytes": 5684321,
-        "mimeType": "text/html",
-        "sha256": "e4085f6ba3a4202f0ac1f890857ab4f309f6a71ec6285425a29d4bf240d05fb4"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-small-tablet.png",
-        "bytes": 1058839,
-        "mimeType": "image/png",
-        "sha256": "e9f266ab1b470a07f676cb9b1fc7a151f87e9c80bcab460d34c1d1ac27b63146"
-      }
-    },
-    {
-      "key": "home-tablet",
-      "route": "/",
-      "deviceType": "TABLET",
-      "state": "default",
-      "viewport": {
-        "width": 768,
-        "height": 1024
-      },
-      "frame": {
-        "width": 768,
-        "height": 2950
-      },
-      "menuOpen": false,
-      "accordion": [
-        true,
-        false
-      ],
-      "slideLabel": "Slide 2 of 6",
-      "html": {
-        "path": ".stitch/.cache/exports/home-tablet.html",
-        "bytes": 5684327,
-        "mimeType": "text/html",
-        "sha256": "241e5846cfaaf9627de00c6456d31599b93bb8fb666232ebdbe2d2947ce90101"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-tablet.png",
-        "bytes": 998809,
-        "mimeType": "image/png",
-        "sha256": "b938776ea85c5bc2fba8519ed78f795af96810b5bac33270eca7b4e4822cd449"
-      }
-    },
-    {
-      "key": "home-mobile-menu",
-      "route": "/",
-      "deviceType": "MOBILE",
-      "state": "menu-open",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "frame": {
-        "width": 390,
-        "height": 3345
-      },
-      "menuOpen": true,
-      "accordion": [
-        true,
-        false
-      ],
-      "slideLabel": "Slide 3 of 8",
-      "html": {
-        "path": ".stitch/.cache/exports/home-mobile-menu.html",
-        "bytes": 5684345,
-        "mimeType": "text/html",
-        "sha256": "365f16b2775fab80e313c90486cea54368893b67cc1f655c8e12b301dece054a"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-mobile-menu.png",
-        "bytes": 527965,
-        "mimeType": "image/png",
-        "sha256": "651c68660cc5a42fe4ae66ceff2ad038392a464a504a3a0c18f78a486261f6a6"
-      }
-    },
-    {
-      "key": "home-desktop-philosophy",
-      "route": "/",
-      "deviceType": "DESKTOP",
-      "state": "philosophy-open",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "frame": {
-        "width": 1440,
-        "height": 3039
-      },
-      "menuOpen": false,
-      "accordion": [
-        false,
-        true
-      ],
-      "slideLabel": "Slide 3 of 6",
-      "html": {
-        "path": ".stitch/.cache/exports/home-desktop-philosophy.html",
-        "bytes": 5684325,
-        "mimeType": "text/html",
-        "sha256": "17239fc35cb35887a4e9b91e52811da2878b88e756f3bfe3b4670a4f2e6cf425"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-desktop-philosophy.png",
-        "bytes": 1609604,
-        "mimeType": "image/png",
-        "sha256": "8d4461d33ac767aab30d2b57cdef290b767ec2ac5a9f42834c7cff1777d26a05"
-      }
-    },
-    {
-      "key": "home-mobile-philosophy",
-      "route": "/",
-      "deviceType": "MOBILE",
-      "state": "philosophy-open",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "frame": {
-        "width": 390,
-        "height": 3404
-      },
-      "menuOpen": false,
-      "accordion": [
-        false,
-        true
-      ],
-      "slideLabel": "Slide 3 of 8",
-      "html": {
-        "path": ".stitch/.cache/exports/home-mobile-philosophy.html",
-        "bytes": 5684326,
-        "mimeType": "text/html",
-        "sha256": "f47b1dbab7318f2e5028e58c5f8220f8a2803e41cc3bdd0cb325d8a0cceae91b"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-mobile-philosophy.png",
-        "bytes": 543747,
-        "mimeType": "image/png",
-        "sha256": "e455f73b0a7ecf2eb57cc9a2e8ad75767201be2bfa064fe9a1d65741c71b9818"
-      }
-    },
-    {
-      "key": "home-desktop-collapsed",
-      "route": "/",
-      "deviceType": "DESKTOP",
-      "state": "accordion-collapsed",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "frame": {
-        "width": 1440,
-        "height": 3039
-      },
-      "menuOpen": false,
-      "accordion": [
-        false,
-        false
-      ],
-      "slideLabel": "Slide 3 of 6",
-      "html": {
-        "path": ".stitch/.cache/exports/home-desktop-collapsed.html",
-        "bytes": 5684315,
-        "mimeType": "text/html",
-        "sha256": "17d4d59dc83f427be6174708099eaf3480ad84e63236eba46cd2ff82ea58de5b"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-desktop-collapsed.png",
-        "bytes": 1555318,
-        "mimeType": "image/png",
-        "sha256": "06c0afbe77bacc3e4841569f5574270ef84e7268328348bfdd33905273e8983e"
-      }
-    },
-    {
-      "key": "home-mobile-collapsed",
-      "route": "/",
-      "deviceType": "MOBILE",
-      "state": "accordion-collapsed",
-      "viewport": {
-        "width": 390,
-        "height": 844
-      },
-      "frame": {
-        "width": 390,
-        "height": 2978
-      },
-      "menuOpen": false,
-      "accordion": [
-        false,
-        false
-      ],
-      "slideLabel": "Slide 3 of 8",
-      "html": {
-        "path": ".stitch/.cache/exports/home-mobile-collapsed.html",
-        "bytes": 5684316,
-        "mimeType": "text/html",
-        "sha256": "6bf7cea09b8121f869ada58b747f414267077fa8ea532a1d5c3e523ac3eb6276"
-      },
-      "screenshot": {
-        "path": ".stitch/.cache/exports/home-mobile-collapsed.png",
-        "bytes": 517644,
-        "mimeType": "image/png",
-        "sha256": "2f81bba40780a3e66be24855fca232d25cefe83f843d60c9b9eab3982afcaed9"
-      }
+      "title": "VicentArt Mobile Home",
+      "screenId": "10736539552074100813",
+      "screenName": "projects/14587093072929101256/screens/10736539552074100813",
+      "screenType": "DOCUMENT",
+      "width": 780,
+      "height": 1768,
+      "resourceName": "projects/14587093072929101256/files/10736539552074103056",
+      "resourceMimeType": "text/markdown",
+      "key": "vicentart-mobile-home",
+      "written": true,
+      "matchesExistingFile": false,
+      "remoteMatchesLocal": true,
+      "change": "written from the cloud document",
+      "path": ".stitch/designs/stitch-cloud-2026-12-25/documents/vicentart-mobile-home.md",
+      "bytes": 1889,
+      "sha256": "0ecd67276d9212bfd57e91b7308d3301483337912d85cf190a6ce13772450de7",
+      "mimeType": "text/markdown"
     }
   ],
-  "validation": {
-    "offlineHtmlCount": 9,
-    "externalRequests": 0,
-    "imagesPerHtml": 10,
-    "fonts": [
-      "Cinzel",
-      "Roboto"
-    ],
-    "scriptsPerHtml": 0,
-    "menuAndAccordionStatesVerified": true
-  },
-  "notes": [
-    "Static per-viewport visual references; no live React handlers or autoplay.",
-    "Checked/defaultChecked warning exists in source AboutAccordion; source unchanged."
+  "designSystems": [
+    {
+      "key": "vicentart-mobile-home",
+      "assetName": "assets/07557a4e4eee4a659edbe53cd5f5c146",
+      "assetId": "07557a4e4eee4a659edbe53cd5f5c146",
+      "version": "1",
+      "displayName": "VicentArt Mobile Home",
+      "path": ".stitch/designs/stitch-cloud-2026-12-25/design-systems/vicentart-mobile-home.json",
+      "bytes": 19810,
+      "sha256": "a2f516b07114bba522405508b15f5f7385ce5c92c025cbed89b345459c446f9c",
+      "theme": {
+        "colorMode": "DARK",
+        "colorVariant": "FIDELITY",
+        "headlineFontFamily": "Anton",
+        "bodyFontFamily": "EB Garamond",
+        "labelFontFamily": "EB Garamond",
+        "roundness": "ROUND_FULL",
+        "customColor": "#ffffff",
+        "overridePrimaryColor": "#ffffff",
+        "overrideSecondaryColor": "#cccccc"
+      },
+      "notes": [
+        "Cloud inconsistency preserved verbatim: theme headline fields, typography, and manifestJson use Anton, while theme.designMd prose and documents/vicentart-mobile-home.md call for Saira Condensed regular 400.",
+        "The design system theme uses background #141313 while documents/vicentart-mobile-home.md describes #000000 ink black as the canvas; both are preserved as captured."
+      ]
+    },
+    {
+      "key": "vicentart-tattoo-artist",
+      "assetName": "assets/f4d12f1305024789a7246059272b3877",
+      "assetId": "f4d12f1305024789a7246059272b3877",
+      "version": "1",
+      "displayName": "Vicentart Tattoo Artist",
+      "path": ".stitch/designs/stitch-cloud-2026-12-25/design-systems/vicentart-tattoo-artist.json",
+      "bytes": 27570,
+      "sha256": "87eddb59dec563b60be1c7e9b134859cbc39e936b1ca7f1448dcc9ebb1813f62",
+      "theme": {
+        "colorMode": "DARK",
+        "colorVariant": "FIDELITY",
+        "headlineFontFamily": "Cinzel",
+        "bodyFontFamily": "Roboto",
+        "labelFontFamily": "Roboto",
+        "roundness": "ROUND_EIGHT",
+        "customColor": "#000000",
+        "overridePrimaryColor": "#000000",
+        "overrideSecondaryColor": "#1d232a"
+      },
+      "notes": [
+        "Stitch's native extraction uses Cinzel headings, Roboto body/labels/body font, #131313 surfaces, and ROUND_EIGHT; these differ from the unchanged baseline .stitch/DESIGN.md and are preserved verbatim."
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "slug": "a-home-mobile",
+      "slugOrigin": "legacy",
+      "title": "A · Galería de obra · Mobile · Original assets",
+      "screenId": "11652374572401789034",
+      "screenName": "projects/14587093072929101256/screens/11652374572401789034",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 8880,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/11652374572401789048",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/a-home-mobile.html",
+        "bytes": 5305671,
+        "sha256": "b8f2d6cb9fe94b86b15def801a753535898b6a4db7621d8fee3ffde7e3e9d7be"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/11652374572401789041",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/a-home-mobile.png",
+        "bytes": 2135130,
+        "sha256": "adfe8128945c8cec509389450d2b38021cd60cc8518133272c1fcb1f73c249b4",
+        "pixelWidth": 390,
+        "pixelHeight": 8880
+      },
+      "notes": []
+    },
+    {
+      "slug": "a-home-desktop",
+      "slugOrigin": "legacy",
+      "title": "A · Galería de obra · Desktop · Original assets",
+      "screenId": "16992451358060678693",
+      "screenName": "projects/14587093072929101256/screens/16992451358060678693",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 6215,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/16992451358060678767",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/a-home-desktop.html",
+        "bytes": 5499432,
+        "sha256": "789a8e45645c1af9195f9dc91e6ed459dd521e0203aab24e109703cd89e1433b"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/16992451358060676682",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/a-home-desktop.png",
+        "bytes": 2646435,
+        "sha256": "c0766e89ab40f37192956b7336b2285aaab269315d4898783525f0166b00130c",
+        "pixelWidth": 1440,
+        "pixelHeight": 6215
+      },
+      "notes": []
+    },
+    {
+      "slug": "b-home-mobile",
+      "slugOrigin": "legacy",
+      "title": "B · El artista y su trabajo · Mobile · Original assets",
+      "screenId": "3456769378707669241",
+      "screenName": "projects/14587093072929101256/screens/3456769378707669241",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 6129,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/3456769378707670827",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/b-home-mobile.html",
+        "bytes": 4636683,
+        "sha256": "cfe35ef8bd8380a37c19fbe424d06dff6067f8c6104a4acaac50fc3112e0dc59"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/3456769378707672082",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/b-home-mobile.png",
+        "bytes": 1203395,
+        "sha256": "eb050b8847717f233ee51db9946461e1ad182b3bb257277ed02eb2879e3c715a",
+        "pixelWidth": 390,
+        "pixelHeight": 6129
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-portfolio-mobile",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Portfolio · Mobile · Original assets",
+      "screenId": "6028925605545297506",
+      "screenName": "projects/14587093072929101256/screens/6028925605545297506",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 5364,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/6028925605545295960",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-portfolio-mobile.html",
+        "bytes": 7216520,
+        "sha256": "2b8ef03afc607a0ede17b1556b8cd97ee4ee1f0100753c48d282eeb4181d236e"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/6028925605545296733",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-portfolio-mobile.png",
+        "bytes": 1625380,
+        "sha256": "fb2f9b7b33851554dd96c462269d1f734ce607eb2e6d7db520c7952f83b54477",
+        "pixelWidth": 390,
+        "pixelHeight": 5364
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-home-desktop",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Home · Desktop · Original assets",
+      "screenId": "9684331225790825676",
+      "screenName": "projects/14587093072929101256/screens/9684331225790825676",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 3920,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/9684331225790826078",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-home-desktop.html",
+        "bytes": 4421632,
+        "sha256": "9754e27b6fbee63bca4820c39abe32f06162c3d9cd6e6d2142d6d24719da0d1a"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/9684331225790827925",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-home-desktop.png",
+        "bytes": 1025779,
+        "sha256": "13e6fc31d5d177c216138e4da86ca3618e210b226d258b87d2dbbc3a7fe7d710",
+        "pixelWidth": 1440,
+        "pixelHeight": 3920
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-about-desktop",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · About · Desktop · Original assets",
+      "screenId": "11559291833931608345",
+      "screenName": "projects/14587093072929101256/screens/11559291833931608345",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 4438,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/11559291833931610375",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-about-desktop.html",
+        "bytes": 2941684,
+        "sha256": "874725b9d961436ccf6cab693c41b536844f935dd3cded2f02dd53facd239422"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/11559291833931609360",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-about-desktop.png",
+        "bytes": 663393,
+        "sha256": "7c0d9a6d607115da4d960627bd50107ee0c348ab2a5508d4cb3169e615c7a646",
+        "pixelWidth": 1440,
+        "pixelHeight": 4438
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-home-mobile",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Home · Mobile · Original assets",
+      "screenId": "8913682602357850420",
+      "screenName": "projects/14587093072929101256/screens/8913682602357850420",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 3771,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/8913682602357850154",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-home-mobile.html",
+        "bytes": 4328165,
+        "sha256": "802b9f536cd38f37f183364af92635c6a3b8fe2f1283e9eb6fe55958eeafb482"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/8913682602357850287",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-home-mobile.png",
+        "bytes": 570374,
+        "sha256": "d4eb60a502d36c5f2923f223a3f51991382af41599ffd61a124093ac299cb5e0",
+        "pixelWidth": 390,
+        "pixelHeight": 3771
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-about-mobile",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · About · Mobile · Original assets",
+      "screenId": "16235453574135222053",
+      "screenName": "projects/14587093072929101256/screens/16235453574135222053",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 4720,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/16235453574135220963",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-about-mobile.html",
+        "bytes": 2992442,
+        "sha256": "4573d27af76cff41ce901c85473bb4c9cb9567d83acd6e223322f9e69bd8230d"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/16235453574135219460",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-about-mobile.png",
+        "bytes": 339459,
+        "sha256": "3e9185a7d0fd1e9d23c2eaa007aefe08fe1d1b2bfce329207b80a6e69ca3be62",
+        "pixelWidth": 390,
+        "pixelHeight": 4720
+      },
+      "notes": []
+    },
+    {
+      "slug": "b-home-desktop",
+      "slugOrigin": "legacy",
+      "title": "B · El artista y su trabajo · Desktop · Original assets",
+      "screenId": "17213536861456421420",
+      "screenName": "projects/14587093072929101256/screens/17213536861456421420",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 8385,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/17213536861456421726",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/b-home-desktop.html",
+        "bytes": 5322530,
+        "sha256": "bf1a70247da90da1038157e891191fe1dc4e301038ec63b51a2751463a9a25c6"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/17213536861456421573",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/b-home-desktop.png",
+        "bytes": 4854109,
+        "sha256": "8a806312345c76497adef23d8a3e0e606e8393bdc9f0d13f047a429d3db0cd96",
+        "pixelWidth": 1440,
+        "pixelHeight": 8385
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-contact-desktop",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Contact · Desktop · Original assets",
+      "screenId": "17137940145884781717",
+      "screenName": "projects/14587093072929101256/screens/17137940145884781717",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 2330,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/17137940145884780559",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-contact-desktop.html",
+        "bytes": 4334720,
+        "sha256": "b92b8ebb7bb61d1b7d3c53ede30b93df81489840316bd355abeb1ce638583179"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/17137940145884781138",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-contact-desktop.png",
+        "bytes": 584500,
+        "sha256": "49d3694ed0871759bf631e0a02474348ffcfafc98b26afca73f8533eedb0bc8a",
+        "pixelWidth": 1440,
+        "pixelHeight": 2330
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-portfolio-desktop",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Portfolio · Desktop · Original assets",
+      "screenId": "15866896281994293542",
+      "screenName": "projects/14587093072929101256/screens/15866896281994293542",
+      "screenType": "DESIGN",
+      "width": 1440,
+      "height": 2184,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/15866896281994296760",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-portfolio-desktop.html",
+        "bytes": 6513015,
+        "sha256": "01829b25320a5996ee3ae29622b086779b3aadb890e2d649f42e4d366a431d24"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/15866896281994297199",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-portfolio-desktop.png",
+        "bytes": 1339239,
+        "sha256": "e3bf9d74788451c730aa09992cb387efbce23e168f1792e4faa76db9ae848d31",
+        "pixelWidth": 1440,
+        "pixelHeight": 2184
+      },
+      "notes": []
+    },
+    {
+      "slug": "c-contact-mobile",
+      "slugOrigin": "legacy",
+      "title": "C · Explorar y consultar · Contact · Mobile · Original assets",
+      "screenId": "2694064510612480498",
+      "screenName": "projects/14587093072929101256/screens/2694064510612480498",
+      "screenType": "DESIGN",
+      "width": 390,
+      "height": 3752,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/2694064510612481260",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-contact-mobile.html",
+        "bytes": 3491676,
+        "sha256": "f7bd0cd2bf3b9b1e81bf4a1d620ea148ae1941804353c04b8898a3707d12afc1"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/2694064510612480879",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/c-contact-mobile.png",
+        "bytes": 408728,
+        "sha256": "55d7af8687fa627978c81faaec1bf96d8dfd0c4c2acf1758c5ce334d43a9954e",
+        "pixelWidth": 390,
+        "pixelHeight": 3752
+      },
+      "notes": []
+    },
+    {
+      "slug": "the-folio",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — The Folio",
+      "screenId": "0fb5f8f7091f4bb0bcda18950d4d9247",
+      "screenName": "projects/14587093072929101256/screens/0fb5f8f7091f4bb0bcda18950d4d9247",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2048,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/12912262405033793936",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/the-folio.html",
+        "bytes": 320418,
+        "sha256": "dd6b1c51563c4cc40bb6157af4561a171fb1e59833c18e38626d299b39f37976"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/12912262405033794089",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/the-folio.png",
+        "bytes": 461143,
+        "sha256": "4813f2a5c7b50209f7d67e563f7963be6d5ab602c5e7a3e7262f543b4f328a90",
+        "pixelWidth": 1280,
+        "pixelHeight": 1024
+      },
+      "notes": [
+        "Screenshot PNG pixel dimensions are 1280x1024; Stitch list_screens/get_screen metadata dimensions are 2560x2048. Stitch metadata dimensions are recorded at screen level and PNG dimensions in screenshot.pixelWidth/pixelHeight."
+      ]
+    },
+    {
+      "slug": "in-the-studio",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — In the Studio",
+      "screenId": "41bd2d71bac740d9b2726b80d79f211d",
+      "screenName": "projects/14587093072929101256/screens/41bd2d71bac740d9b2726b80d79f211d",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2048,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/12759042490263540395",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/in-the-studio.html",
+        "bytes": 434187,
+        "sha256": "7829594632db0a6f485243a23be273fbec517f7330d33f23a1229ba684fe1202"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/12759042490263540048",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/in-the-studio.png",
+        "bytes": 407686,
+        "sha256": "f8826a38e3060b4c26a9795f1b4f6f3d2c18dd152c1f4fc8dd8a1806a9acf660",
+        "pixelWidth": 1280,
+        "pixelHeight": 1024
+      },
+      "notes": [
+        "Screenshot PNG pixel dimensions are 1280x1024; Stitch list_screens/get_screen metadata dimensions are 2560x2048. Stitch metadata dimensions are recorded at screen level and PNG dimensions in screenshot.pixelWidth/pixelHeight."
+      ]
+    },
+    {
+      "slug": "the-cover",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — The Cover",
+      "screenId": "c7fe490af84546849f86a4c57fb66c15",
+      "screenName": "projects/14587093072929101256/screens/c7fe490af84546849f86a4c57fb66c15",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2048,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/16021148246121451322",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/the-cover.html",
+        "bytes": 1111643,
+        "sha256": "931f5a80b669f6b4ce0852db198828e3eb68f43b92efec8bbe06a064fb7f0672"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/16021148246121450549",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/the-cover.png",
+        "bytes": 1199781,
+        "sha256": "a4c341bba4bffb5a96419fd357b113d2db03ffd5b8728d779a4b757e69e945d7",
+        "pixelWidth": 1280,
+        "pixelHeight": 1024
+      },
+      "notes": [
+        "Screenshot PNG pixel dimensions are 1280x1024; Stitch list_screens/get_screen metadata dimensions are 2560x2048. Stitch metadata dimensions are recorded at screen level and PNG dimensions in screenshot.pixelWidth/pixelHeight."
+      ]
+    },
+    {
+      "slug": "mobile-cover-editorial-collage",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Cover (Editorial Collage)",
+      "screenId": "924e8098c52c463d9e039cb3ad8d881b",
+      "screenName": "projects/14587093072929101256/screens/924e8098c52c463d9e039cb3ad8d881b",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 1768,
+      "html": {
+        "resourceName": "projects/14587093072929101256/screens/924e8098c52c463d9e039cb3ad8d881b/fileEntries/html",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-cover-editorial-collage.html",
+        "bytes": 1111666,
+        "sha256": "be8661756b00c44d8eb98a87b9eaf92848e1e615bb62ada517a697047fbd22b1"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/screens/924e8098c52c463d9e039cb3ad8d881b/fileEntries/screenshot",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-cover-editorial-collage.png",
+        "bytes": 1120930,
+        "sha256": "2a6a721a51abf63986045673e9aecbfd97392721ad3e436ab5b0ae14b251dde4",
+        "pixelWidth": 780,
+        "pixelHeight": 1768
+      },
+      "notes": [
+        "Stitch screen title is 'VicentArt — Mobile Cover (Editorial Collage)'; the project instance label and exported HTML <title> both read 'VicentArt — The Cover'."
+      ]
+    },
+    {
+      "slug": "mobile-cover-filmstrip",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Cover (Filmstrip)",
+      "screenId": "476d08950a024ee7a9d99f54ce31d00e",
+      "screenName": "projects/14587093072929101256/screens/476d08950a024ee7a9d99f54ce31d00e",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 2040,
+      "html": {
+        "resourceName": "projects/14587093072929101256/screens/476d08950a024ee7a9d99f54ce31d00e/fileEntries/html",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-cover-filmstrip.html",
+        "bytes": 13264,
+        "sha256": "bc887fa12ba0ea7f1d167a2ff2e72c9b41be9b08f434729f20ac7649384d78c5"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/screens/476d08950a024ee7a9d99f54ce31d00e/fileEntries/screenshot",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-cover-filmstrip.png",
+        "bytes": 503233,
+        "sha256": "4190d11188a5ce29ca5c0d33127697ca810b69d48ff1ceaa380bd195434692ec",
+        "pixelWidth": 780,
+        "pixelHeight": 2312
+      },
+      "notes": [
+        "Screenshot PNG pixel dimensions are 780x2312; Stitch list_screens/get_screen metadata dimensions are 780x2040. Stitch metadata dimensions are recorded at screen level and PNG dimensions in screenshot.pixelWidth/pixelHeight."
+      ]
+    },
+    {
+      "slug": "mobile-gallery-frame",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Gallery Frame",
+      "screenId": "1cd9b3f59d744db1ab08a10f5aed2860",
+      "screenName": "projects/14587093072929101256/screens/1cd9b3f59d744db1ab08a10f5aed2860",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 1768,
+      "html": {
+        "resourceName": "projects/14587093072929101256/screens/1cd9b3f59d744db1ab08a10f5aed2860/fileEntries/html",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-gallery-frame.html",
+        "bytes": 7743,
+        "sha256": "87ba72d09bc0bd0c3507f783b4f3ccae8ab880a51926bbf7517a76ca071ba868"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/screens/1cd9b3f59d744db1ab08a10f5aed2860/fileEntries/screenshot",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-gallery-frame.png",
+        "bytes": 372234,
+        "sha256": "6c904cc5d73cc0ad63f7425dcd366a73ec193ee712b6a65d0ca40573266a0fa8",
+        "pixelWidth": 780,
+        "pixelHeight": 1768
+      },
+      "notes": []
+    },
+    {
+      "slug": "mobile-studio-monolith",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Studio Monolith",
+      "screenId": "e11b81ae4d2b4c178780215b0963ca62",
+      "screenName": "projects/14587093072929101256/screens/e11b81ae4d2b4c178780215b0963ca62",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 2126,
+      "html": {
+        "resourceName": "projects/14587093072929101256/screens/e11b81ae4d2b4c178780215b0963ca62/fileEntries/html",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-studio-monolith.html",
+        "bytes": 10660,
+        "sha256": "4a5b286abcf182b290e032b311a9db87d245e1b0e4de1973d7c8cee11219974d"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/screens/e11b81ae4d2b4c178780215b0963ca62/fileEntries/screenshot",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-studio-monolith.png",
+        "bytes": 381243,
+        "sha256": "9ff20d040d175ce3cf4dfbf1bb55dc4b242dddd49d8ffb3b20a6bbef1c4d9c0c",
+        "pixelWidth": 780,
+        "pixelHeight": 2398
+      },
+      "notes": [
+        "Screenshot PNG pixel dimensions are 780x2398; Stitch list_screens/get_screen metadata dimensions are 780x2126. Stitch metadata dimensions are recorded at screen level and PNG dimensions in screenshot.pixelWidth/pixelHeight."
+      ]
+    },
+    {
+      "slug": "desktop-home-by-appointment",
+      "slugOrigin": "assigned",
+      "title": "/",
+      "screenId": "15577708642330069045",
+      "screenName": "projects/14587093072929101256/screens/15577708642330069045",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2074,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/15577708642330069691",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-home-by-appointment.html",
+        "bytes": 375205,
+        "sha256": "ef60e9d2ca23ee62d3a51743184b73c5685ca2de47126df9aaec3736b5ad4446"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/15577708642330067320",
+        "resourceMimeType": "image/png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-home-by-appointment.png",
+        "bytes": 1932180,
+        "sha256": "fb0c05f69f7afee53144b43a6768a4a385cec58e5e2daa7818502c769e5ffe3e",
+        "pixelWidth": 2560,
+        "pixelHeight": 2074
+      },
+      "notes": [
+        "Stitch screen title is '/'; the screen captures the desktop home page by appointment, and the slug desktop-home-by-appointment was assigned."
+      ]
+    },
+    {
+      "slug": "mobile-hero-a-exhibition-poster",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Hero A (Exhibition Poster)",
+      "screenId": "6d87a8660d7d41c5a4ddfbca6f9a0b64",
+      "screenName": "projects/14587093072929101256/screens/6d87a8660d7d41c5a4ddfbca6f9a0b64",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 1768,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/768f76078c364b2f8584e428109080c0",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-a-exhibition-poster.html",
+        "bytes": 263871,
+        "sha256": "27eb2b01c421e87201049f6081c3c890fad8cf6e22c1832559c30e577413c0a4"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/d3fb874766a64208947edd199f3f45e2",
+        "resourceMimeType": "png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-a-exhibition-poster.png",
+        "bytes": 761447,
+        "sha256": "d3866ac37548dc13f436bb66b3b2abe3202e8edc9e4627b316aec75fee95e0fb",
+        "pixelWidth": 780,
+        "pixelHeight": 1768
+      },
+      "notes": []
+    },
+    {
+      "slug": "mobile-hero-c-artists-invitation",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Hero C (Artist's Invitation)",
+      "screenId": "81e0ad0c59e04f919eb48469edc5b6d1",
+      "screenName": "projects/14587093072929101256/screens/81e0ad0c59e04f919eb48469edc5b6d1",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 1768,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/4886cbad2c5b4843b892810e055bf28b",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-c-artists-invitation.html",
+        "bytes": 524790,
+        "sha256": "b08daceb80f64bc47cfa47c84c2e21c321943e890b4a9705364fc0bbec03e72a"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/8c519230fde94544a7b1fd15bd57274d",
+        "resourceMimeType": "png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-c-artists-invitation.png",
+        "bytes": 563461,
+        "sha256": "fce507083db52bcc5f19295fb98c02c0787cea4f5d7e0c4dca8f479eb06a35be",
+        "pixelWidth": 780,
+        "pixelHeight": 1768
+      },
+      "notes": []
+    },
+    {
+      "slug": "mobile-hero-b-spine",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Mobile Hero B (Spine)",
+      "screenId": "b39d57e7f7e54ec38dca5c4f5078c48f",
+      "screenName": "projects/14587093072929101256/screens/b39d57e7f7e54ec38dca5c4f5078c48f",
+      "screenType": "DESIGN",
+      "width": 780,
+      "height": 1768,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/11b9e9372ad24e49b6633d2d07b34204",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-b-spine.html",
+        "bytes": 264244,
+        "sha256": "b2296c27f635596554392bfa43040c042b12a53937c6f088f013779f7d76aca7"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/f88dbd87ab9a483484731561c846ea92",
+        "resourceMimeType": "png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/mobile-hero-b-spine.png",
+        "bytes": 824546,
+        "sha256": "3c0031059b8b0e64ecb94dae5908280490e2bccac07864b99584e52e09bc3e3e",
+        "pixelWidth": 780,
+        "pixelHeight": 1768
+      },
+      "notes": []
+    },
+    {
+      "slug": "desktop-hero-b-spine",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Desktop Hero B (Spine)",
+      "screenId": "1ea583d3682c4af3815865800ca486aa",
+      "screenName": "projects/14587093072929101256/screens/1ea583d3682c4af3815865800ca486aa",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2048,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/af17bb4196c249608f1f3461c14777c8",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-hero-b-spine.html",
+        "bytes": 264301,
+        "sha256": "a6c28cbd3013400f06985f86afc5a23c2ce4646ce30ce5d220db352ea2416ca8"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/db1a96eaacb141e5952f003d584195b5",
+        "resourceMimeType": "png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-hero-b-spine.png",
+        "bytes": 1576890,
+        "sha256": "206376d8d0b431798b15fe79d3de0e3b9bd635a5aec51bbe19a823b60345f125",
+        "pixelWidth": 2560,
+        "pixelHeight": 2048
+      },
+      "notes": []
+    },
+    {
+      "slug": "desktop-hero-c-artists-invitation",
+      "slugOrigin": "assigned",
+      "title": "VicentArt — Desktop Hero C (Artist's Invitation)",
+      "screenId": "4a6dc87cd59e436f8e2984da5a6fbd41",
+      "screenName": "projects/14587093072929101256/screens/4a6dc87cd59e436f8e2984da5a6fbd41",
+      "screenType": "DESIGN",
+      "width": 2560,
+      "height": 2048,
+      "html": {
+        "resourceName": "projects/14587093072929101256/files/c7ecf684ad0141c9bf1bfc6e49f46c9c",
+        "resourceMimeType": "text/html",
+        "mimeType": "text/html",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-hero-c-artists-invitation.html",
+        "bytes": 524727,
+        "sha256": "932aaa2a374f94438027f00d5c74d2bd83eb9808ec6bab6ca56c301ecf8232d7"
+      },
+      "screenshot": {
+        "resourceName": "projects/14587093072929101256/files/4dc28d5d309547d38962e234070a3b78",
+        "resourceMimeType": "png",
+        "mimeType": "image/png",
+        "path": ".stitch/designs/stitch-cloud-2026-12-25/exports/desktop-hero-c-artists-invitation.png",
+        "bytes": 1593658,
+        "sha256": "dacdc0bb355bdf1931b901b42c9f39ff3bbda9eb6c7a0bd20f1bc69a42515712",
+        "pixelWidth": 2560,
+        "pixelHeight": 2048
+      },
+      "notes": []
+    }
+  ],
+  "limitations": [
+    "Read-only capture of the currently visible Stitch cloud project via get_project, list_screens, get_screen, list_design_systems, and download_file; the Stitch cloud project was not mutated.",
+    "33 hidden screen instances in the project were intentionally excluded.",
+    "Project title is preserved verbatim as the old prompt-like string 'I want to create a Web for a Tattoo Store like the image provided.' (project updated 2026-12-20).",
+    "Screen 924e8098c52c463d9e039cb3ad8d881b has Stitch title 'VicentArt — Mobile Cover (Editorial Collage)' while its project instance label and HTML <title> read 'VicentArt — The Cover'.",
+    "Screen 15577708642330069045 has Stitch title '/' and captures the desktop home page; slug desktop-home-by-appointment was assigned.",
+    "Screenshot pixel dimensions differ from Stitch screen metadata for 5 screens (0fb5f8f7091f4bb0bcda18950d4d9247, 41bd2d71bac740d9b2726b80d79f211d, c7fe490af84546849f86a4c57fb66c15, 476d08950a024ee7a9d99f54ce31d00e, e11b81ae4d2b4c178780215b0963ca62); screen-level dimensions come from list_screens/get_screen and PNG pixel dimensions are recorded separately.",
+    "Design system assets/07557a4e4eee4a659edbe53cd5f5c146 (VicentArt Mobile Home) preserves a cloud inconsistency: theme and manifestJson headline font is Anton while theme.designMd prose and documents/vicentart-mobile-home.md specify Saira Condensed regular 400. Its theme background #141313 also differs from the #000000 canvas described in the document.",
+    "Design system assets/f4d12f1305024789a7246059272b3877 (Vicentart Tattoo Artist) preserves Stitch's native extraction (Cinzel/Roboto, #131313 background, ROUND_EIGHT), which differs from the unchanged baseline .stitch/DESIGN.md.",
+    "Downloaded HTML/PNG files under .stitch/designs/stitch-cloud-2026-12-25/exports/ and the review directory are local ignored artifacts; their exact cloud resource names, byte counts, and SHA-256 hashes are recorded in the manifest.",
+    "HTML <title> values are preserved verbatim and might differ from Stitch screen titles (for example 924e8098c52c463d9e039cb3ad8d881b)."
   ]
 }
