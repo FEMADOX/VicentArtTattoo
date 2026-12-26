@@ -94,7 +94,7 @@ Links in `.claude/skills/` point to the same references. GitHub Copilot and the 
 
 The [documented Stitch integration](.stitch/README.md) records the read-only cloud snapshot captured on 2026-12-25: 27 visible screens (25 design exports with HTML/PNG pairs and 2 design documents), while 33 hidden screen instances are excluded. The schema version 2 manifest records exact cloud resource names, hashes and limitations, and metadata lists both cloud design systems and the approved manifest hash. The baseline [Stitch design document](.stitch/DESIGN.md) remains unchanged because the cloud document bytes match it; see the [snapshot inventory](.stitch/designs/stitch-cloud-2026-12-25/README.md) for the full screen list and preserved cloud inconsistencies.
 
-The local HTML, PNG, review and temporary files stay in `.stitch/designs/stitch-cloud-2026-12-25/exports/`, `.stitch/designs/stitch-cloud-2026-12-25/review/` and `.stitch/.cache/`, outside Git. The tracked integration records use LF to preserve their hashes. Treat the cloud snapshot as a point-in-time reference and review its documented inconsistencies before using a native export as a redesign baseline.
+The local HTML, PNG, review and temporary files stay in `.stitch/designs/stitch-cloud-2026-12-25/exports/` and `.stitch/designs/stitch-cloud-2026-12-25/review/`, outside Git; no separate cache is retained. The tracked integration records use LF to preserve their hashes. Treat the cloud snapshot as a point-in-time reference and review its documented inconsistencies before using a native export as a redesign baseline.
 
 ## Selected design
 

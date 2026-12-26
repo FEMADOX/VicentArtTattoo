@@ -39,10 +39,10 @@ screens use descriptive slugs recorded in the manifest. The second cloud documen
 The snapshot's downloaded HTML/PNG pairs live under the Git-ignored local path
 `.stitch/designs/stitch-cloud-2026-12-25/exports/`; the local review workspace is
 `.stitch/designs/stitch-cloud-2026-12-25/review/`. The snapshot `.gitignore`
-ignores `/exports/` and `/review/`. Raw API responses and capture records stay in
-the ignored `.stitch/.cache/` directory. Commit the tracked README, document,
-design-system JSON files, and integration records; use the manifest to verify
-local downloads rather than committing generated exports.
+ignores `/exports/` and `/review/`. No separate cache of raw API responses or
+historical local captures is retained under `.stitch/`. Commit the tracked README,
+document, design-system JSON files, and integration records; use the manifest to
+verify local downloads rather than committing generated exports.
 
 The Stitch project was read with `get_project`, `list_screens`, `get_screen`,
 `list_design_systems`, and `download_file` only; no mutating Stitch calls were
