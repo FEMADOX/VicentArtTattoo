@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import { inlineArtworkStyles } from '../styles'
-import type { TattooImage } from '../types'
-import type { TattooVideoConfig } from '../utils/video-view'
-import type useTattooViews from './hooks/useTattooViews'
-import { InkEnlargeButton } from './InkViewControls'
-import TattooVideoViewer from './TattooVideoViewer'
+import { inlineArtworkStyles } from '@/features/portfolio/styles'
+import type { TattooImage } from '@/features/portfolio/types'
+import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
+import type useTattooViews from '@/features/portfolio/viewer/hooks/useTattooViews'
+import TattooVideoViewer from '../TattooVideoViewer'
+import { InkEnlargeButton } from './controls/InkViewControls'
 
 const styles = {
   frame:

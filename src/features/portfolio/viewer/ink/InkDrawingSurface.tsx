@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m'
-import type { RefCallback } from 'react'
-import { inlineArtworkStyles } from '../styles'
-import InkDrawingSvg, { type InkDrawingSvgProps } from './InkDrawingSvg'
+import type { RefObject } from 'react'
+import { inlineArtworkStyles } from '@/features/portfolio/styles'
+import InkDrawingSvg, { type InkDrawingSvgProps } from './svg/InkDrawingSvg'
 
 const styles = {
   original: 'z-2 block group-data-[ink-state=complete]/ink:opacity-100!',
@@ -11,14 +11,14 @@ const styles = {
 export type InkDrawingSurfaceProps = InkDrawingSvgProps & {
   displayed: { src: string; srcSet?: string }
   showSketch: boolean
-  imageRef: RefCallback<HTMLImageElement>
+  imageRef: RefObject<HTMLImageElement | null>
   inlineGallery?: boolean | undefined
 }
 
 const InkDrawingSurface = ({
   image,
   displayed,
-  photoOpacity,
+  opacity,
   showSketch,
   imageRef,
   inlineGallery,
@@ -37,9 +37,9 @@ const InkDrawingSurface = ({
       height={image.height}
       decoding="async"
       draggable={false}
-      style={{ opacity: photoOpacity }}
+      style={{ opacity: opacity.photo }}
     />
-    <InkDrawingSvg {...svgProps} image={image} photoOpacity={photoOpacity} />
+    <InkDrawingSvg {...svgProps} image={image} opacity={opacity} />
   </>
 )
 

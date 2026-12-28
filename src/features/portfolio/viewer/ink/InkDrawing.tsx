@@ -1,15 +1,15 @@
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { inlineArtworkStyles } from '@/features/portfolio/styles'
 import cn from '@/lib/utils'
-import ArtworkDialog from '../ArtworkDialog'
-import { inlineArtworkStyles } from '../styles'
+import ArtworkDialog from '../../ArtworkDialog'
+import type { InkDrawingProps } from '../types'
+import InkOriginalControls from './controls/InkOriginalControls'
+import InkSpeedControl from './controls/InkSpeedControl'
+import { InkViewControls } from './controls/InkViewControls'
 import useInkDrawingController from './hooks/useInkDrawingController'
 import InkDrawingFrame from './InkDrawingFrame'
 import InkDrawingSurface from './InkDrawingSurface'
-import InkOriginalControls from './InkOriginalControls'
-import InkSpeedControl from './InkSpeedControl'
-import { InkViewControls } from './InkViewControls'
-import type { InkDrawingProps } from './types'
 
 const styles = {
   study: 'group/ink min-w-0',
