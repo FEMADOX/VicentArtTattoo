@@ -192,6 +192,168 @@ test('a still tattoo starts drawing while its photo is in the viewport', async (
     .toBeGreaterThan(0)
 })
 
+test('an offscreen drawing freezes its stroke and resumes continuously at the chosen speed', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+
+  const card = page.locator('#portfolio [data-gallery-work="1"]')
+  await card.scrollIntoViewIfNeeded()
+  const drawing = card.locator('[data-ink-study]')
+  await expect(drawing).toHaveAttribute('data-ink-state', 'playing', {
+    timeout: 15_000
+  })
+  const speed = drawing.getByRole('slider', { name: 'Drawing speed' })
+  await speed.focus()
+  await speed.press('End')
+  await expect(speed).toHaveAttribute('aria-valuenow', '2')
+
+  const needle = drawing.locator('[data-ink-needle]')
+  await expect
+    .poll(async () => Number((await needle.getAttribute('data-distance')) ?? 0))
+    .toBeGreaterThan(0)
+  await card.evaluate(element => {
+    const bounds = element.getBoundingClientRect()
+    const scroller = document.scrollingElement
+    if (!scroller) throw new Error('Page scroll container is unavailable')
+    scroller.scrollTop += bounds.bottom + innerHeight
+  })
+  await expect(card).not.toBeInViewport()
+  await page.waitForTimeout(300)
+  const state = await needle.evaluate(element => ({
+    stroke: element.getAttribute('data-stroke'),
+    distance: element.getAttribute('data-distance')
+  }))
+  if (!state.stroke || !state.distance)
+    throw new Error('The drawing needle has no active stroke position')
+  await page.waitForTimeout(300)
+  await expect(needle).toHaveAttribute('data-stroke', state.stroke)
+  await expect(needle).toHaveAttribute('data-distance', state.distance)
+
+  const firstResumedPosition = needle.evaluate(
+    element =>
+      new Promise<{ stroke: string | null; distance: string | null }>(
+        resolve => {
+          const observer = new MutationObserver(() => {
+            observer.disconnect()
+            resolve({
+              stroke: element.getAttribute('data-stroke'),
+              distance: element.getAttribute('data-distance')
+            })
+          })
+          observer.observe(element, {
+            attributes: true,
+            attributeFilter: ['data-stroke', 'data-distance']
+          })
+        }
+      )
+  )
+  await card.scrollIntoViewIfNeeded()
+  const resumed = await firstResumedPosition
+  expect(resumed.stroke).not.toBeNull()
+  expect(resumed.distance).not.toBeNull()
+  const resumedStroke = Number(resumed.stroke)
+  const pausedStroke = Number(state.stroke)
+  expect(resumedStroke).toBeGreaterThanOrEqual(pausedStroke)
+  if (resumedStroke === pausedStroke)
+    expect(Number(resumed.distance)).toBeGreaterThanOrEqual(
+      Number(state.distance)
+    )
+  await expect(drawing).toHaveAttribute('data-ink-state', 'playing')
+  await expect(speed).toHaveAttribute('aria-valuenow', '2')
+  await expect
+    .poll(async () => {
+      const nextStroke = Number(await needle.getAttribute('data-stroke'))
+      const nextDistance = Number(await needle.getAttribute('data-distance'))
+      return (
+        nextStroke > Number(state.stroke) ||
+        (nextStroke === Number(state.stroke) &&
+          nextDistance > Number(state.distance))
+      )
+    })
+    .toBe(true)
+})
+
+test('a focused fallback original button defers drawing activation until blur', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  let drawingRequests = 0
+  await page.route(
+    '**/drawings/tattoos/portfolio4-drawing.json',
+    async route => {
+      drawingRequests += 1
+      await route.continue()
+    }
+  )
+  await page.goto('/')
+
+  const card = page.locator('#portfolio [data-gallery-work="4"]')
+  const original = card.getByRole('button', { name: /^View original:/ })
+  await card.evaluate(element => {
+    element.scrollIntoView({ block: 'center', behavior: 'instant' })
+    element
+      .querySelector<HTMLButtonElement>('button[aria-label^="View original:"]')
+      ?.focus()
+  })
+  await expect(original).toBeFocused()
+  await page.waitForTimeout(250)
+  expect(drawingRequests).toBe(0)
+  await original.evaluate(element => element.blur())
+  await expect
+    .poll(() => drawingRequests, { timeout: 15_000 })
+    .toBeGreaterThan(0)
+})
+
+test('completed strokes stay visible, future strokes stay hidden, and replay resets them', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+
+  const card = page.locator('#portfolio [data-gallery-work="1"]')
+  await card.scrollIntoViewIfNeeded()
+  const drawing = card.locator('[data-ink-study]')
+  await expect(drawing).toHaveAttribute('data-ink-state', 'playing', {
+    timeout: 15_000
+  })
+  const speed = drawing.getByRole('slider', { name: 'Drawing speed' })
+  await speed.focus()
+  await speed.press('End')
+  const strokes = drawing.locator('[data-ink-stroke]')
+  await expect(strokes).not.toHaveCount(0)
+  const first = drawing.locator('[data-ink-stroke="outline"]').first()
+  const completedBeforeSkip = drawing
+    .locator('[data-ink-stroke="shading"]')
+    .first()
+  const future = drawing.locator('[data-ink-stroke="color"]').last()
+  const needle = drawing.locator('[data-ink-needle]')
+
+  await expect
+    .poll(async () => Number(await needle.getAttribute('data-stroke')))
+    .toBeGreaterThan(2)
+  await expect(first).toHaveCSS('stroke-dashoffset', '0px')
+  await expect(first).toHaveCSS('opacity', '1')
+  await expect(completedBeforeSkip).toHaveCSS('stroke-dashoffset', '0px', {
+    timeout: 10_000
+  })
+  await expect(completedBeforeSkip).toHaveCSS('opacity', '1')
+  await expect(future).toHaveCSS('opacity', '0')
+
+  await drawing.getByRole('button', { name: 'Skip drawing' }).click()
+  await expect(drawing).toHaveAttribute('data-ink-state', 'complete')
+  await drawing.getByRole('button', { name: 'Animation' }).click()
+  await expect(drawing).toHaveAttribute('data-ink-state', 'playing')
+  await expect(first).toHaveCSS('opacity', '1')
+  await expect(completedBeforeSkip).toHaveCSS('opacity', '0')
+  await expect(future).toHaveCSS('opacity', '0')
+  await expect(speed).toHaveAttribute('aria-valuenow', '2')
+})
+
 test('still-card geometry stays fixed through a held drawing failure and retry', async ({
   page
 }) => {
