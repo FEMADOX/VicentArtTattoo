@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Match native formatter line endings on checkout
         run: git config --global core.autocrlf ${{ runner.os == 'Windows' && 'true' || 'input' }}
