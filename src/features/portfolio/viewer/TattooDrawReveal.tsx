@@ -4,7 +4,7 @@ import InlineArtworkFallback from './InlineArtworkFallback'
 import PreparedTattooDrawing from './PreparedTattooDrawing'
 import type { InkDrawingProps } from './types'
 
-const InkDrawing = lazy(async () => await import('./InkDrawing'))
+const InkDrawing = lazy(async () => await import('./ink/InkDrawing'))
 
 type PreparedTattooDrawingProps = Omit<InkDrawingProps, 'paths' | 'fill'> & {
   drawingUrl: string

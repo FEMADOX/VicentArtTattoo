@@ -20,12 +20,12 @@ import {
   INK_DURATION,
   OUTLINE_END,
   SHADING_END
-} from '../../utils/ink-timeline'
+} from '../../../utils/ink-timeline'
+import useTattooViews from '../../hooks/useTattooViews'
 import type { InkDrawingFrameProps } from '../InkDrawingFrame'
 import type { InkDrawingSurfaceProps } from '../InkDrawingSurface'
 import useInkPlayback from './useInkPlayback'
 import useInkSnapshot from './useInkSnapshot'
-import useTattooViews from './useTattooViews'
 
 type InkDrawingControllerOptions = {
   image: TattooImage
@@ -70,7 +70,6 @@ function useInkDrawingController({
     clock,
     playback,
     phaseValue,
-    timings,
     ready,
     failure,
     imageRef,
@@ -82,9 +81,7 @@ function useInkDrawingController({
     enabled,
     inView,
     initialComplete,
-    image,
-    paths,
-    fill,
+    strokeWidth: fill.strokeWidth,
     speed,
     onAnimationStart
   })
@@ -99,10 +96,6 @@ function useInkDrawingController({
   const resetViews = views.reset
 
   const statusId = useId()
-  const shadingMaskId = `${statusId}-shading`
-  const colorMaskId = `${statusId}-color`
-  const regionId = `${statusId}-region`
-  const inkDepthId = `${statusId}-ink-depth`
   const photoOpacity = useTransform(clock, [COLOR_END, INK_DURATION], [0, 1])
   const surfaceOpacity = useTransform(clock, [COLOR_END, INK_DURATION], [1, 0])
   const contoursOpacity = useTransform(
@@ -190,24 +183,23 @@ function useInkDrawingController({
     displayed,
     fill,
     paths,
-    timings,
-    clock,
-    photoOpacity,
-    surfaceOpacity,
-    contoursOpacity,
     showSketch,
-    svgVisibility,
-    overlayVisibility,
-    exploring,
-    enhanceBlacks: !video,
-    depthVisibility,
-    regionId,
-    shadingMaskId,
-    colorMaskId,
-    inkDepthId,
     imageRef,
-    svgRef,
-    needleRef
+    enhanceBlacks: !video,
+    idPrefix: statusId,
+
+    opacity: {
+      photo: photoOpacity,
+      surface: surfaceOpacity,
+      contours: contoursOpacity
+    },
+    visibility: {
+      svg: exploring ? 'hidden' : svgVisibility,
+      overlay: overlayVisibility,
+      depth: depthVisibility
+    },
+
+    refs: { svg: svgRef, needle: needleRef }
   }
 
   return {

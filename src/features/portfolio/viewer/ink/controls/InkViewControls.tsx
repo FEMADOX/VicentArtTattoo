@@ -3,8 +3,8 @@ import type { RefCallback } from 'react'
 import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import Slider from '@/components/ui/slider'
-import type { TattooViewSequence } from '../utils/ink-views'
-import type useTattooViews from './hooks/useTattooViews'
+import type { TattooViewSequence } from '@/features/portfolio/utils/ink-views'
+import type useTattooViews from '../../hooks/useTattooViews'
 
 type Views = Pick<
   ReturnType<typeof useTattooViews>,

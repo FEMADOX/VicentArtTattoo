@@ -65,18 +65,31 @@ export function getStrokeProgress(
   )
 }
 
-export function getActiveInkStroke(
+export function getInkStrokeAtCursor(
   time: number,
-  timings: readonly InkStrokeTiming[]
+  timings: readonly InkStrokeTiming[],
+  cursor = 0
 ) {
-  const index = timings.findIndex(
-    timing => time >= timing.start && time < timing.end
-  )
-  if (index < 0) return null
+  let index = Math.max(0, Math.min(cursor, timings.length))
+  while (index < timings.length && time >= timings[index].end) index += 1
   const timing = timings[index]
   return {
-    index,
-    progress: getStrokeProgress(time, timing),
-    length: timing.length
+    cursor: index,
+    active:
+      timing && time >= timing.start
+        ? {
+            index,
+            progress: getStrokeProgress(time, timing),
+            length: timing.length
+          }
+        : null
   }
+}
+
+export function getActiveInkStroke(
+  time: number,
+  timings: readonly InkStrokeTiming[],
+  cursor = 0
+) {
+  return getInkStrokeAtCursor(time, timings, cursor).active
 }

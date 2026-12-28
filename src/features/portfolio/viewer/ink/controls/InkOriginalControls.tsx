@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import type { TattooVideoConfig } from '../utils/video-view'
+import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
 
 type InkOriginalControlsProps = {
   className?: string
