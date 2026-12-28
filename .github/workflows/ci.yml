@@ -33,6 +33,7 @@ jobs:
           run-install: false
       - run: vp install --frozen-lockfile
       - run: vpr check-all
+      - run: vpr lint
       - run: vp test
       - run: vpr build
       - name: Install browser for UI checks
