@@ -10,6 +10,10 @@ Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.de
 
 `vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
 
+## Imports
+
+Import `defineConfig` from `vite-plus` in `vite.config.ts`. Import test APIs from `vite-plus/test`, for example `import { describe, expect, it } from 'vite-plus/test'`, not from `vitest`. A single `vite-plus` install provides them.
+
 ## Running Scripts
 
 Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`. `vp node <file>` runs plain Node.js.
@@ -37,7 +41,7 @@ release. Add a tool name to select part of the graph. For example, run
 - Prefix every shell command with `rtk`. On native Windows, do not use `rtk ls`; use `rtk rg --files`, `rtk find`, or `rtk proxy powershell -NoProfile -Command "..."` for a raw PowerShell command.
 - Check `package.json` before choosing a command. Use `rtk vpr <script>` for project scripts; `rtk vp <command>` invokes a Vite+ built-in. Use `rtk vp install` to install dependencies and `rtk vp dev` to start the app.
 - The project pins Node.js `26.13.0` in `.node-version` and pnpm `12.16.1` in `packageManager`.
-- `rtk vpr check` runs `biome ci`; `rtk vpr format` applies Biome formatting and safe fixes; `rtk vpr format:check` checks without writing. Warning severities follow `biome.json`. `rtk vpr tsc` invokes the TypeScript build check; `rtk vpr check-all` runs Biome, TypeScript and `rtk vpr lint:tailwind`. `rtk vpr test` and `rtk vpr test:watch` invoke Vitest for `tests/unit/` and `tests/integration/`; Playwright recursively discovers `tests/e2e/`. `rtk vpr test:e2e` builds before starting the browser suite.
+- `rtk vpr check` runs `biome ci`; `rtk vpr lint` runs Biome lint including `nursery/noFloatingPromises` and `nursery/noMisusedPromises` (kept out of `biome.json` so VS Code indexing stays fast); `rtk vpr format` applies Biome formatting and safe fixes; `rtk vpr format:check` checks without writing. Warning severities follow `biome.json`. `rtk vpr tsc` invokes the TypeScript build check; `rtk vpr check-all` runs Biome, TypeScript and `rtk vpr lint:tailwind`. `rtk vpr test` and `rtk vpr test:watch` invoke Vitest for `tests/unit/` and `tests/integration/`; Playwright recursively discovers `tests/e2e/`. `rtk vpr test:e2e` builds before starting the browser suite.
 - Use `rtk vpr build` for the full project build: the `build` script runs the TypeScript build before Vite+. Calling `rtk vp build` alone skips the script's TypeScript build step.
 
 ### Project map and conventions

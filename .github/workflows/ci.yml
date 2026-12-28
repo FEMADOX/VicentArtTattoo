@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
     steps:
       - name: Match native formatter line endings on checkout
         run: git config --global core.autocrlf ${{ runner.os == 'Windows' && 'true' || 'input' }}
@@ -33,6 +33,7 @@ jobs:
           run-install: false
       - run: vp install --frozen-lockfile
       - run: vpr check-all
+      - run: vpr lint
       - run: vp test
       - run: vpr build
       - name: Install browser for UI checks

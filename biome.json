@@ -9,37 +9,21 @@
   "files": {
     "ignoreUnknown": true,
     "includes": [
-      "**",
-      "!.git",
-      "!.next",
-      "!.vite",
-      "!.codegraph",
-      "!.stitch",
-      "!.playwright-mcp",
-      "!.playwright-results",
-      "!.playwright-report",
-      "!.impeccable",
-      "!.local-media",
-      "!.local-tools",
-      "!codegraph.json",
-      "!scripts/tattoo-video/README.md",
-      "!dist",
-      "!build",
-      "!coverage",
-      "!.vitest",
-      "!next-env.d.ts",
-      "!node_modules",
-      "!!DESIGN.md",
-      "!!.agents",
-      "!.claude",
-      "!.continue",
-      "!.junie",
-      "src/components/cv",
-      "!src/components/ui",
-      "!src/lib",
-      "!src/assets/tattoo-video-manifest.json",
+      "tests/**",
+      "src/**",
+      "biome.json",
+      "vite.config.ts",
+      "playwright.config.ts",
+      "package.json",
+      "tsconfig*.json",
+      "components.json",
+      "vercel.json",
+      "scripts/tattoo-drawing/prepare.ts",
+      "!!src/assets",
       "!**/*.html",
-      "!public"
+      "!!**/*.svg",
+      "!src/components/ui",
+      "!src/lib"
     ]
   },
   "formatter": {
@@ -90,10 +74,6 @@
       },
       "a11y": {
         "useKeyWithClickEvents": "off"
-      },
-      "nursery": {
-        "noFloatingPromises": "error",
-        "noMisusedPromises": "error"
       }
     }
   },
