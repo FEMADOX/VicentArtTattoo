@@ -19,7 +19,7 @@
     "format": "biome check --write .",
     "format:check": "biome ci .",
     "preview": "vp preview",
-    "prepare": "vp config && biome format --write AGENTS.md",
+    "prepare": "vp config",
     "check-all": "vpr check && vpr tsc && vpr lint:tailwind",
     "test:watch": "vp test watch"
   },
