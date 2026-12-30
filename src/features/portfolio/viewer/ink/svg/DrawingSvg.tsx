@@ -1,45 +1,12 @@
-import type { MotionValue } from 'motion/react'
 import * as m from 'motion/react-m'
-import type { RefObject } from 'react'
-import type { TattooImage } from '@/features/portfolio/types'
-import type { InkFillPattern } from '@/features/portfolio/utils/ink-drawing'
+import type { DrawingSvgProps } from '@/features/portfolio/viewer/types'
+import DepthFilter from './DepthFilter'
 import DrawingStroke from './DrawingStroke'
-import InkDepthFilter from './InkDepthFilter'
-import InkImageLayer from './InkImageLayer'
-import InkStrokeMask from './InkStrokeMask'
-import InkTattooMachine from './InkTattooMachine'
+import ImageLayer from './ImageLayer'
+import StrokeMask from './StrokeMask'
+import TattooMachine from './TattooMachine'
 
-type InkOpacity = {
-  photo: MotionValue<number>
-  surface: MotionValue<number>
-  contours: MotionValue<number>
-}
-
-type Visibility = 'visible' | 'hidden'
-
-type InkVisibility = {
-  svg: Visibility
-  overlay: Visibility
-  depth: Visibility
-}
-
-type InkSvgRef = {
-  svg: RefObject<SVGSVGElement | null>
-  needle: RefObject<SVGGElement | null>
-}
-
-export type InkDrawingSvgProps = {
-  image: TattooImage
-  fill: InkFillPattern
-  paths: readonly string[]
-  opacity: InkOpacity
-  visibility: InkVisibility
-  refs: InkSvgRef
-  idPrefix: string
-  enhanceBlacks: boolean
-}
-
-const InkDrawingSvg = ({
+const DrawingSvg = ({
   image,
   fill,
   paths,
@@ -56,7 +23,7 @@ const InkDrawingSvg = ({
   refs: { svg: svgRef, needle: needleRef },
   idPrefix,
   enhanceBlacks
-}: InkDrawingSvgProps) => {
+}: DrawingSvgProps) => {
   const regionId = `${idPrefix}-region`
   const inkDepthId = `${idPrefix}-ink-depth`
 
@@ -81,7 +48,7 @@ const InkDrawingSvg = ({
         </clipPath>
 
         {enhanceBlacks && (
-          <InkDepthFilter
+          <DepthFilter
             id={inkDepthId}
             width={image.width}
             height={image.height}
@@ -89,7 +56,7 @@ const InkDrawingSvg = ({
         )}
 
         {passes.map(({ pass, maskId }) => (
-          <InkStrokeMask
+          <StrokeMask
             key={pass}
             id={maskId}
             regionId={regionId}
@@ -106,7 +73,7 @@ const InkDrawingSvg = ({
         style={{ opacity: surfaceOpacity, visibility: overlayVisibility }}
       >
         {passes.map(({ pass, maskId }) => (
-          <InkImageLayer
+          <ImageLayer
             key={pass}
             image={image}
             pass={pass}
@@ -123,7 +90,7 @@ const InkDrawingSvg = ({
           ))}
         </m.g>
 
-        <InkTattooMachine needleRef={needleRef} />
+        <TattooMachine needleRef={needleRef} />
       </m.g>
       {enhanceBlacks && (
         <m.g
@@ -144,4 +111,4 @@ const InkDrawingSvg = ({
   )
 }
 
-export default InkDrawingSvg
+export default DrawingSvg

@@ -1,10 +1,10 @@
 import type { RefObject } from 'react'
 
-type InkTattooMachineProps = {
+type TattooMachineProps = {
   needleRef: RefObject<SVGGElement | null>
 }
 
-const InkTattooMachine = ({ needleRef }: InkTattooMachineProps) => (
+const TattooMachine = ({ needleRef }: TattooMachineProps) => (
   <g
     ref={needleRef}
     data-ink-needle=""
@@ -54,4 +54,4 @@ const InkTattooMachine = ({ needleRef }: InkTattooMachineProps) => (
   </g>
 )
 
-export default InkTattooMachine
+export default TattooMachine

@@ -1,10 +1,10 @@
-type InkDepthFilter = {
+type DepthFilterProps = {
   id: string
   width: number
   height: number
 }
 
-const InkDepthFilter = ({ id, width, height }: InkDepthFilter) => (
+const DepthFilter = ({ id, width, height }: DepthFilterProps) => (
   <filter
     id={id}
     filterUnits="userSpaceOnUse"
@@ -26,4 +26,4 @@ const InkDepthFilter = ({ id, width, height }: InkDepthFilter) => (
   </filter>
 )
 
-export default InkDepthFilter
+export default DepthFilter

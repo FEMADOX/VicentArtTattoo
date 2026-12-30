@@ -1,16 +1,17 @@
 import * as m from 'motion/react-m'
 import type { RefObject } from 'react'
 import inlineArtworkStyles from '@/features/portfolio/styles'
-import InkDrawingSvg, { type InkDrawingSvgProps } from './svg/InkDrawingSvg'
+import type { DrawingSvgProps } from '../types'
+import DrawingSvg from './svg/DrawingSvg'
 
-export type InkDrawingSurfaceProps = InkDrawingSvgProps & {
+export type DrawingSurfaceProps = DrawingSvgProps & {
   displayed: { src: string; srcSet?: string }
   showSketch: boolean
   imageRef: RefObject<HTMLImageElement | null>
   inlineGallery?: boolean | undefined
 }
 
-const InkDrawingSurface = ({
+const DrawingSurface = ({
   image,
   displayed,
   opacity,
@@ -18,7 +19,7 @@ const InkDrawingSurface = ({
   imageRef,
   inlineGallery,
   ...svgProps
-}: InkDrawingSurfaceProps) => (
+}: DrawingSurfaceProps) => (
   <>
     <span className="absolute inset-0 z-0 bg-[#f2f2f2]" hidden={!showSketch} />
     <m.img
@@ -34,8 +35,8 @@ const InkDrawingSurface = ({
       draggable={false}
       style={{ opacity: opacity.photo }}
     />
-    <InkDrawingSvg {...svgProps} image={image} opacity={opacity} />
+    <DrawingSvg {...svgProps} image={image} opacity={opacity} />
   </>
 )
 
-export default InkDrawingSurface
+export default DrawingSurface

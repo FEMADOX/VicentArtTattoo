@@ -8,10 +8,8 @@ import type { TattooImage } from '../types'
 import type { TattooDrawingData } from '../utils/ink-drawing'
 import { parseTattooDrawing } from '../utils/ink-drawing'
 import type { TattooVideoConfig } from '../utils/video-view'
-import {
-  InlineArtworkPhoto,
-  InlineArtworkPhotoFrame
-} from './InlineArtworkFallback'
+import InlineArtworkPhoto from './InlineArtworkPhoto'
+import InlineArtworkPhotoFrame from './InlineArtworkPhotoFrame'
 import TattooVideoViewer from './TattooVideoViewer'
 
 type PreparedTattooDrawingProps = {

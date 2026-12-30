@@ -1,6 +1,6 @@
 import type { TattooImage } from '@/features/portfolio/types'
 
-type InkImageLayerProps = {
+type ImageLayerProps = {
   image: TattooImage
   pass: 'shading' | 'color'
   maskId: string
@@ -9,14 +9,14 @@ type InkImageLayerProps = {
   depthVisibility: 'visible' | 'hidden'
 }
 
-const InkImageLayer = ({
+const ImageLayer = ({
   image,
   pass,
   maskId,
   inkDepthId,
   enhanceBlacks,
   depthVisibility
-}: InkImageLayerProps) => {
+}: ImageLayerProps) => {
   const imageProps = {
     href: image.src,
     width: image.width,
@@ -43,4 +43,4 @@ const InkImageLayer = ({
   )
 }
 
-export default InkImageLayer
+export default ImageLayer

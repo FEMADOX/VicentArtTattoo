@@ -3,19 +3,19 @@ import Slider from '@/components/ui/slider'
 import inlineArtworkStyles from '@/features/portfolio/styles'
 import cn from '@/lib/utils'
 
-type InkSpeedControlProps = {
+type SpeedControlProps = {
   speed: number
   disabled: boolean
   onChange: (values: number[]) => void
   inlineGallery?: boolean | undefined
 }
 
-const InkSpeedControl = ({
+const SpeedControl = ({
   speed,
   disabled,
   onChange,
   inlineGallery
-}: InkSpeedControlProps) => {
+}: SpeedControlProps) => {
   const id = useId()
   return (
     <div
@@ -41,4 +41,4 @@ const InkSpeedControl = ({
   )
 }
 
-export default InkSpeedControl
+export default SpeedControl

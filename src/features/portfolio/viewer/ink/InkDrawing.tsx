@@ -4,12 +4,12 @@ import inlineArtworkStyles from '@/features/portfolio/styles'
 import cn from '@/lib/utils'
 import ArtworkDialog from '../../ArtworkDialog'
 import type { InkDrawingProps } from '../types'
-import InkOriginalControls from './controls/InkOriginalControls'
-import InkSpeedControl from './controls/InkSpeedControl'
-import { InkViewControls } from './controls/InkViewControls'
-import useInkDrawingController from './hooks/useInkDrawingController'
-import InkDrawingFrame from './InkDrawingFrame'
-import InkDrawingSurface from './InkDrawingSurface'
+import OriginalControls from './controls/OriginalControls'
+import SpeedControl from './controls/SpeedControl'
+import { ViewControls } from './controls/ViewControls'
+import DrawingFrame from './DrawingFrame'
+import DrawingSurface from './DrawingSurface'
+import useDrawingController from './hooks/useDrawingController'
 
 const InkDrawing = ({
   video,
@@ -23,7 +23,7 @@ const InkDrawing = ({
   inlineGallery,
   originalAction
 }: InkDrawingProps) => {
-  const ink = useInkDrawingController({
+  const ink = useDrawingController({
     video,
     image,
     paths,
@@ -44,16 +44,16 @@ const InkDrawing = ({
       data-ink-video={ink.videoSource}
       data-drawing-state={ink.drawingState}
     >
-      <InkSpeedControl
+      <SpeedControl
         speed={ink.speed}
         disabled={ink.speedDisabled}
         onChange={ink.changeSpeed}
         inlineGallery={inlineGallery}
       />
-      <InkDrawingFrame {...ink.frame} inlineGallery={inlineGallery}>
-        <InkDrawingSurface {...ink.surface} inlineGallery={inlineGallery} />
-      </InkDrawingFrame>
-      <InkViewControls
+      <DrawingFrame {...ink.frame} inlineGallery={inlineGallery}>
+        <DrawingSurface {...ink.surface} inlineGallery={inlineGallery} />
+      </DrawingFrame>
+      <ViewControls
         sequence={sequence}
         views={ink.views}
         active={ink.exploring}
@@ -90,7 +90,7 @@ const InkDrawing = ({
           <RotateCcw data-icon="inline-start" aria-hidden="true" />
           Animation
         </Button>
-        <InkOriginalControls
+        <OriginalControls
           className="hover:cursor-pointer"
           video={video}
           inDialog={inDialog}

@@ -4,6 +4,7 @@ import type { InkPlaybackStatus } from '../../../utils/ink-presentation'
 import type { InkPhase } from '../../../utils/ink-timeline'
 import { getInkPhase, INK_DURATION } from '../../../utils/ink-timeline'
 import { createInkRenderer } from '../ink-renderer'
+import useSnapshot from './useSnapshot'
 
 type InkPlaybackOptions = {
   enabled: boolean
@@ -16,14 +17,14 @@ type InkPlaybackOptions = {
 
 type InkPreparation = ReturnType<typeof createInkRenderer> | Error | null
 
-function useInkPlayback({
+const usePlayback = ({
   enabled,
   inView,
   initialComplete = false,
   strokeWidth,
   speed,
   onAnimationStart
-}: InkPlaybackOptions) {
+}: InkPlaybackOptions) => {
   const imageRef = useRef<HTMLImageElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const needleRef = useRef<SVGGElement>(null)
@@ -42,11 +43,19 @@ function useInkPlayback({
   const renderer = preparation instanceof Error ? null : preparation
   const failure = preparation instanceof Error ? preparation : null
   const ready = renderer !== null
+  const status = useSnapshot(playback)
+  const phase = useSnapshot(phaseValue)
 
   const stopAnimation = useCallback(() => {
     animationRef.current?.stop()
     animationRef.current = null
   }, [])
+
+  const markStarted = useCallback(() => {
+    if (startedRef.current) return
+    onAnimationStart?.()
+    startedRef.current = true
+  }, [onAnimationStart])
 
   useEffect(() => {
     if (animationRef.current) animationRef.current.speed = speed
@@ -55,17 +64,16 @@ function useInkPlayback({
   const finish = useCallback(() => {
     stopAnimation()
     renderer?.hideNeedle(needleRef.current)
-    if (!startedRef.current) onAnimationStart?.()
-    startedRef.current = true
+    markStarted()
     playback.set('complete')
     clock.set(INK_DURATION)
-  }, [clock, onAnimationStart, playback, renderer, stopAnimation])
+  }, [clock, markStarted, playback, renderer, stopAnimation])
 
   const play = useCallback(() => {
     if (!enabled || !renderer) return
 
-    const status = playback.get()
-    if (status === 'complete') {
+    const currentStatus = playback.get()
+    if (currentStatus === 'complete') {
       renderer.reset()
       clock.set(0)
       startedRef.current = false
@@ -74,9 +82,8 @@ function useInkPlayback({
 
     if (!inView || animationRef.current) return
 
-    if (status !== 'playing') {
-      if (!startedRef.current) onAnimationStart?.()
-      startedRef.current = true
+    if (currentStatus !== 'playing') {
+      markStarted()
       playback.set('playing')
     }
 
@@ -95,16 +102,7 @@ function useInkPlayback({
       }
     })
     animationRef.current.speed = speed
-  }, [
-    clock,
-    enabled,
-    finish,
-    inView,
-    onAnimationStart,
-    playback,
-    renderer,
-    speed
-  ])
+  }, [clock, enabled, finish, inView, markStarted, playback, renderer, speed])
 
   useEffect(() => {
     if (!enabled || failure) finish()
@@ -113,11 +111,11 @@ function useInkPlayback({
   }, [enabled, failure, finish, inView, play, playback, stopAnimation])
 
   useMotionValueEvent(clock, 'change', time => {
-    const phase = getInkPhase(time)
+    const nextPhase = getInkPhase(time)
     const previousPhase = phaseValue.get()
-    phaseValue.set(phase)
+    if (nextPhase !== previousPhase) phaseValue.set(nextPhase)
     if (playback.get() !== 'playing' || !renderer) return
-    if (phase === 'photo' && previousPhase === 'photo') return
+    if (nextPhase === 'photo' && previousPhase === 'photo') return
 
     renderer.render(time, needleRef.current)
   })
@@ -151,8 +149,8 @@ function useInkPlayback({
 
   return {
     clock,
-    playback,
-    phaseValue,
+    status,
+    phase,
     ready,
     failure,
     imageRef,
@@ -163,4 +161,4 @@ function useInkPlayback({
   }
 }
 
-export default useInkPlayback
+export default usePlayback

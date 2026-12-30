@@ -1,7 +1,7 @@
 import type { MotionValue } from 'motion/react'
 import { useCallback, useSyncExternalStore } from 'react'
 
-function useInkSnapshot<T>(value: MotionValue<T>): T {
+function useSnapshot<T>(value: MotionValue<T>): T {
   const subscribe = useCallback(
     (notify: () => void) => value.on('change', notify),
     [value]
@@ -10,4 +10,4 @@ function useInkSnapshot<T>(value: MotionValue<T>): T {
   return useSyncExternalStore(subscribe, snapshot, snapshot)
 }
 
-export default useInkSnapshot
+export default useSnapshot

@@ -1,29 +1,9 @@
-import type { ReactNode } from 'react'
 import inlineArtworkStyles from '@/features/portfolio/styles'
-import type { TattooImage } from '@/features/portfolio/types'
-import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
-import type useTattooViews from '@/features/portfolio/viewer/hooks/useTattooViews'
-import TattooVideoViewer from '../TattooVideoViewer'
-import { InkEnlargeButton } from './controls/InkViewControls'
+import TattooVideoViewer from '@/features/portfolio/viewer/TattooVideoViewer'
+import type { DrawingFrameProps } from '@/features/portfolio/viewer/types'
+import EnlargeButton from './controls/EnlargeButton'
 
-export type InkDrawingFrameProps = {
-  video: TattooVideoConfig | undefined
-  image: TattooImage
-  onFrameChange: (element: HTMLDivElement | null) => void
-  complete: boolean
-  resetKey: number
-  reducedMotion: boolean
-  children: ReactNode
-  pointerHandlers: ReturnType<typeof useTattooViews>['pointerHandlers']
-  inDialog: boolean
-  onEnlarge: () => void
-  onEnlargeButton: (element: HTMLButtonElement | null) => void
-  statusId: string
-  multiple: boolean
-  inlineGallery?: boolean | undefined
-}
-
-const InkDrawingFrame = ({
+const DrawingFrame = ({
   video,
   image,
   onFrameChange,
@@ -38,7 +18,7 @@ const InkDrawingFrame = ({
   statusId,
   multiple,
   inlineGallery
-}: InkDrawingFrameProps) => {
+}: DrawingFrameProps) => {
   if (video)
     return (
       <TattooVideoViewer
@@ -67,7 +47,7 @@ const InkDrawingFrame = ({
     >
       {children}
       {!inDialog && (
-        <InkEnlargeButton
+        <EnlargeButton
           multiple={multiple}
           buttonRef={onEnlargeButton}
           onClick={onEnlarge}
@@ -79,4 +59,4 @@ const InkDrawingFrame = ({
   )
 }
 
-export default InkDrawingFrame
+export default DrawingFrame

@@ -13,12 +13,6 @@ import type { PortfolioWork } from './data/portfolio-works'
 import InlineArtworkFallback from './viewer/InlineArtworkFallback'
 import TattooDrawReveal from './viewer/TattooDrawReveal'
 
-type ArtworkDrawingProps = {
-  artwork: PortfolioWork
-  index: number
-  onOpen: (index: number, element: HTMLButtonElement) => void
-}
-
 const useActivateOnVisible = (ref: RefObject<HTMLDivElement | null>) => {
   const visible = useInView(ref)
   const [activated, setActivated] = useState(false)
@@ -56,6 +50,12 @@ const useActivateOnVisible = (ref: RefObject<HTMLDivElement | null>) => {
   }, [activated, visible, ref])
 
   return activated
+}
+
+type ArtworkDrawingProps = {
+  artwork: PortfolioWork
+  index: number
+  onOpen: (index: number, element: HTMLButtonElement) => void
 }
 
 const ArtworkDrawing = ({ artwork, index, onOpen }: ArtworkDrawingProps) => {

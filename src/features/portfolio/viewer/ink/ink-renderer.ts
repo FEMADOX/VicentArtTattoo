@@ -57,23 +57,19 @@ export function createInkRenderer(
   if (!region || region.getTotalLength() <= 0)
     throw new Error('Tattoo region is unavailable')
 
-  const outlines = Array.from(
-    svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="outline"]')
-  )
-  const shading = Array.from(
-    svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="shading"]')
-  )
-  const color = Array.from(
-    svg.querySelectorAll<SVGPathElement>('[data-ink-stroke="color"]')
-  )
-  const paths = [...outlines, ...shading, ...color]
-  const lengths = (strokes: SVGPathElement[]) =>
-    strokes.map(path => path.getTotalLength())
-  const timings = [
-    ...createInkTimeline(lengths(outlines)),
-    ...createInkTimeline(lengths(shading), OUTLINE_END, SHADING_END),
-    ...createInkTimeline(lengths(color), SHADING_END, COLOR_END)
-  ]
+  const groups = [
+    { kind: 'outline', start: 0, end: OUTLINE_END },
+    { kind: 'shading', start: OUTLINE_END, end: SHADING_END },
+    { kind: 'color', start: SHADING_END, end: COLOR_END }
+  ].map(({ kind, start, end }) => {
+    const paths = Array.from(
+      svg.querySelectorAll<SVGPathElement>(`[data-ink-stroke="${kind}"]`)
+    )
+    const lengths = paths.map(path => path.getTotalLength())
+    return { paths, timings: createInkTimeline(lengths, start, end) }
+  })
+  const paths = groups.flatMap(group => group.paths)
+  const timings = groups.flatMap(group => group.timings)
   let cursor = 0
 
   return {

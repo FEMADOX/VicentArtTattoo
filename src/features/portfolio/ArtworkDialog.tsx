@@ -10,17 +10,18 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
+import type { TattooImage } from './types'
 
 type ArtworkDialogProps = {
   title: string
-  image: { src: string; alt: string; width: number; height: number }
+  image: TattooImage
   caption?: string
-  children?: ReactNode
   actions?: ReactNode
   open: boolean
   onClose: () => void
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void
   returnFocus: () => void
+  children?: ReactNode
 }
 
 const ArtworkDialog = ({

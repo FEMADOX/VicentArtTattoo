@@ -1,7 +1,7 @@
 import type { InkFillPattern } from '@/features/portfolio/utils/ink-drawing'
 import DrawingStroke from './DrawingStroke'
 
-type InkStrokeMaskProps = {
+type StrokeMaskProps = {
   id: string
   regionId: string
   width: number
@@ -10,14 +10,14 @@ type InkStrokeMaskProps = {
   pass: 'shading' | 'color'
 }
 
-const InkStrokeMask = ({
+const StrokeMask = ({
   id,
   regionId,
   width,
   height,
   fill,
   pass
-}: InkStrokeMaskProps) => (
+}: StrokeMaskProps) => (
   <mask
     id={id}
     maskUnits="userSpaceOnUse"
@@ -35,4 +35,4 @@ const InkStrokeMask = ({
   </mask>
 )
 
-export default InkStrokeMask
+export default StrokeMask

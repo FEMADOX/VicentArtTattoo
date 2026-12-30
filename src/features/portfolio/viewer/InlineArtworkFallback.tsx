@@ -1,48 +1,8 @@
 import type { ReactNode } from 'react'
 import cn from '@/lib/utils'
 import inlineArtworkStyles from '../styles'
-import type { TattooImage } from '../types'
-
-type InlineArtworkPhotoProps = {
-  image: TattooImage
-  lazy?: boolean | undefined
-}
-
-export const InlineArtworkPhoto = ({
-  image,
-  lazy
-}: InlineArtworkPhotoProps) => (
-  <img
-    className={inlineArtworkStyles.photo}
-    src={image.src}
-    alt={image.alt}
-    width={image.width}
-    height={image.height}
-    loading={lazy ? 'lazy' : undefined}
-    decoding="async"
-    draggable={false}
-  />
-)
-
-type InlineArtworkPhotoFrameProps = InlineArtworkPhotoProps & {
-  recorded: boolean
-}
-
-export const InlineArtworkPhotoFrame = ({
-  image,
-  lazy,
-  recorded
-}: InlineArtworkPhotoFrameProps) => (
-  <>
-    <div
-      className={`${inlineArtworkStyles.frame} bg-card`}
-      data-gallery-frame=""
-    >
-      <InlineArtworkPhoto image={image} lazy={lazy} />
-    </div>
-    {recorded && <div className={inlineArtworkStyles.recordedControls} />}
-  </>
-)
+import InlineArtworkPhotoFrame from './InlineArtworkPhotoFrame'
+import type { InlineArtworkPhotoFrameProps } from './types'
 
 type InlineArtworkFallbackProps = Omit<InlineArtworkPhotoFrameProps, 'lazy'> & {
   preparing?: boolean

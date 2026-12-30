@@ -1,4 +1,4 @@
-import { useInView, useTransform } from 'motion/react'
+import { useTransform } from 'motion/react'
 import { useCallback, useId, useRef, useState } from 'react'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import type { TattooImage } from '@/features/portfolio/types'
@@ -13,21 +13,21 @@ import {
   getViewIndexAttribute,
   isViewInteractive
 } from '@/features/portfolio/utils/ink-presentation'
-import type { TattooViewSequence } from '@/features/portfolio/utils/ink-views'
-import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
 import {
   COLOR_END,
   INK_DURATION,
   OUTLINE_END,
   SHADING_END
-} from '../../../utils/ink-timeline'
+} from '@/features/portfolio/utils/ink-timeline'
+import type { TattooViewSequence } from '@/features/portfolio/utils/ink-views'
+import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
+import type { DrawingFrameProps } from '@/features/portfolio/viewer/types'
 import useTattooViews from '../../hooks/useTattooViews'
-import type { InkDrawingFrameProps } from '../InkDrawingFrame'
-import type { InkDrawingSurfaceProps } from '../InkDrawingSurface'
-import useInkPlayback from './useInkPlayback'
-import useInkSnapshot from './useInkSnapshot'
+import type { DrawingSurfaceProps } from '../DrawingSurface'
+import useDrawingInView from './useDrawingInView'
+import usePlayback from './usePlayback'
 
-type InkDrawingControllerOptions = {
+type DrawingControllerOptions = {
   image: TattooImage
   paths: readonly string[]
   fill: InkFillPattern
@@ -38,16 +38,7 @@ type InkDrawingControllerOptions = {
   inDialog: boolean
 }
 
-function useDrawingInView(inDialog: boolean) {
-  const frameRef = useRef<HTMLDivElement>(null)
-  const inView = useInView(frameRef, { amount: inDialog ? 'some' : 0.25 })
-  const onFrameChange = useCallback((element: HTMLDivElement | null) => {
-    frameRef.current = element
-  }, [])
-  return { inView, onFrameChange }
-}
-
-function useInkDrawingController({
+const useDrawingController = ({
   image,
   paths,
   fill,
@@ -56,20 +47,25 @@ function useInkDrawingController({
   initialComplete,
   onAnimationStart,
   inDialog
-}: InkDrawingControllerOptions) {
+}: DrawingControllerOptions) => {
   const { enabled } = useSiteMotionContext()
   const [speed, setSpeed] = useState(1)
   const [originalVisible, setOriginalVisible] = useState(false)
   const [resetKey, setResetKey] = useState(0)
   const [viewerOpen, setViewerOpen] = useState(false)
   const [viewerImage, setViewerImage] = useState<TattooImage>(image)
-  const [originalElement, setOriginalElement] =
-    useState<HTMLButtonElement | null>(null)
+  const originalElementRef = useRef<HTMLButtonElement | null>(null)
+  const setOriginalElement = useCallback(
+    (element: HTMLButtonElement | null) => {
+      originalElementRef.current = element
+    },
+    []
+  )
   const { inView, onFrameChange } = useDrawingInView(inDialog)
   const {
     clock,
-    playback,
-    phaseValue,
+    status,
+    phase,
     ready,
     failure,
     imageRef,
@@ -77,7 +73,7 @@ function useInkDrawingController({
     needleRef,
     finish,
     play
-  } = useInkPlayback({
+  } = usePlayback({
     enabled,
     inView,
     initialComplete,
@@ -85,8 +81,6 @@ function useInkDrawingController({
     speed,
     onAnimationStart
   })
-  const status = useInkSnapshot(playback)
-  const phase = useInkSnapshot(phaseValue)
   const views = useTattooViews({
     sequence,
     image,
@@ -94,6 +88,11 @@ function useInkDrawingController({
     interactive: isViewInteractive(status, viewerOpen)
   })
   const resetViews = views.reset
+  function showRecordedViews() {
+    resetViews()
+    setOriginalVisible(false)
+    setResetKey(value => value + 1)
+  }
 
   const statusId = useId()
   const photoOpacity = useTransform(clock, [COLOR_END, INK_DURATION], [0, 1])
@@ -129,9 +128,7 @@ function useInkDrawingController({
   const label = getStatusLabel(status, ready, phase, showOriginalDisabled)
 
   function replay() {
-    resetViews()
-    setOriginalVisible(false)
-    setResetKey(value => value + 1)
+    showRecordedViews()
     play()
   }
 
@@ -151,19 +148,14 @@ function useInkDrawingController({
     setViewerOpen(true)
   }
 
-  function showRecordedViews() {
-    setOriginalVisible(false)
-    resetViews()
-    setResetKey(value => value + 1)
-  }
-
   const changeSpeed = (values: number[]) => setSpeed(values[0] ?? 1)
 
   const closeViewer = () => setViewerOpen(false)
 
-  const returnFocus = () => originalElement?.focus({ preventScroll: true })
+  const returnFocus = () =>
+    originalElementRef.current?.focus({ preventScroll: true })
 
-  const frame: Omit<InkDrawingFrameProps, 'children'> = {
+  const frame: Omit<DrawingFrameProps, 'children'> = {
     video,
     image,
     onFrameChange,
@@ -178,7 +170,7 @@ function useInkDrawingController({
     multiple: sequence !== undefined
   }
 
-  const surface: InkDrawingSurfaceProps = {
+  const surface: DrawingSurfaceProps = {
     image,
     displayed,
     fill,
@@ -227,7 +219,6 @@ function useInkDrawingController({
     showOriginal,
     showViewer,
     showRecordedViews,
-    originalElement,
     setOriginalElement,
     returnFocus,
     closeViewer,
@@ -235,4 +226,4 @@ function useInkDrawingController({
   }
 }
 
-export default useInkDrawingController
+export default useDrawingController

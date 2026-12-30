@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
 
-type InkOriginalControlsProps = {
+type OriginalControlsProps = {
   className?: string
   video: TattooVideoConfig | undefined
   inDialog: boolean
@@ -13,7 +13,7 @@ type InkOriginalControlsProps = {
   onOriginalButton: (element: HTMLButtonElement | null) => void
 }
 
-const InkOriginalControls = ({
+const OriginalControls = ({
   className,
   video,
   inDialog,
@@ -23,7 +23,7 @@ const InkOriginalControls = ({
   onShowOriginal,
   onShowViewer,
   onOriginalButton
-}: InkOriginalControlsProps) => {
+}: OriginalControlsProps) => {
   if (inDialog)
     return (
       <Button
@@ -71,4 +71,4 @@ const InkOriginalControls = ({
   )
 }
 
-export default InkOriginalControls
+export default OriginalControls
