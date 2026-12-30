@@ -16,26 +16,37 @@ type DragSession = {
   y: number
   width: number
   dragging: boolean
+  onBlur: () => void
 }
 
-function useAngleDrag(options: AngleDragOptions) {
+const useAngleDrag = (options: AngleDragOptions) => {
   const latest = useRef(options)
   const session = useRef<DragSession | null>(null)
+
   useLayoutEffect(() => {
     latest.current = options
   }, [options])
 
-  const release = useCallback(() => {
+  const finish = useCallback((pointerId?: number, completed = false) => {
     const current = session.current
+    if (!current || (pointerId !== undefined && current.id !== pointerId))
+      return
+
+    window.removeEventListener('blur', current.onBlur)
     session.current = null
-    if (current?.target.hasPointerCapture(current.id))
-      current.target.releasePointerCapture(current.id)
-    return current
+    try {
+      if (current.target.hasPointerCapture(current.id))
+        current.target.releasePointerCapture(current.id)
+    } catch {
+      // The browser may already have released capture during cancellation.
+    }
+
+    if (!current.dragging) return
+    if (completed) latest.current.onEnd()
+    else latest.current.onCancel()
   }, [])
 
-  const cancel = useCallback(() => {
-    if (release()?.dragging) latest.current.onCancel()
-  }, [release])
+  const cancel = useCallback(() => finish(), [finish])
 
   useEffect(() => {
     if (!options.enabled) cancel()
@@ -50,14 +61,17 @@ function useAngleDrag(options: AngleDragOptions) {
     )
       return
     cancel()
-    session.current = {
+    const nextSession: DragSession = {
       id: event.pointerId,
       target: event.currentTarget,
       x: event.clientX,
       y: event.clientY,
       width: event.currentTarget.getBoundingClientRect().width,
-      dragging: false
+      dragging: false,
+      onBlur: cancel
     }
+    session.current = nextSession
+    window.addEventListener('blur', cancel)
     latest.current.onStart()
   }
 
@@ -82,15 +96,11 @@ function useAngleDrag(options: AngleDragOptions) {
   }
 
   function onPointerUp(event: PointerEvent<HTMLElement>) {
-    if (session.current?.id !== event.pointerId) return
-    if (release()?.dragging) latest.current.onEnd()
+    finish(event.pointerId, true)
   }
 
   function onPointerCancel(event: PointerEvent<HTMLElement>) {
-    if (session.current?.id !== event.pointerId) return
-    const current = session.current
-    session.current = null
-    if (current.dragging) latest.current.onCancel()
+    finish(event.pointerId)
   }
 
   return {

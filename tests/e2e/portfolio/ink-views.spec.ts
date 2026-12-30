@@ -289,6 +289,34 @@ test('replay preserves speed and Show original returns to the reference angle', 
   await expect(speed).toHaveAttribute('aria-valuenow', '2')
 })
 
+test('completed drawing stays complete after leaving and re-entering the viewport', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const study = await openStudy(page)
+  const speed = study.getByRole('slider', { name: 'Drawing speed' })
+  await speed.focus()
+  await speed.press('End')
+  await expect(study).toHaveAttribute('data-ink-state', 'complete', {
+    timeout: 15000
+  })
+  await waitForViews(study)
+
+  const frame = study.locator('img').first().locator('..')
+  const angle = study.getByRole('slider', { name: 'Viewing angle' })
+  await page.setViewportSize({ width: 768, height: 120 })
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(frame).not.toBeInViewport({ ratio: 0.25 })
+  await expect(angle).toBeDisabled()
+
+  await page.setViewportSize({ width: 768, height: 900 })
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await expect(frame).toBeInViewport({ ratio: 0.25 })
+  await waitForViews(study)
+  expect(await study.getAttribute('data-ink-state')).toBe('complete')
+})
+
 test('initial reduced motion skips drawing but keeps manual angle controls', async ({
   page
 }) => {
@@ -426,6 +454,64 @@ test('touch drag selects angles and cancellation keeps the last completed select
   })
   await expect(study).toHaveAttribute('data-ink-views', '0')
   await session.detach()
+})
+
+test('mouse drag can start again after window blur interrupts capture', async ({
+  page
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const study = await openStudy(page)
+  await expectDrawingComplete(study)
+  await waitForViews(study)
+
+  const frame = study.locator('img').first().locator('..')
+  const bounds = await frame.boundingBox()
+  if (!bounds) throw new Error('The test image frame has no layout box.')
+  const centerY = bounds.y + bounds.height * 0.5
+  await frame.evaluate(element => {
+    element.addEventListener(
+      'pointerdown',
+      event =>
+        element.setAttribute(
+          'data-test-active-pointer-id',
+          String((event as PointerEvent).pointerId)
+        ),
+      { once: true }
+    )
+  })
+  const drag = async (from: number, to: number) => {
+    await page.mouse.move(bounds.x + bounds.width * from, centerY)
+    await page.mouse.down()
+    await page.mouse.move(bounds.x + bounds.width * to, centerY)
+    await page.mouse.up()
+  }
+
+  await page.mouse.move(bounds.x + bounds.width * 0.375, centerY)
+  await page.mouse.down()
+  await page.mouse.move(bounds.x + bounds.width * 0.875, centerY)
+  const pointerId = await frame.getAttribute('data-test-active-pointer-id')
+  if (!pointerId) throw new Error('The drag did not produce a pointer ID.')
+  await expect
+    .poll(() =>
+      frame.evaluate(
+        (element, id) => element.hasPointerCapture(Number(id)),
+        pointerId
+      )
+    )
+    .toBe(true)
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')))
+  await expect
+    .poll(() =>
+      frame.evaluate(
+        (element, id) => element.hasPointerCapture(Number(id)),
+        pointerId
+      )
+    )
+    .toBe(false)
+  await page.mouse.up()
+
+  await drag(0.875, 0.125)
+  await expect(study).toHaveAttribute('data-ink-views', '0')
 })
 
 test('a cancelled touch stays on the last photo when an evicted angle decodes late', async ({
