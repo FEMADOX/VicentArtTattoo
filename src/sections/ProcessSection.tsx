@@ -11,11 +11,9 @@ import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 
 const styles = {
-  label: 'font-label text-xs leading-relaxed text-muted-foreground',
   panel:
     'border border-border bg-card p-8 [&_:is(h2,h3)]:mb-4 [&_:is(h2,h3)]:text-2xl max-[1000px]:p-6',
-  checklist:
-    'mt-6 grid list-none gap-4 p-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:text-lg [&_svg]:mt-1 [&_svg]:text-muted-foreground'
+  label: 'font-label text-xs leading-relaxed text-muted-foreground'
 }
 
 const ProcessSection = () => {
@@ -89,7 +87,7 @@ export const PreparationSection = () => {
             <p className={siteStyles.copy}>
               Include these details in your first message.
             </p>
-            <ul className={styles.checklist}>
+            <ul className="mt-6 grid list-none gap-4 p-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:text-lg [&_svg]:mt-1 [&_svg]:text-muted-foreground">
               {bookingChecklist.map(item => (
                 <li key={item}>
                   <ArrowDownLeft aria-hidden="true" size={18} />

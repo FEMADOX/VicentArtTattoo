@@ -4,13 +4,6 @@ import ArtworkGallery from '@/features/portfolio/ArtworkGallery'
 import { portfolioWorks } from '@/features/portfolio/data/portfolio-works'
 import siteStyles from '@/styles/site'
 
-const styles = {
-  portfolio: 'border-y border-border bg-surface',
-  heading:
-    'mb-12 flex items-end justify-between gap-8 max-[700px]:mb-8 max-[700px]:flex-col max-[700px]:items-start max-[700px]:gap-4',
-  introduction: 'mt-4'
-}
-
 const PortfolioSection = () => {
   const { reveal } = useSiteMotionContext()
 
@@ -18,15 +11,15 @@ const PortfolioSection = () => {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className={`${siteStyles.section} ${styles.portfolio}`}
+      className={`${siteStyles.section} border-y border-border bg-surface`}
     >
       <div className={siteStyles.container}>
-        <div className={styles.heading}>
+        <div className="mb-12 flex items-end justify-between gap-8 max-[700px]:mb-8 max-[700px]:flex-col max-[700px]:items-start max-[700px]:gap-4">
           <m.header {...reveal()}>
             <h2 className={siteStyles.heading} id="portfolio-heading">
               Portfolio
             </h2>
-            <p className={`${siteStyles.copy} ${styles.introduction}`}>
+            <p className={`${siteStyles.copy} mt-4`}>
               Explore recorded views in Life movement, then discover the
               photographs in Still tattoos. Each tattoo draws as it enters view.
             </p>

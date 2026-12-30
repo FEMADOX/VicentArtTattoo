@@ -11,14 +11,6 @@ import useInkDrawingController from './hooks/useInkDrawingController'
 import InkDrawingFrame from './InkDrawingFrame'
 import InkDrawingSurface from './InkDrawingSurface'
 
-const styles = {
-  study: 'group/ink min-w-0',
-  status:
-    'flex min-h-12 items-center justify-between gap-4 text-xs/[inherit] text-body [&>span]:whitespace-nowrap [&>span]:text-muted-foreground px-4',
-  controls:
-    'flex flex-wrap gap-3 [&>button]:flex-1 [@media(width<=390px)]:flex-col px-3 pb-4'
-}
-
 const InkDrawing = ({
   video,
   image,
@@ -44,7 +36,7 @@ const InkDrawing = ({
 
   return (
     <div
-      className={styles.study}
+      className="group/ink min-w-0"
       data-ink-study=""
       data-ink-state={ink.status}
       data-ink-phase={ink.phase}
@@ -68,7 +60,11 @@ const InkDrawing = ({
         viewerOpen={ink.viewerOpen}
       />
       <div
-        className={inlineGallery ? inlineArtworkStyles.status : styles.status}
+        className={
+          inlineGallery
+            ? inlineArtworkStyles.status
+            : 'flex min-h-12 items-center justify-between gap-4 text-xs/[inherit] text-body [&>span]:whitespace-nowrap [&>span]:text-muted-foreground px-4'
+        }
       >
         <p id={ink.statusId} role="status">
           {ink.label}
@@ -82,7 +78,7 @@ const InkDrawing = ({
                 inlineArtworkStyles.actions,
                 originalAction && inlineArtworkStyles.actionsWithOriginal
               )
-            : styles.controls
+            : 'flex flex-wrap gap-3 [&>button]:flex-1 [@media(width<=390px)]:flex-col px-3 pb-4'
         }
       >
         <Button

@@ -9,15 +9,6 @@ import { artistImage, biography, philosophy } from '@/content/site'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 
-const styles = {
-  aboutInner:
-    'grid grid-cols-[0.8fr_1fr] items-center gap-16 max-[900px]:gap-8 max-[700px]:grid-cols-1',
-  artistPortrait:
-    'm-0 min-w-0 max-w-120 [&_img]:h-auto [&_img]:w-full [&_img]:grayscale [&_figcaption]:mt-4 [&_figcaption]:flex [&_figcaption]:justify-between [&_figcaption]:gap-4 [&_figcaption]:font-label [&_figcaption]:text-xs [&_figcaption]:text-muted-foreground max-[700px]:max-w-none',
-  aboutHeading: 'mb-8',
-  philosophy: 'mt-8 border border-border bg-surface px-6'
-}
-
 const AboutSection = () => {
   const { reveal } = useSiteMotionContext()
 
@@ -27,8 +18,13 @@ const AboutSection = () => {
       aria-labelledby="about-heading"
       className={siteStyles.section}
     >
-      <div className={`${siteStyles.container} ${styles.aboutInner}`}>
-        <m.figure {...reveal()} className={styles.artistPortrait}>
+      <div
+        className={`${siteStyles.container} grid grid-cols-[0.8fr_1fr] items-center gap-16 max-[900px]:gap-8 max-[700px]:grid-cols-1`}
+      >
+        <m.figure
+          {...reveal()}
+          className="m-0 min-w-0 max-w-120 [&_img]:h-auto [&_img]:w-full [&_img]:grayscale [&_figcaption]:mt-4 [&_figcaption]:flex [&_figcaption]:justify-between [&_figcaption]:gap-4 [&_figcaption]:font-label [&_figcaption]:text-xs [&_figcaption]:text-muted-foreground max-[700px]:max-w-none"
+        >
           <img
             src={artistImage}
             alt="Vicent concentrating on a tattoo at work"
@@ -43,7 +39,7 @@ const AboutSection = () => {
           </figcaption>
         </m.figure>
         <div>
-          <m.header {...reveal()} className={styles.aboutHeading}>
+          <m.header {...reveal()} className="mb-8">
             <h2 className={siteStyles.heading} id="about-heading">
               About Vicent
             </h2>
@@ -54,7 +50,10 @@ const AboutSection = () => {
           <m.div {...reveal(0.08)}>
             <p className={siteStyles.copy}>{biography}</p>
           </m.div>
-          <Accordion type="multiple" className={styles.philosophy}>
+          <Accordion
+            type="multiple"
+            className="mt-8 border border-border bg-surface px-6"
+          >
             <AccordionItem value="philosophy">
               <AccordionTrigger>My philosophy</AccordionTrigger>
               <AccordionContent>

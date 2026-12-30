@@ -13,12 +13,7 @@ import useAngleDrag from './hooks/useAngleDrag'
 import useTattooVideoPlayback from './hooks/useTattooVideoPlayback'
 
 const styles = {
-  frame: 'relative overflow-hidden bg-black',
-  layer: 'pointer-events-none absolute inset-0 size-full object-contain',
-  controls: 'flex flex-col gap-3 border-t border-border px-4 py-3',
-  angle: 'grid items-center gap-2 font-label text-xs sm:grid-cols-1 sm:gap-4',
-  footer: 'flex flex-wrap items-center justify-between gap-3',
-  hint: 'max-w-96 text-sm text-muted-foreground'
+  layer: 'pointer-events-none absolute inset-0 size-full object-contain'
 }
 
 function getVideoHint(
@@ -112,7 +107,10 @@ const TattooVideoViewer = ({
     <div>
       <div
         ref={frameRef}
-        className={cn(styles.frame, inlineGallery && inlineArtworkStyles.frame)}
+        className={cn(
+          'relative overflow-hidden bg-black',
+          inlineGallery && inlineArtworkStyles.frame
+        )}
         style={{
           aspectRatio: inlineGallery
             ? undefined
@@ -164,10 +162,12 @@ const TattooVideoViewer = ({
       </div>
       <div
         className={
-          inlineGallery ? inlineArtworkStyles.recordedControls : styles.controls
+          inlineGallery
+            ? inlineArtworkStyles.recordedControls
+            : 'flex flex-col gap-3 border-t border-border px-4 py-3'
         }
       >
-        <div className={styles.angle}>
+        <div className="grid items-center gap-2 font-label text-xs sm:grid-cols-1 sm:gap-4">
           <div className="flex justify-between items-center gap-3">
             <span id={angleId}>Viewing angle</span>
             <Button
@@ -201,11 +201,14 @@ const TattooVideoViewer = ({
           className={
             inlineGallery
               ? 'grid content-start justify-items-start gap-2'
-              : styles.footer
+              : 'flex flex-wrap items-center justify-between gap-3'
           }
         >
           <p
-            className={cn(styles.hint, inlineGallery && 'self-start')}
+            className={cn(
+              'max-w-96 text-sm text-muted-foreground',
+              inlineGallery && 'self-start'
+            )}
             role="status"
           >
             {getVideoHint(state, interactive, complete)}
