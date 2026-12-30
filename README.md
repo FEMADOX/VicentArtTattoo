@@ -47,7 +47,7 @@ Prefix shell commands with `rtk`. Use `rtk vpr <name>` to run scripts from `pack
 
 Vitest discovers `*.test.ts`, `*.test.tsx`, `*.spec.ts` and `*.spec.tsx` files under `tests/unit/` and `tests/integration/`. Playwright recursively discovers browser tests under `tests/e2e/`, and its task builds the app first. TypeScript checks both `src/` and `tests/`.
 
-Sections in `src/sections/` and the portfolio feature in `src/features/portfolio/` use Tailwind v4 utilities and reusable class constants, without dedicated stylesheets or CSS Modules except for the hero portrait motion stylesheet, `src/sections/ArtistMotion.module.css`. `src/global.css` contains the Tailwind entry point, local fonts and shared dark theme. `DESIGN.md` and [the component system](docs/component-system.md) document the shadcn/Radix standard; DaisyUI has been removed. `lint:tailwind:fix` canonicalizes utility classes; conflicts without an automatic fix are reviewed manually. Editor settings include the `styles`, `portfolioStyles` and `siteStyles` constants in class extraction.
+Sections in `src/sections/` and the portfolio feature in `src/features/portfolio/` use Tailwind v4 utilities and reusable class constants, without dedicated stylesheets or CSS Modules except for the hero portrait motion stylesheet, `src/sections/ArtistMotion.module.css`. `src/global.css` contains the Tailwind entry point, local fonts and shared dark theme. `DESIGN.md` and [the component system](docs/component-system.md) document the shadcn/Radix standard; DaisyUI has been removed. `lint:tailwind:fix` canonicalizes utility classes; conflicts without an automatic fix are reviewed manually. Editor settings include the flat `styles`, `inlineArtworkStyles` and `siteStyles` constants in class extraction.
 
 ## Formatting
 
@@ -117,7 +117,7 @@ src/features/portfolio/    Gallery, artwork viewer, data and interaction state
     hooks/                 Drawing controller, playback, drag and image/video state
   types.ts                 Shared tattoo image contract
   utils/                   Drawing, timeline and recorded-view calculations
-  styles.ts                Shared gallery and artwork-dialog class constants
+  styles.ts                Flat inlineArtworkStyles class map for gallery and drawing controls
 src/components/ui/         Shared shadcn/Radix primitives and carousel
 src/content/site.ts        Shared artist and contact content
 src/contexts/              Shared motion context and consumer hook
@@ -146,17 +146,19 @@ A source module with exactly one exported symbol uses `export default`; its cons
 For example, [portfolio styles](src/features/portfolio/styles.ts) exports one class map:
 
 ```typescript
-const portfolioStyles = {
-  // Shared gallery and artwork-dialog classes.
+const inlineArtworkStyles = {
+  frame: 'relative aspect-3/4 w-full overflow-hidden border-y border-border',
+  photo: 'absolute inset-0 size-full object-contain',
+  // ... other flat class entries
 }
 
-export default portfolioStyles
+export default inlineArtworkStyles
 ```
 
 Its consumers import it directly:
 
 ```typescript
-import portfolioStyles from './styles'
+import inlineArtworkStyles from '@/features/portfolio/styles'
 ```
 
 ## Component system

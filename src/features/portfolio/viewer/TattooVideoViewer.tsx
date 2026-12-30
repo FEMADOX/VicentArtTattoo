@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import Slider from '@/components/ui/slider'
 import cn from '@/lib/utils'
-import { inlineArtworkStyles } from '../styles'
+import inlineArtworkStyles from '../styles'
 import type { TattooImage } from '../types'
 import {
   getPointerVideoPosition,

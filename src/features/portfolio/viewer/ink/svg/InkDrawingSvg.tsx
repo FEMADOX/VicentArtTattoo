@@ -9,11 +9,6 @@ import InkImageLayer from './InkImageLayer'
 import InkStrokeMask from './InkStrokeMask'
 import InkTattooMachine from './InkTattooMachine'
 
-const styles = {
-  sketch: 'pointer-events-none absolute inset-0 z-3 size-full',
-  inkDepth: 'group-data-[ink-state=complete]/ink:opacity-100!'
-}
-
 type InkOpacity = {
   photo: MotionValue<number>
   surface: MotionValue<number>
@@ -73,7 +68,7 @@ const InkDrawingSvg = ({
   return (
     <m.svg
       ref={svgRef}
-      className={styles.sketch}
+      className="pointer-events-none absolute inset-0 z-3 size-full"
       viewBox={`0 0 ${image.width} ${image.height}`}
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
@@ -133,7 +128,7 @@ const InkDrawingSvg = ({
       {enhanceBlacks && (
         <m.g
           data-ink-depth=""
-          className={styles.inkDepth}
+          className="group-data-[ink-state=complete]/ink:opacity-100!"
           style={{ opacity: photoOpacity, visibility: depthVisibility }}
         >
           <image

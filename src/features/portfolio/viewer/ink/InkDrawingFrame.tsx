@@ -1,15 +1,10 @@
 import type { ReactNode } from 'react'
-import { inlineArtworkStyles } from '@/features/portfolio/styles'
+import inlineArtworkStyles from '@/features/portfolio/styles'
 import type { TattooImage } from '@/features/portfolio/types'
 import type { TattooVideoConfig } from '@/features/portfolio/utils/video-view'
 import type useTattooViews from '@/features/portfolio/viewer/hooks/useTattooViews'
 import TattooVideoViewer from '../TattooVideoViewer'
 import { InkEnlargeButton } from './controls/InkViewControls'
-
-const styles = {
-  frame:
-    'relative isolate block w-full overflow-hidden border border-border bg-[#f2f2f2] p-0 text-left text-[#171717]'
-}
 
 export type InkDrawingFrameProps = {
   video: TattooVideoConfig | undefined
@@ -64,7 +59,7 @@ const InkDrawingFrame = ({
       className={
         inlineGallery
           ? `${inlineArtworkStyles.frame} isolate bg-card`
-          : styles.frame
+          : 'relative isolate block w-full overflow-hidden border border-border bg-[#f2f2f2] p-0 text-left text-[#171717]'
       }
       {...pointerHandlers}
       style={{ touchAction: 'pan-y pinch-zoom' }}

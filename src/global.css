@@ -10,6 +10,7 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant short-landscape (@media (width >= 480px) and (height <= 500px));
 
 :root {
   color-scheme: dark;

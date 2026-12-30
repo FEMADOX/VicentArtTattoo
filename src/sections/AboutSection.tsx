@@ -47,7 +47,7 @@ const AboutSection = () => {
             <h2 className={siteStyles.heading} id="about-heading">
               About Vicent
             </h2>
-            <p className={siteStyles.profession}>
+            <p className="mt-3 font-body text-lg text-body">
               Tattoo artist · New Port Richey
             </p>
           </m.header>

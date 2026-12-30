@@ -1,6 +1,6 @@
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { inlineArtworkStyles } from '@/features/portfolio/styles'
+import inlineArtworkStyles from '@/features/portfolio/styles'
 import cn from '@/lib/utils'
 import ArtworkDialog from '../../ArtworkDialog'
 import type { InkDrawingProps } from '../types'

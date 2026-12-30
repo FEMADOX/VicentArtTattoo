@@ -10,7 +10,6 @@ import siteStyles from '@/styles/site'
 import ArtworkDialog from './ArtworkDialog'
 import artworks from './data/artworks'
 import type { PortfolioWork } from './data/portfolio-works'
-import portfolioStyles from './styles'
 import InlineArtworkFallback from './viewer/InlineArtworkFallback'
 import TattooDrawReveal from './viewer/TattooDrawReveal'
 
@@ -111,7 +110,7 @@ const ArtworkCard = ({ artwork, index, reveal, onOpen }: ArtworkCardProps) => (
     data-gallery-work={artwork.id}
     className="min-w-0 @container border border-input/40 bg-card"
   >
-    <h4 className={cn(siteStyles.cardTitle, 'px-4 pt-4 pb-3')}>
+    <h4 className="px-4 pt-4 pb-3 font-display text-xl font-normal tracking-wide">
       {artwork.title ?? `Piece ${String(artwork.id).padStart(2, '0')}`}
     </h4>
     <ArtworkDrawing artwork={artwork} index={index} onOpen={onOpen} />
@@ -162,7 +161,7 @@ const ArtworkDialogControls = ({
         Play drawing
       </Button>
     ) : null}
-    <div className={portfolioStyles.lightboxControls}>
+    <div className="grid min-h-11 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2">
       <Button
         variant="outline"
         size="sm"

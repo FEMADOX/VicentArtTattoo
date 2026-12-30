@@ -1,11 +1,7 @@
 import { useId } from 'react'
 import Slider from '@/components/ui/slider'
-import { inlineArtworkStyles } from '@/features/portfolio/styles'
+import inlineArtworkStyles from '@/features/portfolio/styles'
 import cn from '@/lib/utils'
-
-const styles = {
-  root: 'flex flex-wrap items-center gap-3 px-4 font-label text-xs text-body [&>span]:whitespace-nowrap [&>span:last-child]:min-w-[4ch] [&>span:last-child]:text-right [&>span:last-child]:tabular-nums'
-}
 
 type InkSpeedControlProps = {
   speed: number
@@ -24,7 +20,7 @@ const InkSpeedControl = ({
   return (
     <div
       className={cn(
-        styles.root,
+        'flex flex-wrap items-center gap-3 px-4 font-label text-xs text-body [&>span]:whitespace-nowrap [&>span:last-child]:min-w-[4ch] [&>span:last-child]:text-right [&>span:last-child]:tabular-nums',
         inlineGallery ? inlineArtworkStyles.speed : 'mb-4'
       )}
     >

@@ -10,7 +10,6 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
-import portfolioStyles from './styles'
 
 type ArtworkDialogProps = {
   title: string
@@ -44,7 +43,7 @@ const ArtworkDialog = ({
       }}
     >
       <DialogContent
-        className={portfolioStyles.lightbox}
+        className="h-[min(92dvh,960px)] max-w-4xl grid-rows-[auto_minmax(0,1fr)_auto] gap-4 p-4 sm:p-6 short-landscape:grid-cols-[minmax(0,1fr)_minmax(16rem,0.65fr)] short-landscape:grid-rows-[auto_minmax(0,1fr)] short-landscape:gap-3 short-landscape:p-4"
         showCloseButton={false}
         onKeyDown={onKeyDown}
         onCloseAutoFocus={event => {
@@ -52,7 +51,7 @@ const ArtworkDialog = ({
           returnFocus()
         }}
       >
-        <div className={portfolioStyles.lightboxHeader}>
+        <div className="grid min-h-20 grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:min-h-11 short-landscape:col-span-full short-landscape:min-h-11">
           <DialogTitle>{title}</DialogTitle>
           <DialogClose asChild>
             <Button variant="ghost" size="icon" aria-label="Close dialog">
@@ -64,11 +63,11 @@ const ArtworkDialog = ({
           Explore this tattoo work. Press Escape or use Close dialog to return
           to the page.
         </DialogDescription>
-        <div className={portfolioStyles.lightboxFrame}>
+        <div className="relative min-h-0 min-w-0 overflow-y-auto bg-background">
           {children ?? (
             <motion.img
               key={image.src}
-              className={portfolioStyles.lightboxImage}
+              className="absolute inset-0 size-full object-contain"
               src={image.src}
               alt={image.alt}
               width={image.width}
@@ -79,8 +78,11 @@ const ArtworkDialog = ({
             />
           )}
         </div>
-        <div className={portfolioStyles.lightboxFooter}>
-          <p className={portfolioStyles.lightboxCaption} aria-live="polite">
+        <div className="grid gap-3 short-landscape:self-end">
+          <p
+            className="min-h-16 text-center font-label text-xs/5 text-muted-foreground"
+            aria-live="polite"
+          >
             {caption}
           </p>
           {actions ?? (

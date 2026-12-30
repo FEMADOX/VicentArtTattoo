@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import cn from '@/lib/utils'
-import { inlineArtworkStyles } from '../styles'
+import inlineArtworkStyles from '../styles'
 import type { TattooImage } from '../types'
 
 type InlineArtworkPhotoProps = {

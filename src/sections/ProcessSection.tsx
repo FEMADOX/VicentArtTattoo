@@ -10,6 +10,14 @@ import { bookingChecklist } from '@/content/site'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import siteStyles from '@/styles/site'
 
+const styles = {
+  label: 'font-label text-xs leading-relaxed text-muted-foreground',
+  panel:
+    'border border-border bg-card p-8 [&_:is(h2,h3)]:mb-4 [&_:is(h2,h3)]:text-2xl max-[1000px]:p-6',
+  checklist:
+    'mt-6 grid list-none gap-4 p-0 [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:text-lg [&_svg]:mt-1 [&_svg]:text-muted-foreground'
+}
+
 const ProcessSection = () => {
   const { reveal } = useSiteMotionContext()
 
@@ -26,24 +34,24 @@ const ProcessSection = () => {
           </h2>
         </motion.header>
         <ol className="grid list-none grid-cols-3 gap-8 p-0 [@media(width<=720px)]:grid-cols-1 [@media(width<=720px)]:gap-6">
-          <motion.li {...reveal()} className={siteStyles.panel}>
-            <span className={`${siteStyles.label} mb-4 block`}>01</span>
+          <motion.li {...reveal()} className={styles.panel}>
+            <span className={`${styles.label} mb-4 block`}>01</span>
             <h3 className={siteStyles.subheading}>Share your idea</h3>
             <p className="text-base leading-relaxed text-body">
               Send a description of your tattoo, desired size and placement,
               dates that work for you, and budget.
             </p>
           </motion.li>
-          <motion.li {...reveal(0.09)} className={siteStyles.panel}>
-            <span className={`${siteStyles.label} mb-4 block`}>02</span>
+          <motion.li {...reveal(0.09)} className={styles.panel}>
+            <span className={`${styles.label} mb-4 block`}>02</span>
             <h3 className={siteStyles.subheading}>Confirm your appointment</h3>
             <p className="text-base leading-relaxed text-body">
               A deposit is required and is included in your total price. Your
               appointment is confirmed once the deposit is received.
             </p>
           </motion.li>
-          <motion.li {...reveal(0.18)} className={siteStyles.panel}>
-            <span className={`${siteStyles.label} mb-4 block`}>03</span>
+          <motion.li {...reveal(0.18)} className={styles.panel}>
+            <span className={`${styles.label} mb-4 block`}>03</span>
             <h3 className={siteStyles.subheading}>See your design</h3>
             <p className="text-base leading-relaxed text-body">
               Each piece is designed before you arrive and shown to you on your
@@ -76,12 +84,12 @@ export const PreparationSection = () => {
           </p>
         </motion.header>
         <div className="grid grid-cols-2 items-start gap-12 [@media(width<=720px)]:grid-cols-1 [@media(width<=720px)]:gap-8">
-          <motion.div {...reveal()} className={siteStyles.panel}>
+          <motion.div {...reveal()} className={styles.panel}>
             <h3 className={siteStyles.subheading}>Before you get in touch</h3>
             <p className={siteStyles.copy}>
               Include these details in your first message.
             </p>
-            <ul className={siteStyles.checklist}>
+            <ul className={styles.checklist}>
               {bookingChecklist.map(item => (
                 <li key={item}>
                   <ArrowDownLeft aria-hidden="true" size={18} />
