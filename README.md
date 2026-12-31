@@ -86,7 +86,7 @@ Skills and tool artifacts are excluded. The app's UI components, utilities and i
 
 ## Agent guides
 
-AGENTS.md centralizes the working instructions, validation commands and CodeGraph workflow. The 12 shared skills are kept as read-only references in `.agents/skills/`, with their sources and hashes recorded in `skills-lock.json`.
+AGENTS.md centralizes the working instructions, validation commands and CodeGraph workflow. The 14 shared skills are kept as read-only references in `.agents/skills/`, with their sources and hashes recorded in `skills-lock.json`.
 
 Links in `.claude/skills/` point to the same references. GitHub Copilot and the JetBrains assistant use regular Markdown instruction files that refer to `AGENTS.md`, which also works in Windows clones without link support. New Windows clones need Git and system support to preserve symbolic links; the canonical references remain in `AGENTS.md` and `.agents/skills/`.
 
