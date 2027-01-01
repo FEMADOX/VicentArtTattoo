@@ -1,3 +1,4 @@
+import { useInView } from 'motion/react'
 import { type ReactNode, useEffect, useId, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import Slider from '@/components/ui/slider'
@@ -11,6 +12,7 @@ import {
 } from '../utils/video-view'
 import useAngleDrag from './hooks/useAngleDrag'
 import useTattooVideoPlayback from './hooks/useTattooVideoPlayback'
+import VideoDragHint from './VideoDragHint'
 
 const styles = {
   layer: 'pointer-events-none absolute inset-0 size-full object-contain'
@@ -39,6 +41,7 @@ type TattooVideoViewerProps = {
   reducedMotion: boolean
   children: ReactNode
   inlineGallery?: boolean | undefined
+  hideControls?: boolean | undefined
 }
 
 const TattooVideoViewer = ({
@@ -49,15 +52,18 @@ const TattooVideoViewer = ({
   resetKey,
   reducedMotion,
   children,
-  inlineGallery
+  inlineGallery,
+  hideControls
 }: TattooVideoViewerProps) => {
   const angleId = useId()
+  const viewerRef = useRef<HTMLDivElement>(null)
   const startPosition = useRef(0)
   const lastResetKey = useRef(resetKey)
   const {
     videoRef,
     overlayRef,
     frameRef,
+    frameElementRef,
     positionRef,
     position,
     time,
@@ -76,6 +82,8 @@ const TattooVideoViewer = ({
     complete,
     reducedMotion
   })
+  const frameInView = useInView(frameElementRef, { amount: 0.5 })
+  const canShowDragHint = interactive && !hideControls
   const { pointerHandlers, cancel } = useAngleDrag({
     enabled: interactive,
     onStart: () => {
@@ -104,11 +112,12 @@ const TattooVideoViewer = ({
   }
 
   return (
-    <div>
+    <div ref={viewerRef}>
       <div
         ref={frameRef}
         className={cn(
           'relative overflow-hidden bg-black',
+          canShowDragHint && 'cursor-grab active:cursor-grabbing',
           inlineGallery && inlineArtworkStyles.frame
         )}
         style={{
@@ -159,13 +168,17 @@ const TattooVideoViewer = ({
                 : 'none'
           }}
         />
+        {canShowDragHint && frameInView && (
+          <VideoDragHint viewerRef={viewerRef} ready={transition === 'idle'} />
+        )}
       </div>
       <div
-        className={
+        className={cn(
           inlineGallery
             ? inlineArtworkStyles.recordedControls
-            : 'flex flex-col gap-3 border-t border-border px-4 py-3'
-        }
+            : 'flex flex-col gap-3 border-t border-border px-4 py-3',
+          hideControls && 'invisible'
+        )}
       >
         <div className="grid items-center gap-2 font-label text-xs sm:grid-cols-1 sm:gap-4">
           <div className="flex justify-between items-center gap-3">

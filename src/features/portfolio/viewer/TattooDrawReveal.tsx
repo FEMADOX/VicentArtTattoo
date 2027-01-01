@@ -38,8 +38,10 @@ const TattooDrawReveal = (props: TattooDrawRevealProps) => {
     return (
       <PreparedTattooDrawing
         {...props}
-        renderDrawing={(drawing: TattooDrawingData) => (
-          <Suspense fallback={fallback}>
+        renderDrawing={(drawing: TattooDrawingData, playback) => (
+          <Suspense
+            fallback={props.inlineGallery ? playback.fallback : fallback}
+          >
             <InkDrawing
               key={JSON.stringify([
                 props.image,
@@ -54,6 +56,10 @@ const TattooDrawReveal = (props: TattooDrawRevealProps) => {
               sequence={props.sequence}
               video={props.video}
               initialComplete={playOnMount && props.initialComplete}
+              initialSpeed={playback.speed}
+              onControlsReady={
+                props.inlineGallery ? playback.focusControls : undefined
+              }
               onAnimationStart={props.onAnimationStart}
               inDialog={props.inDialog}
               inlineGallery={props.inlineGallery}

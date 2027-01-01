@@ -34,6 +34,7 @@ type DrawingControllerOptions = {
   sequence: TattooViewSequence | undefined
   video: TattooVideoConfig | undefined
   initialComplete: boolean | undefined
+  initialSpeed: number | undefined
   onAnimationStart: (() => void) | undefined
   inDialog: boolean
 }
@@ -45,11 +46,12 @@ const useDrawingController = ({
   sequence,
   video,
   initialComplete,
+  initialSpeed = 1,
   onAnimationStart,
   inDialog
 }: DrawingControllerOptions) => {
   const { enabled } = useSiteMotionContext()
-  const [speed, setSpeed] = useState(1)
+  const [speed, setSpeed] = useState(initialSpeed)
   const [originalVisible, setOriginalVisible] = useState(false)
   const [resetKey, setResetKey] = useState(0)
   const [viewerOpen, setViewerOpen] = useState(false)

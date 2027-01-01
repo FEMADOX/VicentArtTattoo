@@ -21,7 +21,8 @@ const PortfolioSection = () => {
             </h2>
             <p className={`${siteStyles.copy} mt-4`}>
               Explore recorded views in Life movement, then discover the
-              photographs in Still tattoos. Each tattoo draws as it enters view.
+              photographs in Still tattoos. Choose Play drawing to see how a
+              piece takes shape.
             </p>
           </m.header>
         </div>

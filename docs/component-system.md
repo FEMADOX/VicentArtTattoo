@@ -31,10 +31,11 @@ Use EB Garamond regular for the hero wordmark and every heading; the hero keeps 
 
 The public portfolio separates four recorded-view works in Life movement from
 eight photographs in Still tattoos. Desktop uses two and three columns
-respectively; both sections stack on mobile. Drawing data loads near the
-viewport, and each drawing starts once its artwork enters view. Reduced motion
-preserves the finished photograph. Recorded views retain deliberate drag and
-keyboard angle controls.
+respectively; both sections stack on mobile. Cards show finished tattoos by
+default. **Play drawing** below each card loads and starts that work's drawing;
+loading failures leave the photograph and a **Retry drawing** action. Reduced
+motion preserves the finished photograph. Recorded views retain deliberate drag
+and keyboard angle controls.
 
 Each work has a View original button. The shared Dialog browses all twelve
 works and returns focus to the button that opened it. Photographs preserve

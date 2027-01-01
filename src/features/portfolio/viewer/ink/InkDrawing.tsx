@@ -1,8 +1,8 @@
 import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import inlineArtworkStyles from '@/features/portfolio/styles'
-import cn from '@/lib/utils'
 import ArtworkDialog from '../../ArtworkDialog'
+import { revealGalleryFrame } from '../reveal-gallery-frame'
 import type { InkDrawingProps } from '../types'
 import OriginalControls from './controls/OriginalControls'
 import SpeedControl from './controls/SpeedControl'
@@ -18,6 +18,8 @@ const InkDrawing = ({
   fill,
   sequence,
   initialComplete,
+  initialSpeed,
+  onControlsReady,
   onAnimationStart,
   inDialog = false,
   inlineGallery,
@@ -30,9 +32,13 @@ const InkDrawing = ({
     fill,
     sequence,
     initialComplete,
+    initialSpeed,
     onAnimationStart,
     inDialog
   })
+  const singleDrawingAction = inlineGallery && !video
+  const canSkip = inlineGallery && ink.status !== 'complete'
+  const showStill = inlineGallery && video && ink.originalVisible
 
   return (
     <div
@@ -50,7 +56,11 @@ const InkDrawing = ({
         onChange={ink.changeSpeed}
         inlineGallery={inlineGallery}
       />
-      <DrawingFrame {...ink.frame} inlineGallery={inlineGallery}>
+      <DrawingFrame
+        {...ink.frame}
+        hideVideoControls={Boolean(showStill)}
+        inlineGallery={inlineGallery}
+      >
         <DrawingSurface {...ink.surface} inlineGallery={inlineGallery} />
       </DrawingFrame>
       <ViewControls
@@ -71,38 +81,66 @@ const InkDrawing = ({
         </p>
         <span>{ink.duration}</span>
       </div>
-      <div
+      <fieldset
+        ref={onControlsReady}
+        tabIndex={onControlsReady ? -1 : undefined}
+        aria-label="Drawing controls"
         className={
           inlineGallery
-            ? cn(
-                inlineArtworkStyles.actions,
-                originalAction && inlineArtworkStyles.actionsWithOriginal
-              )
+            ? inlineArtworkStyles.actions
             : 'flex flex-wrap gap-3 [&>button]:flex-1 [@media(width<=390px)]:flex-col px-3 pb-4'
         }
       >
+        {inlineGallery && video && (
+          <Button
+            className="hover:cursor-pointer"
+            variant="outline"
+            onClick={showStill ? ink.showRecordedViews : ink.showOriginal}
+          >
+            {showStill ? 'Explore recorded views' : 'Show still photo'}
+          </Button>
+        )}
         <Button
-          className="hover:cursor-pointer"
+          className={
+            singleDrawingAction
+              ? 'col-span-full hover:cursor-pointer'
+              : 'hover:cursor-pointer'
+          }
           variant="outline"
-          onClick={ink.replay}
-          disabled={!ink.canReplay}
+          onClick={
+            canSkip
+              ? ink.finish
+              : event => {
+                  if (inlineGallery) revealGalleryFrame(event.currentTarget)
+                  ink.replay()
+                }
+          }
+          disabled={!canSkip && !ink.canReplay}
         >
-          <RotateCcw data-icon="inline-start" aria-hidden="true" />
-          Animation
+          {!canSkip && (
+            <RotateCcw data-icon="inline-start" aria-hidden="true" />
+          )}
+          {canSkip
+            ? 'Skip drawing'
+            : inlineGallery
+              ? 'Replay drawing'
+              : 'Animation'}
         </Button>
-        <OriginalControls
-          className="hover:cursor-pointer"
-          video={video}
-          inDialog={inDialog}
-          status={ink.status}
-          showOriginalDisabled={ink.showOriginalDisabled}
-          onFinish={ink.finish}
-          onShowOriginal={ink.showOriginal}
-          onShowViewer={ink.showViewer}
-          onOriginalButton={ink.setOriginalElement}
-        />
+        {!inlineGallery && (
+          <OriginalControls
+            className="hover:cursor-pointer"
+            video={video}
+            inDialog={inDialog}
+            status={ink.status}
+            showOriginalDisabled={ink.showOriginalDisabled}
+            onFinish={ink.finish}
+            onShowOriginal={ink.showOriginal}
+            onShowViewer={ink.showViewer}
+            onOriginalButton={ink.setOriginalElement}
+          />
+        )}
         {originalAction}
-      </div>
+      </fieldset>
       {!inDialog && (
         <ArtworkDialog
           title="Original photograph"

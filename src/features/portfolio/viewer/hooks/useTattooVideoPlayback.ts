@@ -166,6 +166,7 @@ const useTattooVideoPlayback = ({
     videoRef,
     overlayRef,
     frameRef: setFrameRef,
+    frameElementRef: frameRef,
     positionRef,
     position,
     time,

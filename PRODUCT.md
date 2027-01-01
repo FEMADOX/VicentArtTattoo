@@ -20,14 +20,14 @@ The public portfolio pairs finished tattoo photography with recorded views of se
 
 ## Operating Context
 
-Visitors use the portfolio in a browser on desktop or mobile. The interactive recorded-view works appear first, followed by the full photo collection. Available tattoo drawings begin when a work enters view, while visitors can still choose when to explore its recorded views.
+Visitors use the portfolio in a browser on desktop or mobile. The interactive recorded-view works appear first, followed by the full photo collection. Each card starts with the finished tattoo. Visitors can choose to play its drawing or explore its recorded views where available.
 
 ## Capabilities and Constraints
 
 - The public collection has twelve works: the eight existing photographic works plus Ghostface, Portrait, Flowers, and Color sleeve.
-- Four works include recorded views. All twelve works draw once when they enter view and can show the original photograph.
+- Four works include recorded views. All twelve works show the finished tattoo first and fetch drawing data only when the visitor selects **Play drawing**.
 - All works use the shared viewer with previous, next, and close controls. The original photograph remains available if optional media fails.
-- Only the opened work's video is loaded. A drawing failure does not block its recorded views; a video failure preserves the photo and retry action.
+- Recorded previews load as their cards come into view and stay paused for manual angle selection. A drawing failure does not block recorded views; a video failure preserves the photo and retry action.
 - Optional drawing animation is integrated into the public artwork viewer. The removed `/designs/ink-study` path, with or without a trailing slash, renders the noindex not-found page.
 - The site has no backend, appointment booking service, payment flow, account system, or required environment variable. Do not invent availability, prices, credentials, reviews, guarantees, booking confirmations, or new contact channels.
 
@@ -44,7 +44,7 @@ The project contains eight existing tattoo photographs, four recorded-view video
 ## Product Principles
 
 - Show the completed tattoo before any optional motion.
-- Start each drawing reveal once when it enters view; keep recorded-view exploration deliberate and optional.
+- Start a drawing only when requested; keep recorded-view exploration deliberate and optional.
 - Preserve the original photograph when optional media fails.
 - Keep the existing contact journey and make no unsupported service claims.
 - Keep keyboard, touch, and reduced-motion access usable.

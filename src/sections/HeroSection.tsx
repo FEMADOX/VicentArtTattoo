@@ -144,7 +144,7 @@ const HeroSection = () => {
             <Button
               asChild
               variant="link"
-              className='w-full text-foreground hover:text-foreground no-underline underline-offset-0 relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 after:content-[""] hover:after:w-[60%] md:hover:after:w-[70%] lg:hover:after:w-[60%]'
+              className="w-full text-foreground hover:text-foreground"
             >
               <m.a href="#portfolio">Explore the portfolio</m.a>
             </Button>

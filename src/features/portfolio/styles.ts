@@ -9,9 +9,7 @@ const inlineArtworkStyles = {
     'flex min-h-12 items-center justify-between gap-4 px-4 py-1 text-sm/5 text-body [&>span]:whitespace-nowrap [&>span]:text-muted-foreground',
   // Allow the real controls to grow at large text sizes, but reserve both rows on phones.
   actions:
-    'grid min-h-15 grid-cols-2 content-start gap-3 px-4 pb-4 [@media(width<=390px)]:min-h-29 [@media(width<=390px)]:grid-cols-1 [&>button]:h-auto [&>button]:min-w-0 [&>button]:px-3 [&>button]:py-1 [&>button]:whitespace-normal [&>button:only-child]:col-span-full',
-  actionsWithOriginal:
-    'grid-rows-[minmax(2.75rem,auto)_auto] [@media(width<=390px)]:grid-rows-[minmax(2.75rem,auto)_minmax(2.75rem,auto)_auto]'
+    'grid min-h-15 grid-cols-2 content-start gap-3 px-4 pb-4 [@media(width<=390px)]:min-h-29 [@media(width<=390px)]:grid-cols-1 [&>button]:h-auto [&>button]:min-w-0 [&>button]:px-3 [&>button]:py-1 [&>button]:whitespace-normal [&>button:only-child]:col-span-full'
 }
 
 export default inlineArtworkStyles
