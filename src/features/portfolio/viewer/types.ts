@@ -13,6 +13,8 @@ export type InkDrawingProps = {
   sequence?: TattooViewSequence | undefined
   video?: TattooVideoConfig | undefined
   initialComplete?: boolean | undefined
+  initialSpeed?: number | undefined
+  onControlsReady?: ((controls: HTMLFieldSetElement | null) => void) | undefined
   onAnimationStart?: (() => void) | undefined
   inDialog?: boolean | undefined
   inlineGallery?: boolean | undefined
@@ -59,6 +61,7 @@ export type DrawingSvgProps = {
 
 export type DrawingFrameProps = {
   video: TattooVideoConfig | undefined
+  hideVideoControls?: boolean | undefined
   image: TattooImage
   onFrameChange: (element: HTMLDivElement | null) => void
   complete: boolean

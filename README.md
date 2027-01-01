@@ -98,7 +98,7 @@ The local HTML, PNG, review and temporary files stay in `.stitch/designs/stitch-
 
 ## Selected design
 
-The public site at `/` has a responsive gallery, booking process, contact options and Motion animations. Its portfolio contains the eight existing photographs and four recorded-view projects, with optional drawing animation integrated into the artwork viewer. The removed `/designs/ink-study` URL renders the noindex not-found page.
+The public site at `/` has a responsive gallery, booking process, contact options and Motion animations. Its portfolio contains eight photographs and four recorded-view projects. Each card shows the finished tattoo first and offers a **Play drawing** button. The removed `/designs/ink-study` URL renders the noindex not-found page.
 
 See [routes, interactions and validation](docs/design-previews.md). Run `rtk vp dev` to view the site locally.
 

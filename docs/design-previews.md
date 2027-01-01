@@ -22,7 +22,7 @@ Local route compatibility replaces the URL through the History API and preserves
 - `src/App.tsx` mounts the public site and imports `global.css`, which provides Tailwind, fonts and theme tokens.
 - `src/app/` composes the public navigation, page and footer and handles compatibility routes.
 - `src/sections/` contains the public page sections; `src/features/portfolio/` owns artwork interactions, data and viewer state. Shared artist/contact content, motion behavior and site-wide classes live in `src/content/`, `src/motion/` and `src/styles/`.
-- `src/components/ui/` contains the shared shadcn/Radix controls and Embla carousel. Only an opened recording loads its video. Drawing data loads as a work enters view; Play drawing and Retry drawing remain available when needed.
+- `src/components/ui/` contains the shared shadcn/Radix controls and Embla carousel. Recorded previews load as their cards come into view and stay paused for manual angle selection. Selecting **Play drawing** loads drawing data for that work; a failed load offers **Retry drawing**.
 - Motion provides staggered entrances, image reveals, scroll effects, cursor and press responses, reading progress and dialog transitions. Reduced-motion preference is respected on load and when changed while the page is open.
 - The image viewer preserves full images, manual button and arrow-key navigation, Escape to close, and focus restoration. During its exit animation, the modal remains active until the native dialog closes.
 - The mobile menu uses a native dialog, and booking questions use `details/summary`. The skip-to-content link and visible focus are retained.
@@ -45,7 +45,7 @@ Chrome checked 28 combinations: A, the study, B and C's four retained pages at 3
 
 ## Public drawing and recorded views
 
-The public gallery includes Ghostface, Portrait, Flowers and Color sleeve as separate recorded-view projects alongside the eight existing photographs. Each opens in the shared artwork dialog on its finished photo. The selected video loads on demand; visitors can choose Play drawing for any of those four projects, Gorilla or Owl. Drawing data loads only after that action. Speed and Skip drawing appear during playback, and recorded projects return to the frontal view when drawing finishes. A drawing-data failure leaves the video available with a retry action. The original photo stays in the same dialog.
+The public gallery includes Ghostface, Portrait, Flowers and Color sleeve as separate recorded-view projects alongside the eight existing photographs. The cards and shared artwork dialog show finished tattoos first. Visitors can choose **Play drawing** for any of the twelve projects. Drawing data loads only after that action. Speed and Skip drawing are available during playback, and recorded projects return to the frontal view when drawing finishes. A drawing-data failure leaves the photograph and any recorded views available with a retry action. The original photo stays in the same dialog.
 
 Drawing and recorded-view controls are integrated into the public portfolio's artwork viewer. `/designs/ink-study` is removed and renders the noindex not-found page. Viewer behavior and footage limitations are documented in [tattoo-videos.md](tattoo-videos.md).
 

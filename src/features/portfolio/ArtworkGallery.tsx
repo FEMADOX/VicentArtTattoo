@@ -1,8 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { useInView } from 'motion/react'
 import * as motion from 'motion/react-m'
-import type { KeyboardEvent, RefObject } from 'react'
-import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import cn from '@/lib/utils'
@@ -10,47 +9,7 @@ import siteStyles from '@/styles/site'
 import ArtworkDialog from './ArtworkDialog'
 import artworks from './data/artworks'
 import type { PortfolioWork } from './data/portfolio-works'
-import InlineArtworkFallback from './viewer/InlineArtworkFallback'
 import TattooDrawReveal from './viewer/TattooDrawReveal'
-
-const useActivateOnVisible = (ref: RefObject<HTMLDivElement | null>) => {
-  const visible = useInView(ref)
-  const [activated, setActivated] = useState(false)
-
-  useEffect(() => {
-    if (!visible || activated) return
-
-    let timer: number | undefined
-    const element = ref.current
-    const cancelActivation = () => {
-      if (timer === undefined) return
-      window.clearTimeout(timer)
-      timer = undefined
-    }
-    const activateWhenSettled = () => {
-      cancelActivation()
-      if (element?.contains(document.activeElement)) return
-      timer = window.setTimeout(() => {
-        timer = undefined
-        if (!element?.contains(document.activeElement)) setActivated(true)
-      }, 0)
-    }
-    const resumeAfterFocusOut = () => queueMicrotask(activateWhenSettled)
-
-    activateWhenSettled()
-    window.addEventListener('scroll', activateWhenSettled, { passive: true })
-    element?.addEventListener('focusin', cancelActivation)
-    element?.addEventListener('focusout', resumeAfterFocusOut)
-    return () => {
-      cancelActivation()
-      window.removeEventListener('scroll', activateWhenSettled)
-      element?.removeEventListener('focusin', cancelActivation)
-      element?.removeEventListener('focusout', resumeAfterFocusOut)
-    }
-  }, [activated, visible, ref])
-
-  return activated
-}
 
 type ArtworkDrawingProps = {
   artwork: PortfolioWork
@@ -59,13 +18,10 @@ type ArtworkDrawingProps = {
 }
 
 const ArtworkDrawing = ({ artwork, index, onOpen }: ArtworkDrawingProps) => {
-  const frame = useRef<HTMLDivElement | null>(null)
-  const activated = useActivateOnVisible(frame)
-
   const originalAction = (
     <Button
       variant="outline"
-      className="col-span-full row-start-2 [@media(width<=390px)]:row-start-3 hover:cursor-pointer"
+      className="col-span-full hover:cursor-pointer"
       data-gallery-original=""
       aria-haspopup="dialog"
       aria-label={`View original: ${artwork.alt}`}
@@ -76,24 +32,15 @@ const ArtworkDrawing = ({ artwork, index, onOpen }: ArtworkDrawingProps) => {
   )
 
   return (
-    <div ref={frame} className="min-w-0">
-      {activated ? (
-        <TattooDrawReveal
-          image={artwork}
-          video={artwork.video}
-          drawingUrl={artwork.drawingUrl}
-          inDialog
-          inlineGallery
-          originalAction={originalAction}
-        />
-      ) : (
-        <InlineArtworkFallback
-          image={artwork}
-          recorded={Boolean(artwork.video)}
-          originalAction={originalAction}
-        />
-      )}
-    </div>
+    <TattooDrawReveal
+      image={artwork}
+      video={artwork.video}
+      drawingUrl={artwork.drawingUrl}
+      playOnMount={false}
+      inDialog
+      inlineGallery
+      originalAction={originalAction}
+    />
   )
 }
 

@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import cn from '@/lib/utils'
 import inlineArtworkStyles from '../styles'
 import InlineArtworkPhotoFrame from './InlineArtworkPhotoFrame'
 import type { InlineArtworkPhotoFrameProps } from './types'
@@ -28,14 +27,7 @@ const InlineArtworkFallback = ({
     <div className={inlineArtworkStyles.status}>
       {preparing && <p role="status">Preparing drawing</p>}
     </div>
-    <div
-      className={cn(
-        inlineArtworkStyles.actions,
-        originalAction && inlineArtworkStyles.actionsWithOriginal
-      )}
-    >
-      {originalAction}
-    </div>
+    <div className={inlineArtworkStyles.actions}>{originalAction}</div>
   </div>
 )
 

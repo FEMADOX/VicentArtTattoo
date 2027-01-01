@@ -1,7 +1,14 @@
-import { type ReactElement, type ReactNode, useEffect, useState } from 'react'
+import { Play } from 'lucide-react'
+import {
+  type ReactElement,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react'
 import { Button } from '@/components/ui/button'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
-import cn from '@/lib/utils'
 import ArtworkDialog from '../ArtworkDialog'
 import inlineArtworkStyles from '../styles'
 import type { TattooImage } from '../types'
@@ -10,6 +17,8 @@ import { parseTattooDrawing } from '../utils/ink-drawing'
 import type { TattooVideoConfig } from '../utils/video-view'
 import InlineArtworkPhoto from './InlineArtworkPhoto'
 import InlineArtworkPhotoFrame from './InlineArtworkPhotoFrame'
+import SpeedControl from './ink/controls/SpeedControl'
+import { revealGalleryFrame } from './reveal-gallery-frame'
 import TattooVideoViewer from './TattooVideoViewer'
 
 type PreparedTattooDrawingProps = {
@@ -22,7 +31,14 @@ type PreparedTattooDrawingProps = {
   inDialog?: boolean | undefined
   inlineGallery?: boolean | undefined
   originalAction?: ReactNode
-  renderDrawing: (drawing: TattooDrawingData) => ReactElement
+  renderDrawing: (
+    drawing: TattooDrawingData,
+    options: {
+      speed: number
+      focusControls: (controls: HTMLFieldSetElement | null) => void
+      fallback: ReactElement
+    }
+  ) => ReactElement
 }
 
 function usePreparedDrawing(drawingUrl: string, playOnMount: boolean) {
@@ -72,7 +88,7 @@ const PreparedDrawingPhoto = ({
   inlineGallery
 }: PreparedDrawingPhotoProps) => {
   const photograph = inlineGallery ? (
-    <InlineArtworkPhoto image={image} />
+    <InlineArtworkPhoto image={image} lazy />
   ) : (
     <img
       className="block h-auto w-full border border-border bg-card object-contain"
@@ -97,7 +113,7 @@ const PreparedDrawingPhoto = ({
       </TattooVideoViewer>
     )
   return inlineGallery ? (
-    <InlineArtworkPhotoFrame image={image} recorded={Boolean(video)} />
+    <InlineArtworkPhotoFrame image={image} recorded={Boolean(video)} lazy />
   ) : (
     <div className="relative">{photograph}</div>
   )
@@ -135,6 +151,7 @@ type PreparedDrawingPhotoToggleProps = {
   inDialog: boolean
   video?: TattooVideoConfig | undefined
   originalVisible: boolean
+  inlineGallery?: boolean | undefined
   onChange: (visible: boolean) => void
 }
 
@@ -142,12 +159,17 @@ const PreparedDrawingPhotoToggle = ({
   inDialog,
   video,
   originalVisible,
+  inlineGallery,
   onChange
 }: PreparedDrawingPhotoToggleProps) => {
   if (!inDialog || !video) return null
   return (
     <Button variant="outline" onClick={() => onChange(!originalVisible)}>
-      {originalVisible ? 'Explore recorded views' : 'Original photo'}
+      {originalVisible
+        ? 'Explore recorded views'
+        : inlineGallery
+          ? 'Show still photo'
+          : 'Original photo'}
     </Button>
   )
 }
@@ -156,6 +178,9 @@ type PreparedDrawingRetryProps = {
   failed: boolean
   requested: boolean
   enabled: boolean
+  inlineGallery?: boolean | undefined
+  fillRow: boolean
+  buttonRef: (button: HTMLButtonElement | null) => void
   onRetry: () => void
 }
 
@@ -163,11 +188,30 @@ const PreparedDrawingRetry = ({
   failed,
   requested,
   enabled,
+  inlineGallery,
+  fillRow,
+  buttonRef,
   onRetry
 }: PreparedDrawingRetryProps) => {
-  if (requested && !failed) return null
+  const pending = requested && !failed
+  if (pending && !inlineGallery) return null
   return (
-    <Button variant="outline" onClick={onRetry} disabled={!enabled}>
+    <Button
+      ref={buttonRef}
+      variant="outline"
+      className={fillRow ? 'col-span-full' : undefined}
+      aria-disabled={pending || undefined}
+      onClick={
+        pending
+          ? undefined
+          : event => {
+              if (inlineGallery) revealGalleryFrame(event.currentTarget)
+              onRetry()
+            }
+      }
+      disabled={!enabled && !pending}
+    >
+      {inlineGallery && <Play data-icon="inline-start" aria-hidden="true" />}
       {failed ? 'Retry drawing' : 'Play drawing'}
     </Button>
   )
@@ -217,6 +261,9 @@ type PreparedDrawingViewProps = {
   requested: boolean
   complete: boolean
   enabled: boolean
+  speed: number
+  onSpeedChange: (values: number[]) => void
+  onPlayButton: (button: HTMLButtonElement | null) => void
   onRetry: () => void
   inlineGallery?: boolean | undefined
   originalAction?: ReactNode
@@ -230,6 +277,9 @@ const PreparedDrawingView = ({
   requested,
   complete,
   enabled,
+  speed,
+  onSpeedChange,
+  onPlayButton,
   onRetry,
   inlineGallery,
   originalAction
@@ -244,12 +294,16 @@ const PreparedDrawingView = ({
         inDialog={inDialog}
         video={video}
         originalVisible={originalVisible}
+        inlineGallery={inlineGallery}
         onChange={setOriginalVisible}
       />
       <PreparedDrawingRetry
         failed={failed}
         requested={requested}
         enabled={enabled}
+        inlineGallery={inlineGallery}
+        fillRow={Boolean(inlineGallery && !video)}
+        buttonRef={onPlayButton}
         onRetry={onRetry}
       />
     </>
@@ -262,7 +316,14 @@ const PreparedDrawingView = ({
         failed ? 'unavailable' : requested ? 'preparing' : 'idle'
       }
     >
-      {inlineGallery && <div className={inlineArtworkStyles.speed} />}
+      {inlineGallery && (
+        <SpeedControl
+          speed={speed}
+          disabled={!enabled}
+          onChange={onSpeedChange}
+          inlineGallery
+        />
+      )}
       <PreparedDrawingPhoto
         image={image}
         video={video}
@@ -277,12 +338,7 @@ const PreparedDrawingView = ({
         inlineGallery={inlineGallery}
       />
       {inlineGallery ? (
-        <div
-          className={cn(
-            inlineArtworkStyles.actions,
-            originalAction && inlineArtworkStyles.actionsWithOriginal
-          )}
-        >
+        <div className={inlineArtworkStyles.actions}>
           {actions}
           {originalAction}
         </div>
@@ -319,10 +375,21 @@ const PreparedTattooDrawing = ({
     requestDrawing: retryDrawing
   } = usePreparedDrawing(drawingUrl, playOnMount)
   const { enabled } = useSiteMotionContext()
-
-  if (drawing) return renderDrawing(drawing)
-
-  return (
+  const [speed, setSpeed] = useState(1)
+  const playButton = useRef<HTMLButtonElement | null>(null)
+  const returnFocus = useRef(false)
+  const onPlayButton = useCallback((button: HTMLButtonElement | null) => {
+    if (!button && playButton.current === document.activeElement)
+      returnFocus.current = true
+    playButton.current = button
+  }, [])
+  const focusControls = useCallback((controls: HTMLFieldSetElement | null) => {
+    if (!controls || !returnFocus.current) return
+    returnFocus.current = false
+    if (document.activeElement === document.body)
+      controls.focus({ preventScroll: true })
+  }, [])
+  const preview = (
     <PreparedDrawingView
       image={image}
       video={video}
@@ -331,11 +398,19 @@ const PreparedTattooDrawing = ({
       originalAction={originalAction}
       failed={failed}
       requested={requested}
-      complete={!playOnMount || failed || !enabled}
+      complete={
+        (!playOnMount && (!inlineGallery || !requested)) || failed || !enabled
+      }
       enabled={enabled}
+      speed={speed}
+      onSpeedChange={values => setSpeed(values[0] ?? 1)}
+      onPlayButton={onPlayButton}
       onRetry={retryDrawing}
     />
   )
+  return drawing
+    ? renderDrawing(drawing, { speed, focusControls, fallback: preview })
+    : preview
 }
 
 export default PreparedTattooDrawing

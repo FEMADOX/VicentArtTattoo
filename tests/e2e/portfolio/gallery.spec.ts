@@ -157,28 +157,66 @@ test('portfolio separates movement studies from still tattoos in responsive grid
   }
 })
 
-test('every work card mounts its inline tattoo drawing when it enters view', async ({
+test('all twelve finished tattoos stay visible without requesting drawing data', async ({
   page
 }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const drawingRequests: string[] = []
+  await page.route('**/*-drawing.json', async route => {
+    drawingRequests.push(new URL(route.request().url()).pathname)
+    await route.continue()
+  })
   const portfolio = await visitPortfolio(page)
 
   for (const id of [9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8]) {
     const card = portfolio.locator(`[data-gallery-work="${id}"]`)
     await card.scrollIntoViewIfNeeded()
-    await expect(card.locator('[data-ink-study]')).toBeAttached()
+    await expect(
+      card.locator('[data-ink-study][data-drawing-state="idle"]')
+    ).toHaveCount(1)
+    await expect(card.locator('[data-ink-state]')).toHaveCount(0)
+    await expect(card.locator('[data-gallery-frame] img')).toBeVisible()
+    const play = card.getByRole('button', {
+      name: 'Play drawing',
+      exact: true
+    })
+    await expect(play).toBeVisible()
+    await expect(play).toBeEnabled()
   }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const id of [1, 9, 12]) {
+    const play = portfolio
+      .locator(`[data-gallery-work="${id}"]`)
+      .getByRole('button', { name: 'Play drawing', exact: true })
+    await expect(play).toBeDisabled()
+  }
+  expect(drawingRequests).toEqual([])
 })
 
-test('a still tattoo starts drawing while its photo is in the viewport', async ({
+test('Play drawing loads and starts only the selected still tattoo', async ({
   page
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const portfolio = await visitPortfolio(page)
   const card = portfolio.locator('[data-gallery-work="1"]')
+  const neighbor = portfolio.locator('[data-gallery-work="2"]')
+  const drawingRequests: string[] = []
+  await page.route('**/*-drawing.json', async route => {
+    drawingRequests.push(new URL(route.request().url()).pathname)
+    await route.continue()
+  })
 
   await card.scrollIntoViewIfNeeded()
+  await expect(
+    card.locator('[data-ink-study][data-drawing-state="idle"]')
+  ).toHaveCount(1)
+  await expect(
+    neighbor.locator('[data-ink-study][data-drawing-state="idle"]')
+  ).toHaveCount(1)
+  await expect(portfolio.locator('[data-ink-state]')).toHaveCount(0)
+  expect(drawingRequests).toEqual([])
+  await card.getByRole('button', { name: 'Play drawing', exact: true }).click()
   const drawing = card.locator('[data-ink-study]')
   const frame = drawing.locator('svg[aria-hidden="true"][focusable="false"]')
   const needle = frame.locator('[data-ink-needle]')
@@ -190,6 +228,165 @@ test('a still tattoo starts drawing while its photo is in the viewport', async (
       { timeout: 10000 }
     )
     .toBeGreaterThan(0)
+  await expect(neighbor.locator('[data-ink-state]')).toHaveCount(0)
+  expect(drawingRequests).toEqual(['/drawings/tattoos/portfolio1-drawing.json'])
+})
+
+test('recorded movement hints after desktop hover, leaves cleanly, and stays draggable', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const card = page.locator('#portfolio [data-gallery-work="9"]')
+  await card.scrollIntoViewIfNeeded()
+  const frame = card.locator('[data-ink-video-frame]')
+  await expect(frame).toHaveAttribute('data-video-state', 'ready', {
+    timeout: 15_000
+  })
+  const hint = frame.locator('[data-drag-hint]')
+  const bounds = await frame.boundingBox()
+  if (!bounds) throw new Error('Recorded tattoo frame is not laid out')
+  const dragX = bounds.x + bounds.width / 2
+  const dragY = bounds.y + bounds.height / 2
+  await page.mouse.move(0, 0)
+  await expect(hint).toHaveAttribute('data-visible', 'false')
+  await page.mouse.move(dragX, dragY)
+  await expect(hint).toHaveAttribute('data-visible', 'true', { timeout: 2_000 })
+  await expect(hint).toContainText(/drag left or right/i)
+  const openHand = hint.locator('[data-drag-hint-open]')
+  const grippingHand = hint.locator('[data-drag-hint-grip]')
+  await expect(openHand).toHaveCSS('opacity', '1')
+  await expect(grippingHand).toHaveCSS('opacity', '1', { timeout: 1_000 })
+  const handIsCentered = () =>
+    hint.locator('[data-drag-hint-hand]').evaluate(element => {
+      const parent = element.parentElement
+      if (!parent) return false
+      const hand = element.getBoundingClientRect()
+      const row = parent.getBoundingClientRect()
+      const open = element.querySelector('[data-drag-hint-open]')
+      return (
+        open &&
+        Number(getComputedStyle(open).opacity) > 0.95 &&
+        Math.abs(hand.left + hand.width / 2 - (row.left + row.width / 2)) < 1
+      )
+    })
+  await expect.poll(handIsCentered, { timeout: 2_500 }).toBe(true)
+  await page.mouse.move(0, 0)
+  await expect(hint).toHaveAttribute('data-visible', 'false')
+  await page.mouse.move(dragX, dragY)
+  await expect(hint).toHaveAttribute('data-visible', 'true', { timeout: 2_000 })
+  await expect(grippingHand).toHaveCSS('opacity', '1', { timeout: 1_000 })
+  await expect.poll(handIsCentered, { timeout: 2_500 }).toBe(true)
+  await page.waitForTimeout(1_000)
+  await expect(hint).toHaveAttribute('data-visible', 'true')
+  await expect
+    .poll(
+      async () =>
+        Number(
+          await grippingHand.evaluate(
+            element => getComputedStyle(element).opacity
+          )
+        ),
+      { intervals: [16, 32, 50], timeout: 1_500 }
+    )
+    .toBeGreaterThan(0.95)
+  await expect.poll(handIsCentered, { timeout: 2_500 }).toBe(true)
+
+  const before = Number(await frame.getAttribute('data-video-position'))
+  await page.mouse.down()
+  await page.mouse.move(bounds.x + bounds.width * 0.72, dragY, { steps: 4 })
+  await page.mouse.up()
+  await expect(hint).toHaveAttribute('data-visible', 'false')
+  await expect
+    .poll(async () => Number(await frame.getAttribute('data-video-position')))
+    .not.toBe(before)
+})
+
+test('touch users get an idle hint, and reduced motion keeps it static', async ({
+  browser,
+  page: basePage
+}) => {
+  await basePage.goto('/')
+  const context = await browser.newContext({
+    baseURL: new URL(basePage.url()).origin,
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 }
+  })
+  try {
+    const page = await context.newPage()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    const card = page.locator('#portfolio [data-gallery-work="9"]')
+    await card.scrollIntoViewIfNeeded()
+    const frame = card.locator('[data-ink-video-frame]')
+    await expect(frame).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 15_000
+    })
+    const hint = frame.locator('[data-drag-hint]')
+    await expect(hint).toHaveAttribute('data-visible', 'true', {
+      timeout: 5_000
+    })
+    await expect(hint.locator('[data-drag-hint-open]')).toHaveCSS(
+      'opacity',
+      '1'
+    )
+    await expect(hint.locator('[data-drag-hint-grip]')).toHaveCSS(
+      'opacity',
+      '0'
+    )
+    await page.waitForTimeout(700)
+    await expect(hint.locator('[data-drag-hint-open]')).toHaveCSS(
+      'opacity',
+      '1'
+    )
+    await expect(hint.locator('[data-drag-hint-grip]')).toHaveCSS(
+      'opacity',
+      '0'
+    )
+    const bounds = await frame.boundingBox()
+    if (!bounds) throw new Error('Recorded tattoo frame is not laid out')
+    await page.touchscreen.tap(
+      bounds.x + bounds.width / 2,
+      bounds.y + bounds.height / 2
+    )
+    await expect(hint).toHaveAttribute('data-visible', 'false', {
+      timeout: 500
+    })
+  } finally {
+    await context.close()
+  }
+})
+
+test('drag hint stays hidden for still photos and drawing mode', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const portfolio = page.locator('#portfolio')
+  const still = portfolio.locator('[data-gallery-work="1"]')
+  await still.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(3_300)
+  await expect(
+    still.locator('[data-drag-hint][data-visible="true"]')
+  ).toHaveCount(0)
+
+  const movement = portfolio.locator('[data-gallery-work="9"]')
+  await movement.scrollIntoViewIfNeeded()
+  await expect(movement.locator('[data-ink-video-frame]')).toHaveAttribute(
+    'data-video-state',
+    'ready',
+    { timeout: 15_000 }
+  )
+  await movement
+    .getByRole('button', { name: 'Play drawing', exact: true })
+    .click()
+  await page.waitForTimeout(3_300)
+  await expect(
+    movement.locator('[data-drag-hint][data-visible="true"]')
+  ).toHaveCount(0)
 })
 
 test('an offscreen drawing freezes its stroke and resumes continuously at the chosen speed', async ({
@@ -201,6 +398,7 @@ test('an offscreen drawing freezes its stroke and resumes continuously at the ch
 
   const card = page.locator('#portfolio [data-gallery-work="1"]')
   await card.scrollIntoViewIfNeeded()
+  await card.getByRole('button', { name: 'Play drawing', exact: true }).click()
   const drawing = card.locator('[data-ink-study]')
   await expect(drawing).toHaveAttribute('data-ink-state', 'playing', {
     timeout: 15_000
@@ -276,36 +474,32 @@ test('an offscreen drawing freezes its stroke and resumes continuously at the ch
     .toBe(true)
 })
 
-test('a focused fallback original button defers drawing activation until blur', async ({
+test('focusing and blurring gallery controls never starts a drawing', async ({
   page
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   let drawingRequests = 0
-  await page.route(
-    '**/drawings/tattoos/portfolio4-drawing.json',
-    async route => {
-      drawingRequests += 1
-      await route.continue()
-    }
-  )
+  await page.route('**/*-drawing.json', async route => {
+    drawingRequests += 1
+    await route.continue()
+  })
   await page.goto('/')
 
   const card = page.locator('#portfolio [data-gallery-work="4"]')
-  const original = card.getByRole('button', { name: /^View original:/ })
-  await card.evaluate(element => {
-    element.scrollIntoView({ block: 'center', behavior: 'instant' })
-    element
-      .querySelector<HTMLButtonElement>('button[aria-label^="View original:"]')
-      ?.focus()
-  })
-  await expect(original).toBeFocused()
+  const play = card.getByRole('button', { name: 'Play drawing', exact: true })
+  await card.scrollIntoViewIfNeeded()
+  await play.focus()
+  await expect(play).toBeFocused()
   await page.waitForTimeout(250)
   expect(drawingRequests).toBe(0)
-  await original.evaluate(element => element.blur())
-  await expect
-    .poll(() => drawingRequests, { timeout: 15_000 })
-    .toBeGreaterThan(0)
+  await play.evaluate(element => element.blur())
+  await page.waitForTimeout(250)
+  expect(drawingRequests).toBe(0)
+  await expect(
+    card.locator('[data-ink-study][data-drawing-state="idle"]')
+  ).toHaveCount(1)
+  await expect(card.locator('[data-ink-state]')).toHaveCount(0)
 })
 
 test('completed strokes stay visible, future strokes stay hidden, and replay resets them', async ({
@@ -317,6 +511,7 @@ test('completed strokes stay visible, future strokes stay hidden, and replay res
 
   const card = page.locator('#portfolio [data-gallery-work="1"]')
   await card.scrollIntoViewIfNeeded()
+  await card.getByRole('button', { name: 'Play drawing', exact: true }).click()
   const drawing = card.locator('[data-ink-study]')
   await expect(drawing).toHaveAttribute('data-ink-state', 'playing', {
     timeout: 15_000
@@ -346,7 +541,7 @@ test('completed strokes stay visible, future strokes stay hidden, and replay res
 
   await drawing.getByRole('button', { name: 'Skip drawing' }).click()
   await expect(drawing).toHaveAttribute('data-ink-state', 'complete')
-  await drawing.getByRole('button', { name: 'Animation' }).click()
+  await drawing.getByRole('button', { name: 'Replay drawing' }).click()
   await expect(drawing).toHaveAttribute('data-ink-state', 'playing')
   await expect(first).toHaveCSS('opacity', '1')
   await expect(completedBeforeSkip).toHaveCSS('opacity', '0')
@@ -390,6 +585,7 @@ test('still-card geometry stays fixed through a held drawing failure and retry',
   try {
     await page.goto('/')
     await waitForFonts(page)
+    const portfolio = page.locator('#portfolio')
     const card1 = page.locator('#portfolio [data-gallery-work="1"]')
     const card2 = page.locator('#portfolio [data-gallery-work="2"]')
 
@@ -402,19 +598,20 @@ test('still-card geometry stays fixed through a held drawing failure and retry',
       poster2,
       'work 1 vs work 2 poster baseline'
     )
-    expect(await card1.locator('[data-ink-study]').count()).toBe(0)
-
     await card1.evaluate(element => element.scrollIntoView({ block: 'start' }))
+    await expect(card1.locator('[data-drawing-state="idle"]')).toHaveCount(1)
+    await expect(card2.locator('[data-drawing-state="idle"]')).toHaveCount(1)
+    await expect(portfolio.locator('[data-ink-state]')).toHaveCount(0)
+    expect(drawingRequests).toBe(0)
+    await card1
+      .getByRole('button', { name: 'Play drawing', exact: true })
+      .click()
     await expect(card1.locator('[data-drawing-state]')).toHaveAttribute(
       'data-drawing-state',
       'preparing'
     )
     await heldRequest
-    await expect(
-      card2.locator('[data-ink-study][data-ink-state]')
-    ).toHaveAttribute('data-ink-state', /^(playing|complete)$/, {
-      timeout: 20_000
-    })
+    await expect(card2.locator('[data-ink-state]')).toHaveCount(0)
 
     const pending1 = await measureGalleryCard(card1)
     const pending2 = await measureGalleryCard(card2)
@@ -456,7 +653,7 @@ test('still-card geometry stays fixed through a held drawing failure and retry',
       timeout: 20_000
     })
     await expect(
-      card1.getByRole('button', { name: 'Animation', exact: true })
+      card1.getByRole('button', { name: 'Skip drawing', exact: true })
     ).toBeVisible()
 
     const ready1 = await measureGalleryCard(card1)
@@ -580,11 +777,118 @@ test('recorded-media failure and retry preserve mobile card geometry', async ({
   }
 })
 
+test('Play drawing starts a recorded tattoo without losing its recorded views', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  let drawingRequests = 0
+  await page.route('**/*-drawing.json', async route => {
+    drawingRequests += 1
+    await route.continue()
+  })
+
+  await page.goto('/')
+  const card = page.locator('#portfolio [data-gallery-work="9"]')
+  await card.scrollIntoViewIfNeeded()
+  const drawing = card.locator('[data-ink-study][data-drawing-state]')
+  await expect(drawing).toHaveAttribute('data-drawing-state', 'idle')
+  await expect(card.locator('[data-video-state]')).toHaveAttribute(
+    'data-video-state',
+    'ready',
+    { timeout: 20_000 }
+  )
+  expect(drawingRequests).toBe(0)
+
+  await card.getByRole('button', { name: 'Play drawing', exact: true }).click()
+  await expect.poll(() => drawingRequests, { timeout: 20_000 }).toBe(1)
+  await expect(
+    card.getByRole('button', { name: /^(Skip drawing|Replay drawing)$/ })
+  ).toBeVisible({ timeout: 20_000 })
+  await expect(card.locator('[data-video-state]')).toHaveAttribute(
+    'data-video-state',
+    'ready'
+  )
+  await expect(card.locator('video[data-tattoo-video]')).toHaveJSProperty(
+    'paused',
+    true
+  )
+})
+
+test('recorded Replay keeps its drawing visible below the sticky header on short screens', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 568, height: 320 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#portfolio')
+
+  const card = page.locator('#portfolio [data-gallery-work="9"]')
+  const play = card.getByRole('button', { name: 'Play drawing', exact: true })
+  await play.scrollIntoViewIfNeeded()
+  await play.click()
+  const drawing = card.locator('[data-ink-study]')
+  await expect(drawing).toHaveAttribute(
+    'data-ink-state',
+    /^(playing|complete)$/,
+    { timeout: 20_000 }
+  )
+
+  const skip = card.getByRole('button', { name: 'Skip drawing', exact: true })
+  await skip.scrollIntoViewIfNeeded()
+  await skip.click()
+  await expect(drawing).toHaveAttribute('data-ink-state', 'complete')
+  const still = card.getByRole('button', {
+    name: 'Show still photo',
+    exact: true
+  })
+  await still.scrollIntoViewIfNeeded()
+  await still.click()
+  const explore = card.getByRole('button', {
+    name: 'Explore recorded views',
+    exact: true
+  })
+  await explore.scrollIntoViewIfNeeded()
+  await explore.click()
+  await expect(card.getByRole('slider', { name: 'Viewing angle' })).toBeEnabled(
+    {
+      timeout: 20_000
+    }
+  )
+
+  await card.evaluate(element => element.scrollIntoView({ block: 'end' }))
+  const replay = card.getByRole('button', {
+    name: 'Replay drawing',
+    exact: true
+  })
+  await replay.click()
+  await expect(drawing).toHaveAttribute('data-ink-state', 'playing')
+  const frame = card.locator('[data-gallery-frame]')
+  const geometry = await frame.evaluate(element => {
+    const frameBounds = element.getBoundingClientRect()
+    const headerBottom =
+      document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    const visible =
+      Math.min(frameBounds.bottom, innerHeight) -
+      Math.max(frameBounds.top, headerBottom)
+    return {
+      top: frameBounds.top,
+      headerBottom,
+      height: frameBounds.height,
+      visible,
+      threshold: Math.min(
+        frameBounds.height / 4,
+        (innerHeight - headerBottom) / 2
+      )
+    }
+  })
+  expect(geometry.visible).toBeGreaterThanOrEqual(geometry.threshold - 1)
+})
+
 test('drawing failure preserves inline recorded card geometry and photo toggles', async ({
   page
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.route(
     '**/videos/tattoos/ghostface-drawing.json',
     async route => await route.abort('failed')
@@ -596,6 +900,9 @@ test('drawing failure preserves inline recorded card geometry and photo toggles'
   const poster = await measureGalleryCard(card9)
   expectThreeByFourFrame(poster, 'work 9 poster before drawing failure')
   await card9.evaluate(element => element.scrollIntoView({ block: 'start' }))
+  await expect(card9.locator('[data-drawing-state="idle"]')).toHaveCount(1)
+  await expect(card9.locator('[data-ink-state]')).toHaveCount(0)
+  await card9.getByRole('button', { name: 'Play drawing', exact: true }).click()
 
   const study = card9.locator('[data-ink-study][data-drawing-state]')
   await expect(study).toHaveAttribute('data-drawing-state', 'unavailable', {
@@ -624,7 +931,7 @@ test('drawing failure preserves inline recorded card geometry and photo toggles'
   )
 
   await card9
-    .getByRole('button', { name: 'Original photo', exact: true })
+    .getByRole('button', { name: 'Show still photo', exact: true })
     .click()
   await expect(
     card9.getByRole('button', { name: 'Explore recorded views', exact: true })
@@ -657,6 +964,7 @@ test('normal-motion still drawing keeps its dark frame after Skip and restores f
   const card = portfolio.locator('[data-gallery-work="1"]')
   const viewOriginal = card.getByRole('button', { name: /^View original:/ })
   await card.evaluate(element => element.scrollIntoView({ block: 'start' }))
+  await card.getByRole('button', { name: 'Play drawing', exact: true }).click()
 
   const study = card.locator('[data-ink-study][data-ink-state]')
   await expect(study).toHaveAttribute('data-ink-state', 'playing', {
@@ -687,7 +995,9 @@ test('normal-motion still drawing keeps its dark frame after Skip and restores f
   })
   expect(frameColors.frame).toBe(frameColors.tokenSurface)
 
-  await card.getByRole('button', { name: 'Animation', exact: true }).click()
+  await card
+    .getByRole('button', { name: 'Replay drawing', exact: true })
+    .click()
   await expect(study).toHaveAttribute('data-ink-state', 'playing')
   await expect(paper).toHaveJSProperty('hidden', false)
   const alignedLayers = await frame.evaluate(element => {

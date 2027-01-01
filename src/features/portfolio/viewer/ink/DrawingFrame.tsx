@@ -5,6 +5,7 @@ import EnlargeButton from './controls/EnlargeButton'
 
 const DrawingFrame = ({
   video,
+  hideVideoControls,
   image,
   onFrameChange,
   complete,
@@ -26,6 +27,7 @@ const DrawingFrame = ({
         image={image}
         onFrameChange={onFrameChange}
         complete={complete}
+        hideControls={hideVideoControls}
         resetKey={resetKey}
         reducedMotion={reducedMotion}
         inlineGallery={inlineGallery}
