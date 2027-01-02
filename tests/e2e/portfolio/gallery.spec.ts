@@ -26,7 +26,7 @@ const galleryMetricKeys: (keyof GalleryMetrics)[] = [
   'buttonHeight'
 ]
 
-async function measureGalleryCard(card: Locator): Promise<GalleryMetrics> {
+const measureGalleryCard = async (card: Locator): Promise<GalleryMetrics> => {
   return await card.evaluate(article => {
     const frame =
       article.querySelector<HTMLElement>('[data-gallery-frame]') ??
@@ -55,11 +55,11 @@ async function measureGalleryCard(card: Locator): Promise<GalleryMetrics> {
   })
 }
 
-function expectGalleryMetricsStable(
+const expectGalleryMetricsStable = (
   baseline: GalleryMetrics,
   current: GalleryMetrics,
   label: string
-) {
+) => {
   for (const key of galleryMetricKeys) {
     expect(
       Math.abs(current[key] - baseline[key]),
@@ -68,20 +68,20 @@ function expectGalleryMetricsStable(
   }
 }
 
-function expectThreeByFourFrame(metrics: GalleryMetrics, label: string) {
+const expectThreeByFourFrame = (metrics: GalleryMetrics, label: string) => {
   expect(
     Math.abs(metrics.frameHeight - metrics.frameWidth * (4 / 3)),
     `${label}: frame is not 3:4`
   ).toBeLessThanOrEqual(1)
 }
 
-async function waitForFonts(page: Page) {
+const waitForFonts = async (page: Page) => {
   await page.evaluate(async () => {
     await document.fonts.ready
   })
 }
 
-async function expectSameRow(first: Locator, second: Locator) {
+const expectSameRow = async (first: Locator, second: Locator) => {
   const rowOffset = await second.evaluate(
     (secondCard, firstSelector) => {
       const firstCard = document.querySelector<HTMLElement>(firstSelector)
@@ -99,7 +99,7 @@ async function expectSameRow(first: Locator, second: Locator) {
   ).toBeLessThanOrEqual(1)
 }
 
-async function visitPortfolio(page: Page) {
+const visitPortfolio = async (page: Page) => {
   await page.goto('/#portfolio')
   return page.locator('#portfolio')
 }
@@ -303,7 +303,7 @@ test('recorded movement hints after desktop hover, leaves cleanly, and stays dra
     .not.toBe(before)
 })
 
-test('touch users get an idle hint, and reduced motion keeps it static', async ({
+test('touch hint uses swipe copy, reduced motion stays static, and touch or scroll dismisses it', async ({
   browser,
   page: basePage
 }) => {
@@ -328,6 +328,9 @@ test('touch users get an idle hint, and reduced motion keeps it static', async (
     await expect(hint).toHaveAttribute('data-visible', 'true', {
       timeout: 5_000
     })
+    await expect(
+      hint.getByText('Swipe left or right', { exact: true })
+    ).toBeVisible()
     await expect(hint.locator('[data-drag-hint-open]')).toHaveCSS(
       'opacity',
       '1'
@@ -354,6 +357,162 @@ test('touch users get an idle hint, and reduced motion keeps it static', async (
     await expect(hint).toHaveAttribute('data-visible', 'false', {
       timeout: 500
     })
+    await expect(hint).toHaveAttribute('data-visible', 'true', {
+      timeout: 2_500
+    })
+    await page.mouse.wheel(0, 2)
+    await expect(hint).toHaveAttribute('data-visible', 'false', {
+      timeout: 500
+    })
+  } finally {
+    await context.close()
+  }
+})
+
+test('touch hint runs two swipe cycles then hides after scroll-idle delay', async ({
+  browser,
+  page: basePage
+}) => {
+  await basePage.goto('/')
+  const context = await browser.newContext({
+    baseURL: new URL(basePage.url()).origin,
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 }
+  })
+  try {
+    const page = await context.newPage()
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/')
+    const card = page.locator('#portfolio [data-gallery-work="9"]')
+    await card.scrollIntoViewIfNeeded()
+    const frame = card.locator('[data-ink-video-frame]')
+    await expect(frame).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 15_000
+    })
+    const hint = frame.locator('[data-drag-hint]')
+    const frameHeight = await frame.evaluate(
+      element => element.getBoundingClientRect().height
+    )
+    await page.evaluate(
+      height => window.scrollBy(0, height * 0.55),
+      frameHeight
+    )
+    await page.waitForTimeout(1_700)
+    await expect(hint).toHaveAttribute('data-visible', 'false')
+    await page.evaluate(
+      height => window.scrollBy(0, -height * 0.25),
+      frameHeight
+    )
+    await expect(hint).toHaveAttribute('data-visible', 'true', {
+      timeout: 3_000
+    })
+    const grip = hint.locator('[data-drag-hint-grip]')
+    const centeredOpen = () =>
+      hint.locator('[data-drag-hint-hand]').evaluate(element => {
+        const row = element.parentElement
+        if (!row) return false
+        const handBounds = element.getBoundingClientRect()
+        const rowBounds = row.getBoundingClientRect()
+        return (
+          Number(
+            getComputedStyle(
+              element.querySelector('[data-drag-hint-open]') as Element
+            ).opacity
+          ) > 0.95 &&
+          Math.abs(
+            handBounds.left +
+              handBounds.width / 2 -
+              (rowBounds.left + rowBounds.width / 2)
+          ) < 1
+        )
+      })
+    await expect(grip).toHaveCSS('opacity', '1', { timeout: 1_200 })
+    await expect.poll(centeredOpen, { timeout: 2_000 }).toBe(true)
+    await expect(hint).toHaveAttribute('data-visible', 'true')
+    await expect(grip).toHaveCSS('opacity', '1', { timeout: 1_500 })
+    await expect.poll(centeredOpen, { timeout: 2_000 }).toBe(true)
+    await expect(hint).toHaveAttribute('data-visible', 'false', {
+      timeout: 1_000
+    })
+    await expect(hint).toHaveCSS('opacity', '0')
+  } finally {
+    await context.close()
+  }
+})
+
+test('a successful touch swipe suppresses hints across recorded tattoos until reload', async ({
+  browser,
+  page: basePage
+}) => {
+  await basePage.goto('/')
+  const context = await browser.newContext({
+    baseURL: new URL(basePage.url()).origin,
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 390, height: 844 }
+  })
+  try {
+    const page = await context.newPage()
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/')
+    const card = page.locator('#portfolio [data-gallery-work="9"]')
+    await card.scrollIntoViewIfNeeded()
+    const frame = card.locator('[data-ink-video-frame]')
+    await expect(frame).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 15_000
+    })
+    const hint = frame.locator('[data-drag-hint]')
+    await expect(hint).toHaveAttribute('data-visible', 'true', {
+      timeout: 3_000
+    })
+    await expect(
+      hint.getByText('Swipe left or right', { exact: true })
+    ).toBeVisible()
+    const before = Number(await frame.getAttribute('data-video-position'))
+    const bounds = await frame.boundingBox()
+    if (!bounds) throw new Error('Recorded tattoo frame is not laid out')
+    const touch = await context.newCDPSession(page)
+    const x = bounds.x + bounds.width / 2
+    const y = bounds.y + bounds.height / 2
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ id: 1, x, y }]
+    })
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ id: 1, x: x - 100, y }]
+    })
+    await touch.send('Input.dispatchTouchEvent', {
+      type: 'touchEnd',
+      touchPoints: []
+    })
+    await touch.detach()
+    await expect(hint).toHaveAttribute('data-visible', 'false', {
+      timeout: 500
+    })
+    await expect
+      .poll(async () => Number(await frame.getAttribute('data-video-position')))
+      .not.toBe(before)
+    const nextCard = page.locator('#portfolio [data-gallery-work="10"]')
+    await nextCard.scrollIntoViewIfNeeded()
+    const nextFrame = nextCard.locator('[data-ink-video-frame]')
+    await expect(nextFrame).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 15_000
+    })
+    await page.waitForTimeout(1_800)
+    await expect(
+      nextFrame.locator('[data-drag-hint][data-visible="true"]')
+    ).toHaveCount(0)
+
+    await page.reload()
+    await nextCard.scrollIntoViewIfNeeded()
+    await expect(nextFrame).toHaveAttribute('data-video-state', 'ready', {
+      timeout: 15_000
+    })
+    await expect(
+      nextFrame.locator('[data-drag-hint][data-visible="true"]')
+    ).toHaveCount(1, { timeout: 3_000 })
   } finally {
     await context.close()
   }
