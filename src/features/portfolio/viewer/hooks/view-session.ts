@@ -1,17 +1,9 @@
 import type { TattooImage } from '../../types'
 import type { TattooViewFrame, TattooViewSequence } from '../../utils/ink-views'
+import type { ViewSession, ViewSessionState } from './types'
 
 const MAX_ACTIVE_VIEW_LOADS = 2
 const MAX_CACHED_VIEW_IMAGES = 8
-
-export type ViewSessionState = {
-  key: string
-  frame: TattooViewFrame
-  index: number
-  ready: boolean
-  loading: boolean
-  error: string | null
-}
 
 type ViewSessionContext = {
   key: string
@@ -29,20 +21,33 @@ type ViewSessionOptions = {
   onStateChange: (patch: Partial<ViewSessionState>) => void
 }
 
-export type ViewSession = {
-  select: (index: number, isDrag?: boolean) => void
-  freeze: (dragOnly?: boolean) => void
-  dispose: () => void
+const decodedDimensionsMatch = (
+  element: HTMLImageElement,
+  frame: TattooViewFrame
+) => {
+  if (!element.naturalWidth || !element.naturalHeight) return false
+  if (frame.srcSet) {
+    return (
+      Math.abs(
+        element.naturalWidth / element.naturalHeight -
+          frame.width / frame.height
+      ) < 0.01
+    )
+  }
+  return (
+    element.naturalWidth === frame.width &&
+    element.naturalHeight === frame.height
+  )
 }
 
-export function createViewSession({
+export const createViewSession = ({
   key,
   base,
   sequence,
   initialIndex,
   getContext,
   onStateChange
-}: ViewSessionOptions): ViewSession {
+}: ViewSessionOptions): ViewSession => {
   const reference = sequence.referenceIndex
   let disposed = false
   let failed = false
@@ -181,23 +186,4 @@ export function createViewSession({
       stop()
     }
   }
-}
-
-function decodedDimensionsMatch(
-  element: HTMLImageElement,
-  frame: TattooViewFrame
-) {
-  if (!element.naturalWidth || !element.naturalHeight) return false
-  if (frame.srcSet) {
-    return (
-      Math.abs(
-        element.naturalWidth / element.naturalHeight -
-          frame.width / frame.height
-      ) < 0.01
-    )
-  }
-  return (
-    element.naturalWidth === frame.width &&
-    element.naturalHeight === frame.height
-  )
 }

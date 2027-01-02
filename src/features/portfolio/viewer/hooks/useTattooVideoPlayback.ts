@@ -6,10 +6,8 @@ import {
   isTattooVideoConfig,
   type TattooVideoConfig
 } from '../../utils/video-view'
-import {
-  createTattooVideoSession,
-  type TattooVideoSession
-} from './tattoo-video-session'
+import { createTattooVideoSession } from './tattoo-video-session'
+import type { TattooVideoSession } from './types'
 
 type TattooVideoPlaybackOptions = {
   video: TattooVideoConfig
