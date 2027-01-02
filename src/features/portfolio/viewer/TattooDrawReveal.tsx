@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import type { TattooDrawingData } from '../utils/ink-drawing'
 import InlineArtworkFallback from './InlineArtworkFallback'
-import PreparedTattooDrawing from './PreparedTattooDrawing'
+import PreparedTattooDrawing from './prepared/PreparedTattooDrawing'
 import type { InkDrawingProps } from './types'
 
 const InkDrawing = lazy(async () => await import('./ink/InkDrawing'))

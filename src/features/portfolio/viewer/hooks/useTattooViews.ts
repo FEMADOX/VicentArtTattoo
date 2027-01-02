@@ -8,12 +8,9 @@ import {
 import type { TattooImage } from '../../types'
 import type { TattooViewSequence } from '../../utils/ink-views'
 import { getViewIndex, validateTattooSequence } from '../../utils/ink-views'
+import type { ViewSession, ViewSessionState } from './types'
 import useAngleDrag from './useAngleDrag'
-import {
-  createViewSession,
-  type ViewSession,
-  type ViewSessionState
-} from './view-session'
+import { createViewSession } from './view-session'
 
 type ViewOptions = {
   sequence?: TattooViewSequence | undefined
@@ -22,27 +19,30 @@ type ViewOptions = {
   interactive: boolean
 }
 
-function createBaseViewState(
+const createBaseViewState = (
   key: string,
   image: TattooImage,
   index: number,
   error: string | null
-): ViewSessionState {
-  return { key, frame: image, index, ready: false, loading: false, error }
-}
+): ViewSessionState => ({
+  key,
+  frame: image,
+  index,
+  ready: false,
+  loading: false,
+  error
+})
 
-function getValidation(
+const getValidation = (
   image: TattooImage,
   sequence: TattooViewSequence | undefined
-) {
-  return sequence ? validateTattooSequence(image, sequence) : null
-}
+) => (sequence ? validateTattooSequence(image, sequence) : null)
 
-function getViewKey(
+const getViewKey = (
   image: TattooImage,
   sequence: TattooViewSequence | undefined
-) {
-  return JSON.stringify([
+) =>
+  JSON.stringify([
     image.src,
     image.srcSet,
     image.sizes,
@@ -50,12 +50,11 @@ function getViewKey(
     image.height,
     sequence
   ])
-}
 
-function mergeViewState(
+const mergeViewState = (
   previous: ViewSessionState,
   patch: Partial<ViewSessionState>
-) {
+) => {
   const next = { ...previous, ...patch }
   return previous.key === next.key &&
     previous.frame === next.frame &&
@@ -237,6 +236,7 @@ const useTattooViews = (options: ViewOptions) => {
           sequence?.referenceIndex ?? 0,
           validation
         )
+
   return {
     frame: validation ? image : current.frame,
     index: current.index,

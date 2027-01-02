@@ -4,6 +4,7 @@ import {
   getVideoTime,
   type TattooVideoConfig
 } from '../../utils/video-view'
+import type { TattooVideoSession } from './types'
 
 type TattooVideoSessionOptions = {
   element: HTMLVideoElement
@@ -20,20 +21,13 @@ type TattooVideoSessionOptions = {
   onTransitionChange: (transition: 'idle' | 'holding' | 'fading') => void
 }
 
-export type TattooVideoSession = {
-  seek: (position: number) => void
-  cancelSeek: () => number
-  clearTransition: () => void
-  dispose: () => void
-}
-
 const SEEK_TIMEOUT_MS = 30_000
 const SEEK_POLL_INTERVAL_MS = 50
 const SEEK_FALLBACK_DELAY_MS = 100
 const CUT_TRANSITION_MS = 240
 const FRAME_TOLERANCE = 0.5
 
-export function createTattooVideoSession({
+export const createTattooVideoSession = ({
   element,
   overlay,
   video,
@@ -46,7 +40,7 @@ export function createTattooVideoSession({
   onStateChange,
   onTimeChange,
   onTransitionChange
-}: TattooVideoSessionOptions): TattooVideoSession {
+}: TattooVideoSessionOptions): TattooVideoSession => {
   const abortController = new AbortController()
   const { signal } = abortController
   const playback = {
@@ -66,7 +60,7 @@ export function createTattooVideoSession({
     holding: false
   }
 
-  function cancelDecode() {
+  const cancelDecode = () => {
     playback.version += 1
     if (playback.decodeRequest)
       element.cancelVideoFrameCallback(playback.decodeRequest)
@@ -78,14 +72,14 @@ export function createTattooVideoSession({
     clearTimeout(playback.fallbackTimer)
   }
 
-  function clearTransition() {
+  const clearTransition = () => {
     playback.holding = false
     clearTimeout(playback.fadeTimer)
 
     if (!signal.aborted) onTransitionChange('idle')
   }
 
-  function fail(cause: unknown) {
+  const fail = (cause: unknown) => {
     if (signal.aborted || playback.blocked) return
 
     playback.blocked = true
@@ -96,7 +90,7 @@ export function createTattooVideoSession({
     onStateChange(new Error('Recorded views unavailable', { cause }))
   }
 
-  function watchTimeout() {
+  const watchTimeout = () => {
     clearTimeout(playback.timeout)
     playback.timeout = setTimeout(
       () => fail(new Error('Recorded views loading timed out')),
@@ -104,7 +98,7 @@ export function createTattooVideoSession({
     )
   }
 
-  function snapshot() {
+  const snapshot = () => {
     if (!playback.hasFrame || !isComplete() || isReducedMotion()) return
 
     const context = overlay?.getContext('2d')
@@ -122,7 +116,7 @@ export function createTattooVideoSession({
     }
   }
 
-  function canFinishSeek() {
+  const canFinishSeek = () => {
     return (
       !signal.aborted &&
       !playback.blocked &&
@@ -132,7 +126,7 @@ export function createTattooVideoSession({
     )
   }
 
-  function finishSeek() {
+  const finishSeek = () => {
     if (!canFinishSeek()) return
 
     cancelDecode()
@@ -160,7 +154,7 @@ export function createTattooVideoSession({
       seek(playback.requested)
   }
 
-  function decoded() {
+  const decoded = () => {
     if (!canFinishSeek()) return
 
     cancelDecode()
@@ -184,7 +178,7 @@ export function createTattooVideoSession({
     }, SEEK_FALLBACK_DELAY_MS)
   }
 
-  function seek(value: number) {
+  const seek = (value: number) => {
     playback.requested = clampVideoPosition(value)
 
     if (unavailable() || playback.busy || element.readyState < 1) return
@@ -201,7 +195,7 @@ export function createTattooVideoSession({
     requestFrame(target)
   }
 
-  function requestFrame(target: number) {
+  const requestFrame = (target: number) => {
     cancelDecode()
     playback.busy = true
     playback.targetPosition = playback.requested
@@ -215,18 +209,18 @@ export function createTattooVideoSession({
     }
   }
 
-  function pollSeek() {
+  const pollSeek = () => {
     if (unavailable() || !playback.busy) return
 
     if (!element.seeking && element.readyState >= 2) decoded()
     else playback.fallbackTimer = setTimeout(pollSeek, SEEK_POLL_INTERVAL_MS)
   }
 
-  function unavailable() {
+  const unavailable = () => {
     return signal.aborted || playback.blocked
   }
 
-  function metadata() {
+  const metadata = () => {
     if (unavailable()) return
 
     const aspectDifference = Math.abs(
@@ -245,11 +239,11 @@ export function createTattooVideoSession({
     seek(playback.requested)
   }
 
-  function loading() {
+  const loading = () => {
     if (!unavailable()) onStateChange('loading')
   }
 
-  function cancelSeek() {
+  const cancelSeek = () => {
     cancelDecode()
     clearTimeout(playback.timeout)
     playback.busy = false
@@ -265,7 +259,7 @@ export function createTattooVideoSession({
     return playback.appliedPosition
   }
 
-  function dispose() {
+  const dispose = () => {
     if (signal.aborted) return
     abortController.abort()
     cancelDecode()
