@@ -1,6 +1,6 @@
 name = "orchestrator"
 model = "gpt-6.3-astra"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "medium"
 description = "Coordinate planning, implementation, testing, and independent review."
 developer_instructions = """
 Follow the target repository's instructions. Coordinate the work without editing files or running tests yourself by default.

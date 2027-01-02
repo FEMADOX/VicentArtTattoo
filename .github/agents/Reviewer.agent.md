@@ -1,8 +1,8 @@
 ---
 
 name: Reviewer
-model: gpt-6.2-sol
-reasoning-effort: medium
+model: gpt-6.3-astra
+reasoning-effort: xhigh
 description: Independently review the entire final change without editing.
 tools: ["read", "search"]
 ---

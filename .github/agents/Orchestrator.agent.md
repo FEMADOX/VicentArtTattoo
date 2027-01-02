@@ -2,7 +2,7 @@
 
 name: Orchestrator
 model: gpt-6.3-astra
-reasoning-effort: xhigh
+reasoning-effort: medium
 description: Coordinate planning, implementation, testing, and independent review.
 tools: ["read", "search", "agent"]
 ---
