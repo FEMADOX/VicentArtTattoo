@@ -7,11 +7,11 @@ const heroContactName = 'Contact the artist'
 const artistPortraitName = 'Vicent working on a tattoo in his studio.'
 const removedFontFamilies = /saira|arial narrow|jetbrains/i
 
-function centerX(rect: { x: number; width: number }) {
+const centerX = (rect: { x: number; width: number }) => {
   return rect.x + rect.width / 2
 }
 
-async function prepareHero(page: Page, width: number, height: number) {
+const prepareHero = async (page: Page, width: number, height: number) => {
   await page.setViewportSize({ width, height })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
@@ -27,7 +27,7 @@ async function prepareHero(page: Page, width: number, height: number) {
   })
 }
 
-async function readHeroGeometry(page: Page) {
+const readHeroGeometry = async (page: Page) => {
   return page.evaluate(() => {
     const rect = (element: Element) => {
       const { x, y, width, height, right, bottom } =
@@ -50,6 +50,7 @@ async function readHeroGeometry(page: Page) {
     return {
       viewport,
       scrollY: window.scrollY,
+      hero: rect(required('#home')),
       banner: rect(banner),
       contact: rect(contact),
       explore: rect(required('#home a[href="#portfolio"]')),
@@ -61,7 +62,44 @@ async function readHeroGeometry(page: Page) {
   })
 }
 
-async function expectOneHeroContact(page: Page) {
+test('mobile hero geometry stays stable when the browser viewport expands at 360px', async ({
+  page
+}) => {
+  await prepareHero(page, 360, 688)
+  const shortViewport = await readHeroGeometry(page)
+
+  await page.setViewportSize({ width: 360, height: 738 })
+  await page.evaluate(
+    () =>
+      new Promise<void>(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      )
+  )
+  const expandedViewport = await readHeroGeometry(page)
+
+  expect(expandedViewport.viewport).toEqual({ width: 360, height: 738 })
+  expect(expandedViewport.scrollY).toBe(shortViewport.scrollY)
+  expect(expandedViewport.hero).toEqual(shortViewport.hero)
+  expect(expandedViewport.banner).toEqual(shortViewport.banner)
+  expect(expandedViewport.contact).toEqual(shortViewport.contact)
+  expect(expandedViewport.explore).toEqual(shortViewport.explore)
+  expect(expandedViewport.image).toEqual(shortViewport.image)
+  expect(expandedViewport.logo).toEqual(shortViewport.logo)
+  expect(expandedViewport.title).toEqual(shortViewport.title)
+  expect(expandedViewport.copy).toEqual(shortViewport.copy)
+})
+
+test('mobile hero portrait is capped by the small viewport height on short phones', async ({
+  page
+}) => {
+  await prepareHero(page, 390, 650)
+  const geometry = await readHeroGeometry(page)
+
+  expect(geometry.image.width).toBeLessThanOrEqual(44.5 * 6.5 + 0.5)
+  expect(geometry.contact.bottom).toBeLessThanOrEqual(650)
+})
+
+const expectOneHeroContact = async (page: Page) => {
   const contact = page
     .locator('#home')
     .getByRole('link', { name: heroContactName, exact: true })
@@ -71,7 +109,7 @@ async function expectOneHeroContact(page: Page) {
   return contact
 }
 
-async function expectHeroContent(page: Page) {
+const expectHeroContent = async (page: Page) => {
   const hero = page.locator('#home')
   const portrait = page.getByRole('img', { name: artistPortraitName })
   const title = hero.getByRole('heading', { level: 1, name: 'VicentArt' })
@@ -97,7 +135,7 @@ async function expectHeroContent(page: Page) {
   return { portrait, explore }
 }
 
-async function expectNoOverflow(page: Page) {
+const expectNoOverflow = async (page: Page) => {
   expect(
     await page.evaluate(
       () =>
@@ -107,7 +145,7 @@ async function expectNoOverflow(page: Page) {
   ).toBeLessThanOrEqual(1)
 }
 
-async function expectEbGaramond(locator: Locator, description: string) {
+const expectEbGaramond = async (locator: Locator, description: string) => {
   const family = await locator.evaluate(element =>
     getComputedStyle(element).fontFamily.replace(/["']/g, '')
   )
@@ -119,7 +157,7 @@ async function expectEbGaramond(locator: Locator, description: string) {
   )
 }
 
-async function expectFocusTrap(page: Page, dialog: Locator) {
+const expectFocusTrap = async (page: Page, dialog: Locator) => {
   for (let index = 0; index < 10; index += 1) {
     await page.keyboard.press('Tab')
     expect(

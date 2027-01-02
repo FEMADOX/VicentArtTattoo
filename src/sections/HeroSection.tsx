@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { useSiteMotionContext } from '@/contexts/useSiteMotion'
 import motionStyles from './ArtistMotion.module.css'
 
-function ArtistMotion() {
+const ArtistMotion = () => {
   const scene = useRef<HTMLDivElement>(null)
   const inView = useInView(scene)
   const [paused, setPaused] = useState(false)
@@ -60,14 +60,14 @@ const HeroSection = () => {
     <section
       id="home"
       aria-label="VicentArt tattoo artist"
-      className="relative isolate overflow-hidden bg-background pb-8 sm:pb-12 md:py-8 max-md:[@media(max-height:620px)]:pb-4 md:[@media(max-height:520px)]:py-2"
+      className="relative isolate overflow-hidden bg-background pb-8 max-[22rem]:pb-4 sm:pb-12 md:py-8 max-md:landscape:[@media(max-height:620px)]:pb-4 md:[@media(max-height:520px)]:py-2"
     >
       <div className="md:mx-auto md:grid md:w-full md:max-w-360 md:grid-cols-[53%_47%] md:items-center md:px-6 lg:px-8">
         {photographFailed ? (
           <div aria-hidden="true" className="h-24 md:hidden" />
         ) : (
           <div
-            className={`relative mx-auto w-full max-w-[min(100%,39rem,45svh)] md:max-w-[min(100%,max(22rem,calc((100svh-8rem)*0.932)),48rem)] max-md:[@media(max-height:620px)]:max-w-[min(100%,39rem,39svh)] md:[@media(max-height:520px)]:max-w-[min(100%,max(15rem,calc((100svh-6.125rem)*0.932)),48rem)] ${motionStyles.portrait}`}
+            className={`relative mx-auto w-full max-w-[min(85vw,var(--hero-photo-cap,25rem),max(14rem,calc(200vw-26rem)))] max-md:portrait:[--hero-photo-cap:min(25rem,44.5svh)] md:max-w-[min(100%,max(22rem,calc((100svh-8rem)*0.932)),48rem)] max-md:landscape:[@media(max-height:620px)]:max-w-[min(100%,39rem,39svh)] md:[@media(max-height:520px)]:max-w-[min(100%,max(15rem,calc((100svh-6.125rem)*0.932)),48rem)] ${motionStyles.portrait}`}
           >
             <img
               className="block h-auto w-full"
@@ -96,12 +96,12 @@ const HeroSection = () => {
         )}
 
         <div
-          className={`pointer-events-none relative z-10 mx-auto -mt-[clamp(2.45rem,10.5vw,3rem)] flex w-full max-w-7xl flex-col items-center gap-5 px-5 text-center *:pointer-events-auto md:mt-0 md:min-w-0 md:px-4 lg:px-8 max-md:[@media(max-height:620px)]:-mt-8.5 [@media(max-height:700px)]:gap-0 ${photographFailed ? 'md:col-span-full' : ''}`}
+          className={`pointer-events-none relative z-10 mx-auto -mt-[clamp(2.45rem,10.5vw,3rem)] flex w-full max-w-7xl flex-col items-center gap-[clamp(0rem,calc(40vw-9.375rem),1.25rem)] px-5 text-center *:pointer-events-auto max-[22rem]:-mt-8.5 md:mt-0 md:min-w-0 md:gap-5 md:px-4 lg:px-8 max-md:landscape:[@media(max-height:620px)]:-mt-8.5 max-md:landscape:[@media(max-height:700px)]:gap-0 md:[@media(max-height:700px)]:gap-0 ${photographFailed ? 'md:col-span-full' : ''}`}
         >
           {!logoFailed && (
             <m.img
               {...intro(0.08)}
-              className="size-[clamp(7rem,30vw,8.5rem)] object-contain md:size-[clamp(7.5rem,12.5vw,11.25rem)] max-md:[@media(max-height:620px)]:size-24 md:[@media(max-height:520px)]:size-[clamp(4rem,20svh,6rem)]"
+              className="size-[clamp(7rem,30vw,8.5rem)] object-contain max-[22rem]:size-24 md:size-[clamp(7.5rem,12.5vw,11.25rem)] max-md:landscape:[@media(max-height:620px)]:size-24 md:[@media(max-height:520px)]:size-[clamp(4rem,20svh,6rem)]"
               src="/logo.svg"
               alt=""
               width={908}
