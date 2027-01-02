@@ -25,7 +25,7 @@ import MasonryGrid from './MasonryGrid'
 const desktopQuery =
   '(min-width: 1024px) and (min-height: 700px) and (pointer: fine)'
 
-function subscribeDesktop(onChange: () => void) {
+const subscribeDesktop = (onChange: () => void) => {
   const media = window.matchMedia(desktopQuery)
   media.addEventListener('change', onChange)
   return () => media.removeEventListener('change', onChange)

@@ -8,15 +8,15 @@ export type TattooVideoConfig = {
   cuts: readonly number[]
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null
 }
 
-function isPositiveNumber(value: unknown): value is number {
+const isPositiveNumber = (value: unknown): value is number => {
   return typeof value === 'number' && Number.isFinite(value) && value > 0
 }
 
-function isVideoSource(value: unknown): value is TattooVideoSource {
+const isVideoSource = (value: unknown): value is TattooVideoSource => {
   if (!isRecord(value)) return false
   return (
     typeof value.src === 'string' &&
@@ -26,7 +26,7 @@ function isVideoSource(value: unknown): value is TattooVideoSource {
   )
 }
 
-function validSources(value: unknown) {
+const validSources = (value: unknown) => {
   if (!Array.isArray(value)) return false
   const sources: readonly unknown[] = value
   if (!sources.length || !sources.every(isVideoSource)) return false
@@ -36,7 +36,7 @@ function validSources(value: unknown) {
   )
 }
 
-function validCuts(value: unknown, lastTime: number) {
+const validCuts = (value: unknown, lastTime: number) => {
   if (!Array.isArray(value)) return false
   const cuts: readonly unknown[] = value
   let previous = 0
@@ -53,9 +53,9 @@ function validCuts(value: unknown, lastTime: number) {
   return true
 }
 
-export function isTattooVideoConfig(
+export const isTattooVideoConfig = (
   value: unknown
-): value is TattooVideoConfig {
+): value is TattooVideoConfig => {
   if (!isRecord(value)) return false
   const { duration, fps, referenceTime } = value
   if (
@@ -69,11 +69,11 @@ export function isTattooVideoConfig(
   return validSources(value.sources) && validCuts(value.cuts, lastTime)
 }
 
-export function clampVideoPosition(position: number) {
+export const clampVideoPosition = (position: number) => {
   return Number.isFinite(position) ? Math.max(-100, Math.min(100, position)) : 0
 }
 
-export function getVideoTime(position: number, config: TattooVideoConfig) {
+export const getVideoTime = (position: number, config: TattooVideoConfig) => {
   if (!isTattooVideoConfig(config)) return 0
   const value = clampVideoPosition(position)
   return value < 0
@@ -83,28 +83,28 @@ export function getVideoTime(position: number, config: TattooVideoConfig) {
           (config.duration - 1 / config.fps - config.referenceTime)
 }
 
-export function getPointerVideoPosition(
+export const getPointerVideoPosition = (
   start: number,
   deltaX: number,
   width: number
-) {
+) => {
   if (!Number.isFinite(deltaX) || !Number.isFinite(width) || width <= 0)
     return clampVideoPosition(start)
   return clampVideoPosition(clampVideoPosition(start) + (deltaX / width) * 200)
 }
 
-export function getVideoPositionText(position: number) {
+export const getVideoPositionText = (position: number) => {
   const rounded = Math.round(clampVideoPosition(position))
   return rounded === 0
     ? 'Front view'
     : `${rounded < 0 ? 'Left' : 'Right'} view, ${Math.abs(rounded)} percent of range`
 }
 
-export function crossesVideoCut(
+export const crossesVideoCut = (
   from: number,
   to: number,
   cuts: readonly number[]
-) {
+) => {
   if (!Number.isFinite(from) || !Number.isFinite(to)) return false
   const first = Math.min(from, to)
   const last = Math.max(from, to)

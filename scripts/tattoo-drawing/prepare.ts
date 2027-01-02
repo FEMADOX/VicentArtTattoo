@@ -13,7 +13,7 @@ type TattooPhoto = {
   region: Point[]
 }
 
-function run(binary: string, args: string[]) {
+const run = (binary: string, args: string[]) => {
   const result = spawnSync(binary, args, {
     maxBuffer: 32 * 1024 * 1024,
     windowsHide: true
@@ -27,7 +27,7 @@ function run(binary: string, args: string[]) {
   return result.stdout
 }
 
-function inRegion(x: number, y: number, polygon: Point[]) {
+const inRegion = (x: number, y: number, polygon: Point[]) => {
   let inside = false
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
     const a = polygon[i]
@@ -41,12 +41,12 @@ function inRegion(x: number, y: number, polygon: Point[]) {
   return inside
 }
 
-function traceContours(
+const traceContours = (
   available: Uint8Array,
   width: number,
   scaleX: number,
   scaleY: number
-) {
+) => {
   const contours: Point[][] = []
   const offsets = [
     -1,
@@ -89,7 +89,7 @@ function traceContours(
   return paths
 }
 
-function fillLines(polygon: Point[], spacing: number) {
+const fillLines = (polygon: Point[], spacing: number) => {
   const fillPaths: string[] = []
   const minY = Math.min(...polygon.map(point => point[1]))
   const maxY = Math.max(...polygon.map(point => point[1]))
@@ -117,7 +117,7 @@ function fillLines(polygon: Point[], spacing: number) {
   return fillPaths
 }
 
-function drawing(ffmpeg: string, source: string, photo: TattooPhoto) {
+const drawing = (ffmpeg: string, source: string, photo: TattooPhoto) => {
   const scale = 640 / Math.max(photo.width, photo.height)
   const width = Math.round(photo.width * scale)
   const height = Math.round(photo.height * scale)
@@ -280,7 +280,7 @@ const photos: TattooPhoto[] = [
   }
 ]
 
-function main() {
+const main = () => {
   const args = process.argv.slice(2)
   assert(
     args.length === 0 || (args.length === 2 && args[0] === '--ffmpeg'),

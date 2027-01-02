@@ -3,22 +3,22 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 const fixturePath = '/tests/fixtures/ink-views/index.html'
 const referenceSource = '/tests/fixtures/ink-views/view-2.svg'
 
-async function openStudy(page: Page, mode?: string) {
+const openStudy = async (page: Page, mode?: string) => {
   await page.goto(fixturePath + (mode ? `?case=${mode}` : ''))
   return page.locator('[data-ink-study]')
 }
 
-async function waitForViews(study: Locator) {
+const waitForViews = async (study: Locator) => {
   await expect(
     study.getByRole('slider', { name: 'Viewing angle' })
   ).toBeEnabled()
 }
 
-async function expectDrawingComplete(study: Locator) {
+const expectDrawingComplete = async (study: Locator) => {
   await expect(study).toHaveAttribute('data-ink-state', 'complete')
 }
 
-async function openWarmTwelveAngleStudy(page: Page) {
+const openWarmTwelveAngleStudy = async (page: Page) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const study = await openStudy(page, '12frames')
   await expectDrawingComplete(study)
@@ -41,7 +41,7 @@ async function openWarmTwelveAngleStudy(page: Page) {
   return study
 }
 
-async function delaySecondIndexTwoRequest(page: Page) {
+const delaySecondIndexTwoRequest = async (page: Page) => {
   let requests = 0
   await page.route(
     url =>
@@ -66,7 +66,7 @@ async function delaySecondIndexTwoRequest(page: Page) {
   }
 }
 
-async function observePointerCancellation(frame: Locator) {
+const observePointerCancellation = async (frame: Locator) => {
   await frame.evaluate(element => {
     element.setAttribute('data-test-pointer-cancel-count', '0')
     element.setAttribute('data-test-lost-capture-count', '0')
@@ -87,7 +87,7 @@ async function observePointerCancellation(frame: Locator) {
   })
 }
 
-async function startTouchDragToIndexTwo(page: Page, study: Locator) {
+const startTouchDragToIndexTwo = async (page: Page, study: Locator) => {
   const frame = study.locator('img').first().locator('..')
   const bounds = await frame.boundingBox()
   if (!bounds) throw new Error('The test image frame has no layout box.')

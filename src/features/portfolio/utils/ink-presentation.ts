@@ -13,22 +13,22 @@ const phaseLabels: Record<InkPhase, string> = {
   complete: 'Finished tattoo'
 }
 
-export function getStatusLabel(
+export const getStatusLabel = (
   status: string,
   ready: boolean,
   phase: InkPhase,
   originalOnly: boolean
-) {
+) => {
   if (status === 'waiting') return ready ? 'Ready to draw' : 'Preparing image'
   if (status === 'complete' && originalOnly) return 'Original photograph'
   return phaseLabels[phase]
 }
 
-export function isOriginalShown(
+export const isOriginalShown = (
   originalOnly: boolean,
   index: number,
   referenceIndex: number | undefined
-) {
+) => {
   return (
     originalOnly && (referenceIndex === undefined || index === referenceIndex)
   )
@@ -44,7 +44,7 @@ type InkPresentationArgs = {
   index: number
 }
 
-export function getInkPresentation({
+export const getInkPresentation = ({
   enabled,
   ready,
   failed,
@@ -52,7 +52,7 @@ export function getInkPresentation({
   status,
   referenceIndex,
   index
-}: InkPresentationArgs) {
+}: InkPresentationArgs) => {
   const renderable = ready && !failed
   const canReplay = enabled && renderable
   const originalOnly = originalVisible || failed
@@ -75,12 +75,12 @@ type InkDisplayStateArgs = {
   depthVisibility: 'visible' | 'hidden'
 }
 
-export function getInkDisplayState(
+export const getInkDisplayState = (
   sequence: TattooViewSequence | undefined,
   status: string,
   frame: TattooViewFrame,
   image: TattooImage
-): InkDisplayStateArgs {
+): InkDisplayStateArgs => {
   const exploring = sequence !== undefined && status === 'complete'
   return {
     exploring,

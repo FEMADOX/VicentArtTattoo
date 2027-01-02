@@ -17,7 +17,7 @@ const MasonryGrid = ({ children }: MasonryGridProps) => {
     )
     const previousSpans = cards.map(card => card.style.gridRowEnd)
 
-    function measure() {
+    const measure = () => {
       if (!grid) return
       const gap = Number.parseFloat(getComputedStyle(grid).columnGap) || 0
       // Layout height stays stable while Motion transforms a card.

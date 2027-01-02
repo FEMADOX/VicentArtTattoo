@@ -9,17 +9,17 @@ export type TattooDrawingData = {
   fill: InkFillPattern
 }
 
-export function parseTattooDrawing(value: unknown): TattooDrawingData {
+export const parseTattooDrawing = (value: unknown): TattooDrawingData => {
   if (!isRecord(value) || !validPaths(value.paths) || !validFill(value.fill))
     throw new Error('Invalid drawing data')
   return { paths: value.paths, fill: value.fill }
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null
 }
 
-function validPaths(value: unknown): value is string[] {
+const validPaths = (value: unknown): value is string[] => {
   return (
     Array.isArray(value) &&
     value.length > 0 &&
@@ -27,7 +27,7 @@ function validPaths(value: unknown): value is string[] {
   )
 }
 
-function validFill(value: unknown): value is InkFillPattern {
+const validFill = (value: unknown): value is InkFillPattern => {
   if (!isRecord(value)) return false
   return (
     typeof value.region === 'string' &&

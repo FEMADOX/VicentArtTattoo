@@ -157,7 +157,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
   const selected = displayCollection.at(activeIndex)
   const { enabled, reveal } = useSiteMotionContext()
 
-  function openArtwork(index: number, element: HTMLButtonElement) {
+  const openArtwork = (index: number, element: HTMLButtonElement) => {
     setTrigger(element)
     triggerCard.current = element.closest('[data-gallery-work]')
     setActiveIndex(index)
@@ -165,12 +165,12 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
     setOpen(true)
   }
 
-  function navigate(index: number) {
+  const navigate = (index: number) => {
     setActiveIndex(index)
     setDrawingActive(false)
   }
 
-  function handleArrowKey(event: KeyboardEvent<HTMLDivElement>) {
+  const handleArrowKey = (event: KeyboardEvent<HTMLDivElement>) => {
     if (
       event.target instanceof Element &&
       event.target.closest('[role="slider"]')
@@ -188,7 +188,7 @@ const ArtworkGallery = ({ works }: ArtworkGalleryProps) => {
     }
   }
 
-  function close() {
+  const close = () => {
     setOpen(false)
     setDrawingActive(false)
   }

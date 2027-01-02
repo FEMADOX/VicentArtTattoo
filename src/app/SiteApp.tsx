@@ -6,7 +6,7 @@ import SiteLayout from './SiteLayout'
 
 type SitePageRoute = Exclude<SiteRoute, { type: 'redirect'; section: string }>
 
-function usePageMetadata(route: SitePageRoute) {
+const usePageMetadata = (route: SitePageRoute) => {
   useEffect(() => {
     if (route.type === 'home') return
     const previousTitle = document.title

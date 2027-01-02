@@ -9,7 +9,7 @@ import {
 
 const loadFeatures = async () => (await import('./motion-features')).default
 
-function subscribeReducedMotion(onChange: () => void) {
+const subscribeReducedMotion = (onChange: () => void) => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
   preference.addEventListener('change', onChange)
   return () => preference.removeEventListener('change', onChange)

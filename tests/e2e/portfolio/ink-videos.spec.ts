@@ -5,7 +5,7 @@ test.setTimeout(60_000)
 
 const widths = [320, 1440] as const
 
-async function openStudy(page: Page, reducedMotion = false) {
+const openStudy = async (page: Page, reducedMotion = false) => {
   await page.emulateMedia({
     reducedMotion: reducedMotion ? 'reduce' : 'no-preference'
   })
@@ -30,19 +30,19 @@ async function openStudy(page: Page, reducedMotion = false) {
   return panel
 }
 
-function videoPattern(id: string) {
+const videoPattern = (id: string) => {
   return `**/videos/tattoos/${id}-*.mp4`
 }
 
-function videoFrame(panel: Locator) {
+const videoFrame = (panel: Locator) => {
   return panel.locator('[data-video-state]')
 }
 
-function viewingAngle(panel: Locator) {
+const viewingAngle = (panel: Locator) => {
   return panel.getByRole('slider', { name: 'Viewing angle', exact: true })
 }
 
-async function visibleFrameBounds(frame: Locator) {
+const visibleFrameBounds = async (frame: Locator) => {
   await frame.evaluate(element => element.scrollIntoView({ block: 'start' }))
   return await frame.evaluate(element => {
     const bounds = element.getBoundingClientRect()
@@ -63,7 +63,7 @@ async function visibleFrameBounds(frame: Locator) {
   })
 }
 
-async function expectVideoReady(panel: Locator) {
+const expectVideoReady = async (panel: Locator) => {
   const frame = videoFrame(panel)
   await frame.scrollIntoViewIfNeeded()
   await expect(frame).toHaveAttribute('data-video-state', 'ready', {
@@ -76,11 +76,11 @@ async function expectVideoReady(panel: Locator) {
   return frame
 }
 
-async function readVideoTime(frame: Locator) {
+const readVideoTime = async (frame: Locator) => {
   return Number(await frame.getAttribute('data-video-time'))
 }
 
-async function readVideoDuration(frame: Locator) {
+const readVideoDuration = async (frame: Locator) => {
   return await frame.locator('video[data-tattoo-video]').evaluate(element => {
     if (!(element instanceof HTMLVideoElement))
       throw new Error('Tattoo video element is missing')
@@ -88,7 +88,7 @@ async function readVideoDuration(frame: Locator) {
   })
 }
 
-async function expectVideoTime(frame: Locator, expected: number) {
+const expectVideoTime = async (frame: Locator, expected: number) => {
   await expect
     .poll(async () => Math.abs((await readVideoTime(frame)) - expected), {
       timeout: 20_000

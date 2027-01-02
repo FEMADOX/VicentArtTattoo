@@ -90,7 +90,7 @@ const useDrawingController = ({
     interactive: isViewInteractive(status, viewerOpen)
   })
   const resetViews = views.reset
-  function showRecordedViews() {
+  const showRecordedViews = () => {
     resetViews()
     setOriginalVisible(false)
     setResetKey(value => value + 1)
@@ -129,18 +129,18 @@ const useDrawingController = ({
   })
   const label = getStatusLabel(status, ready, phase, showOriginalDisabled)
 
-  function replay() {
+  const replay = () => {
     showRecordedViews()
     play()
   }
 
-  function showOriginal() {
+  const showOriginal = () => {
     resetViews()
     finish()
     setOriginalVisible(true)
   }
 
-  function showViewer() {
+  const showViewer = () => {
     finish()
     if (inDialog) {
       setOriginalVisible(true)
