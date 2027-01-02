@@ -6,18 +6,18 @@ const viewports = [
   { width: 1440, height: 900 }
 ] as const
 
-async function bounds(locator: Locator) {
+const bounds = async (locator: Locator) => {
   return await locator.evaluate(element => {
     const { x, y, width, height } = element.getBoundingClientRect()
     return { x, y, width, height }
   })
 }
 
-async function measure(locators: Locator[]) {
+const measure = async (locators: Locator[]) => {
   return await Promise.all(locators.map(bounds))
 }
 
-async function expectCaptionVisible(caption: Locator) {
+const expectCaptionVisible = async (caption: Locator) => {
   await expect(caption).toBeVisible()
   expect(
     await caption.evaluate(
@@ -26,7 +26,7 @@ async function expectCaptionVisible(caption: Locator) {
   ).toBe(true)
 }
 
-async function expectEbGaramond(locator: Locator, description: string) {
+const expectEbGaramond = async (locator: Locator, description: string) => {
   const family = await locator.evaluate(element =>
     getComputedStyle(element).fontFamily.replace(/["']/g, '')
   )

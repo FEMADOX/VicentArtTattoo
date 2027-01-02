@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test'
 import { getInkStrokeAtCursor } from '../../../src/features/portfolio/utils/ink-timeline'
 import { createInkRenderer } from '../../../src/features/portfolio/viewer/ink/ink-renderer'
 
-function makePath(pass: string): SVGPathElement {
+const makePath = (pass: string): SVGPathElement => {
   return {
     dataset: { inkStroke: pass },
     style: { strokeDashoffset: '1', opacity: '0' },
@@ -14,7 +14,7 @@ function makePath(pass: string): SVGPathElement {
   } as unknown as SVGPathElement
 }
 
-function makeSvg() {
+const makeSvg = () => {
   const region = { getTotalLength: () => 100 }
   const outlines = [makePath('outline'), makePath('outline')]
   const shading = [makePath('shading'), makePath('shading')]

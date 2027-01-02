@@ -12,10 +12,10 @@ export type TattooViewSequence = {
   frames: readonly TattooViewFrame[]
 }
 
-export function validateTattooSequence(
+export const validateTattooSequence = (
   image: TattooImage,
   sequence: TattooViewSequence
-): string | null {
+): string | null => {
   if (sequence.frames.length < 2 || sequence.frames.length > 32) {
     return 'A view sequence must contain between 2 and 32 frames.'
   }
@@ -43,7 +43,11 @@ export function validateTattooSequence(
   return null
 }
 
-export function getViewIndex(x: number, width: number, count: number): number {
+export const getViewIndex = (
+  x: number,
+  width: number,
+  count: number
+): number => {
   if (
     !Number.isFinite(x) ||
     !Number.isFinite(width) ||
@@ -58,10 +62,10 @@ export function getViewIndex(x: number, width: number, count: number): number {
   )
 }
 
-function validateFrame(
+const validateFrame = (
   image: TattooImage,
   frame: TattooViewFrame
-): string | null {
+): string | null => {
   if (
     !frame.src.trim() ||
     (frame.srcSet !== undefined && !frame.srcSet.trim())
@@ -74,6 +78,6 @@ function validateFrame(
   return null
 }
 
-function matchesOriginal(image: TattooImage, frame: TattooViewFrame) {
+const matchesOriginal = (image: TattooImage, frame: TattooViewFrame) => {
   return frame.src === image.src && frame.srcSet === image.srcSet
 }

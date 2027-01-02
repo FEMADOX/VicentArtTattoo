@@ -10,11 +10,11 @@ export type InkStrokeTiming = {
   length: number
 }
 
-export function createInkTimeline(
+export const createInkTimeline = (
   lengths: readonly number[],
   start = 0,
   end = OUTLINE_END
-): InkStrokeTiming[] {
+): InkStrokeTiming[] => {
   const duration = end - start
   if (
     !Number.isFinite(start) ||
@@ -47,7 +47,7 @@ export function createInkTimeline(
   })
 }
 
-export function getInkPhase(time: number): InkPhase {
+export const getInkPhase = (time: number): InkPhase => {
   if (time < OUTLINE_END) return 'outline'
   if (time < SHADING_END) return 'shading'
   if (time < COLOR_END) return 'color'
@@ -55,21 +55,21 @@ export function getInkPhase(time: number): InkPhase {
   return 'complete'
 }
 
-export function getStrokeProgress(
+export const getStrokeProgress = (
   time: number,
   timing: InkStrokeTiming
-): number {
+): number => {
   return Math.min(
     1,
     Math.max(0, (time - timing.start) / (timing.end - timing.start))
   )
 }
 
-export function getInkStrokeAtCursor(
+export const getInkStrokeAtCursor = (
   time: number,
   timings: readonly InkStrokeTiming[],
   cursor = 0
-) {
+) => {
   let index = Math.max(0, Math.min(cursor, timings.length))
   while (index < timings.length && time >= timings[index].end) index += 1
   const timing = timings[index]
@@ -86,10 +86,10 @@ export function getInkStrokeAtCursor(
   }
 }
 
-export function getActiveInkStroke(
+export const getActiveInkStroke = (
   time: number,
   timings: readonly InkStrokeTiming[],
   cursor = 0
-) {
+) => {
   return getInkStrokeAtCursor(time, timings, cursor).active
 }

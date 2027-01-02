@@ -1,4 +1,4 @@
-export function revealGalleryFrame(button: HTMLButtonElement) {
+export const revealGalleryFrame = (button: HTMLButtonElement) => {
   const frame = button
     .closest('[data-ink-study]')
     ?.querySelector('[data-gallery-frame]')

@@ -125,7 +125,7 @@ const usePlayback = ({
     const svg = svgRef.current
     let cancelled = false
 
-    async function prepare() {
+    const prepare = async () => {
       try {
         if (!photo || !svg) throw new Error('Drawing frame is unavailable')
         await photo.decode()

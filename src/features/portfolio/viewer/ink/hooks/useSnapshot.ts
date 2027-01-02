@@ -1,7 +1,7 @@
 import type { MotionValue } from 'motion/react'
 import { useCallback, useSyncExternalStore } from 'react'
 
-function useSnapshot<T>(value: MotionValue<T>): T {
+const useSnapshot = <T>(value: MotionValue<T>): T => {
   const subscribe = useCallback(
     (notify: () => void) => value.on('change', notify),
     [value]

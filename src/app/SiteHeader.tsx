@@ -74,7 +74,7 @@ const SiteHeader = ({ home }: SiteHeaderProps) => {
   const destination = useRef<HTMLElement | null>(null)
   const { intro } = useSiteMotionContext()
 
-  function navigate(href: string) {
+  const navigate = (href: string) => {
     destination.current = href.startsWith('#')
       ? document.getElementById(href.slice(1))
       : null

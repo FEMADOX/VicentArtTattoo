@@ -5,10 +5,10 @@ export const SiteMotionContext = createContext(false)
 const ease = [0.22, 1, 0.36, 1] as const
 const visible = { opacity: 1, y: 0 }
 
-export function useSiteMotionContext() {
+export const useSiteMotionContext = () => {
   const enabled = use(SiteMotionContext)
 
-  function intro(delay = 0): MotionProps {
+  const intro = (delay = 0): MotionProps => {
     if (!enabled)
       return { initial: false, animate: visible, transition: { duration: 0 } }
     return {
@@ -18,7 +18,7 @@ export function useSiteMotionContext() {
     }
   }
 
-  function reveal(delay = 0): MotionProps {
+  const reveal = (delay = 0): MotionProps => {
     if (!enabled)
       return { initial: false, animate: visible, transition: { duration: 0 } }
     return {
@@ -29,7 +29,7 @@ export function useSiteMotionContext() {
     }
   }
 
-  function image(delay = 0): MotionProps {
+  const image = (delay = 0): MotionProps => {
     if (!enabled)
       return {
         initial: false,

@@ -17,17 +17,17 @@ const fontsDirectory = fileURLToPath(
 )
 const sourceDirectory = fileURLToPath(new URL('../../../src/', import.meta.url))
 
-function uiSourceFiles(directory: string) {
+const uiSourceFiles = (directory: string) => {
   return readdirSync(directory, { recursive: true, withFileTypes: true })
     .filter(entry => entry.isFile() && /\.(?:css|ts|tsx)$/.test(entry.name))
     .map(entry => join(entry.parentPath, entry.name))
 }
 
-function fontFaceBlocks(css: string) {
+const fontFaceBlocks = (css: string) => {
   return [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(match => match[1])
 }
 
-function linkTags(html: string) {
+const linkTags = (html: string) => {
   return [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0])
 }
 

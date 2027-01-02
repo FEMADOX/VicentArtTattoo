@@ -18,20 +18,20 @@ type ActiveInkStroke = {
   length: number
 }
 
-function setStrokeComplete(path: SVGPathElement) {
+const setStrokeComplete = (path: SVGPathElement) => {
   path.style.strokeDashoffset = '0'
   path.style.opacity = '1'
 }
 
-function hideNeedle(needle: SVGGElement | null) {
+const hideNeedle = (needle: SVGGElement | null) => {
   if (needle) needle.style.opacity = '0'
 }
 
-function positionNeedle(
+const positionNeedle = (
   needle: SVGGElement,
   path: SVGPathElement,
   active: ActiveInkStroke
-) {
+) => {
   const distance = active.progress * active.length
   const point = path.getPointAtLength(distance)
   const next = path.getPointAtLength(Math.min(active.length, distance + 1))
@@ -46,10 +46,10 @@ function positionNeedle(
   needle.style.opacity = '1'
 }
 
-export function createInkRenderer(
+export const createInkRenderer = (
   svg: SVGSVGElement,
   strokeWidth: number
-): InkRenderer {
+): InkRenderer => {
   if (!Number.isFinite(strokeWidth) || strokeWidth <= 0)
     throw new Error('Invalid fill width')
 
