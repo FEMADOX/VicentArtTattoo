@@ -10,6 +10,7 @@ import {
   getVideoPositionText,
   type TattooVideoConfig
 } from '../utils/video-view'
+import { markTouchAngleDragLearned } from './drag-hint-store'
 import useAngleDrag from './hooks/useAngleDrag'
 import useTattooVideoPlayback from './hooks/useTattooVideoPlayback'
 import VideoDragHint from './VideoDragHint'
@@ -18,11 +19,11 @@ const styles = {
   layer: 'pointer-events-none absolute inset-0 size-full object-contain'
 }
 
-function getVideoHint(
+const getVideoHint = (
   state: string | Error,
   interactive: boolean,
   complete: boolean
-) {
+) => {
   if (state instanceof Error)
     return 'Other views could not load. The photograph is still available.'
   if (interactive)
@@ -93,7 +94,10 @@ const TattooVideoViewer = ({
       updatePosition(
         getPointerVideoPosition(startPosition.current, deltaX, width)
       ),
-    onEnd: flushPosition,
+    onEnd: pointerType => {
+      flushPosition()
+      if (pointerType === 'touch') markTouchAngleDragLearned()
+    },
     onCancel: cancelPosition
   })
   const videoFailed = state instanceof Error
@@ -106,7 +110,7 @@ const TattooVideoViewer = ({
     resetView()
   }, [cancel, resetKey, resetView])
 
-  function reset() {
+  const reset = () => {
     cancel()
     resetView()
   }

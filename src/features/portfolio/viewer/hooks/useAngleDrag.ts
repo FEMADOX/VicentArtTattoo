@@ -5,12 +5,13 @@ type AngleDragOptions = {
   enabled: boolean
   onStart: () => void
   onChange: (deltaX: number, width: number) => void
-  onEnd: () => void
+  onEnd: (pointerType: string) => void
   onCancel: () => void
 }
 
 type DragSession = {
   id: number
+  pointerType: string
   target: HTMLElement
   x: number
   y: number
@@ -42,7 +43,7 @@ const useAngleDrag = (options: AngleDragOptions) => {
     }
 
     if (!current.dragging) return
-    if (completed) latest.current.onEnd()
+    if (completed) latest.current.onEnd(current.pointerType)
     else latest.current.onCancel()
   }, [])
 
@@ -53,7 +54,7 @@ const useAngleDrag = (options: AngleDragOptions) => {
   }, [options.enabled, cancel])
   useEffect(() => cancel, [cancel])
 
-  function onPointerDown(event: PointerEvent<HTMLElement>) {
+  const onPointerDown = (event: PointerEvent<HTMLElement>) => {
     if (
       !latest.current.enabled ||
       !event.isPrimary ||
@@ -63,6 +64,7 @@ const useAngleDrag = (options: AngleDragOptions) => {
     cancel()
     const nextSession: DragSession = {
       id: event.pointerId,
+      pointerType: event.pointerType,
       target: event.currentTarget,
       x: event.clientX,
       y: event.clientY,
@@ -75,7 +77,7 @@ const useAngleDrag = (options: AngleDragOptions) => {
     latest.current.onStart()
   }
 
-  function onPointerMove(event: PointerEvent<HTMLElement>) {
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
     const current = session.current
     if (!current || current.id !== event.pointerId || !latest.current.enabled)
       return
@@ -95,13 +97,11 @@ const useAngleDrag = (options: AngleDragOptions) => {
     latest.current.onChange(deltaX, current.width)
   }
 
-  function onPointerUp(event: PointerEvent<HTMLElement>) {
+  const onPointerUp = (event: PointerEvent<HTMLElement>) =>
     finish(event.pointerId, true)
-  }
 
-  function onPointerCancel(event: PointerEvent<HTMLElement>) {
+  const onPointerCancel = (event: PointerEvent<HTMLElement>) =>
     finish(event.pointerId)
-  }
 
   return {
     cancel,
