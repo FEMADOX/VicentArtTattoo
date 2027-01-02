@@ -3,7 +3,7 @@
 name: reviewer
 description: Independently reviews the complete final change for correctness, regressions, and test gaps.
 mode: subagent
-model: opencode/deepseek-v4.1-flash-free#low
+model: openai/gpt-6.3-astra#xhigh
 permissions:
 
 - action: edit

@@ -1,8 +1,8 @@
 ---
 
 name: Implementer
-model: gpt-6-luna
-reasoning-effort: max
+model: gpt-6.2-sol
+reasoning-effort: medium
 description: Implement assigned production changes and hand off to tester.
 tools: ["read", "search", "edit", "execute"]
 ---

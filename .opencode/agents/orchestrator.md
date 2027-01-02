@@ -3,7 +3,7 @@
 name: orchestrator
 description: Coordinates planning, implementation, testing, and final review.
 mode: primary
-model: opencode/deepseek-v4.1-flash-free#max
+model: openai/gpt-6.3-astra#medium
 permissions:
 
 - action: subagent
